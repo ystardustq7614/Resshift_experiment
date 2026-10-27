@@ -1,0 +1,179 @@
+{
+  "audit_timestamp": "2026-10-25T18:41:56+0800",
+  "execution_duration_seconds": 39.449,
+  "exit_code": 0,
+  "overall_status": "PASSED",
+  "environment": {
+    "os": "Windows-10-10.0.19045-SP0",
+    "python_version": "3.13.11 | packaged by Anaconda, Inc. | (main, Dec 10 2025, 21:21:58) [MSC v.1929 64 bit (AMD64)]",
+    "python_executable": "E:\\CondaData\\envs_dirs\\resshift_env\\python.exe",
+    "numpy_version": "2.4.2",
+    "matplotlib_version": "3.10.8"
+  },
+  "coverage_and_counts": {
+    "discovered_files_count": 44,
+    "attempted_files_count": 44,
+    "scanned_files_count": 44,
+    "failed_files_count": 0,
+    "skipped_files_count": 0,
+    "total_scanned_formal_sample_pairs": 312,
+    "total_individual_formal_arrays": 624,
+    "total_scanned_elements": 336592896,
+    "formal_nan_count": 0,
+    "formal_posinf_count": 0,
+    "formal_neginf_count": 0,
+    "npz_nan_count": 0,
+    "npz_posinf_count": 0,
+    "npz_neginf_count": 0
+  },
+  "exact_duplicate_checks": {
+    "exact_duplicate_x_count": 0,
+    "exact_duplicate_y_count": 0,
+    "exact_duplicate_pair_count": 0,
+    "duplicate_x_details": {},
+    "duplicate_y_details": {},
+    "duplicate_pair_details": {}
+  },
+  "hard_errors": [],
+  "anomaly_flags": [],
+  "examples_npz_audit": [
+    {
+      "file": "sample_01_arrays.npz",
+      "members": [
+        "fs_hz",
+        "metadata_json",
+        "n",
+        "x",
+        "y"
+      ],
+      "fs_hz": 400.0,
+      "shape": "(128, 4096)",
+      "dtype": "float32",
+      "max_abs_diff_x_minus_y_plus_n": 0.0,
+      "mean_abs_diff": 0.0,
+      "within_tolerance": true,
+      "target_snr_db": -3.0,
+      "achieved_snr_db": -3.0000001720434906,
+      "phase_mode": "single",
+      "x_rms": 39.06158462428461,
+      "y_rms": 17.933511913303374,
+      "n_rms": 34.72934034165906,
+      "x_p99_5": 144.829721069336
+    },
+    {
+      "file": "sample_02_arrays.npz",
+      "members": [
+        "fs_hz",
+        "metadata_json",
+        "n",
+        "x",
+        "y"
+      ],
+      "fs_hz": 400.0,
+      "shape": "(128, 4096)",
+      "dtype": "float32",
+      "max_abs_diff_x_minus_y_plus_n": 0.0,
+      "mean_abs_diff": 0.0,
+      "within_tolerance": true,
+      "target_snr_db": 0.0,
+      "achieved_snr_db": 1.204436607725383e-07,
+      "phase_mode": "P-S",
+      "x_rms": 81.28274982471525,
+      "y_rms": 52.19363179970484,
+      "n_rms": 62.174175730165636,
+      "x_p99_5": 414.62086486816435
+    },
+    {
+      "file": "sample_03_arrays.npz",
+      "members": [
+        "fs_hz",
+        "metadata_json",
+        "n",
+        "x",
+        "y"
+      ],
+      "fs_hz": 400.0,
+      "shape": "(128, 4096)",
+      "dtype": "float32",
+      "max_abs_diff_x_minus_y_plus_n": 0.0,
+      "mean_abs_diff": 0.0,
+      "within_tolerance": true,
+      "target_snr_db": 3.0,
+      "achieved_snr_db": 2.999999986983788,
+      "phase_mode": "single",
+      "x_rms": 52.51929857955344,
+      "y_rms": 40.20106012763851,
+      "n_rms": 33.83067987654054,
+      "x_p99_5": 223.76174591064452
+    },
+    {
+      "file": "sample_04_arrays.npz",
+      "members": [
+        "fs_hz",
+        "metadata_json",
+        "n",
+        "x",
+        "y"
+      ],
+      "fs_hz": 400.0,
+      "shape": "(128, 4096)",
+      "dtype": "float32",
+      "max_abs_diff_x_minus_y_plus_n": 0.0,
+      "mean_abs_diff": 0.0,
+      "within_tolerance": true,
+      "target_snr_db": 6.0,
+      "achieved_snr_db": 5.999999865266434,
+      "phase_mode": "P-S",
+      "x_rms": 106.51324204863653,
+      "y_rms": 94.88823991167901,
+      "n_rms": 48.77227346174482,
+      "x_p99_5": 451.9608447265625
+    },
+    {
+      "file": "sample_05_arrays.npz",
+      "members": [
+        "fs_hz",
+        "metadata_json",
+        "n",
+        "x",
+        "y"
+      ],
+      "fs_hz": 400.0,
+      "shape": "(128, 4096)",
+      "dtype": "float32",
+      "max_abs_diff_x_minus_y_plus_n": 0.0,
+      "mean_abs_diff": 0.0,
+      "within_tolerance": true,
+      "target_snr_db": 10.0,
+      "achieved_snr_db": 9.99999981439146,
+      "phase_mode": "single",
+      "x_rms": 94.8721675623232,
+      "y_rms": 88.9495090809383,
+      "n_rms": 32.62544244144721,
+      "x_p99_5": 476.53972427368166
+    },
+    {
+      "file": "sample_06_arrays.npz",
+      "members": [
+        "fs_hz",
+        "metadata_json",
+        "n",
+        "x",
+        "y"
+      ],
+      "fs_hz": 400.0,
+      "shape": "(128, 4096)",
+      "dtype": "float32",
+      "max_abs_diff_x_minus_y_plus_n": 0.0,
+      "mean_abs_diff": 0.0,
+      "within_tolerance": true,
+      "target_snr_db": 15.0,
+      "achieved_snr_db": 15.000000047553982,
+      "phase_mode": "P-S",
+      "x_rms": 172.35948631103827,
+      "y_rms": 169.4731948189542,
+      "n_rms": 31.44041011246235,
+      "x_p99_5": 786.5124905395509
+    }
+  ]
+}

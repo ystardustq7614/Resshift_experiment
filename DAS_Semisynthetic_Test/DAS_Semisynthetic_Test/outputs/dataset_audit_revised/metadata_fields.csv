@@ -1,0 +1,15 @@
+﻿field_name,total_rows,missing_rows,legitimate_empty_rows,invalid_rows,abnormal_error_rows,applicable_rows,error_rate
+split,312,0,0,0,0,312,0.00%
+local_index,312,0,0,0,0,312,0.00%
+global_index,312,0,0,0,0,312,0.00%
+target_snr_db,312,0,0,0,0,312,0.00%
+measured_snr_db,312,0,0,0,0,312,0.00%
+phase_mode,312,0,0,0,0,312,0.00%
+p_s_interval_s,312,0,156,0,0,156,0.00%
+moveout_s_per_channel,312,0,0,0,0,312,0.00%
+frequency_hz,312,0,0,0,0,312,0.00%
+normalization,312,0,0,0,0,312,0.00%
+noise_cut_ids,312,0,0,0,0,312,0.00%
+noise_seam_samples,312,0,0,0,0,312,0.00%
+noise_boundary_difference_percentile,312,0,0,0,0,312,0.00%
+noise_adjacent_corr_increase,312,0,0,0,0,312,0.00%

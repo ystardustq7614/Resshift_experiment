@@ -1,0 +1,15 @@
+﻿field_name,description,unit,dtype,total_rows,missing_rows,legitimate_empty_rows,abnormal_missing_rows,missing_rate_applicable
+split,"Dataset split (train, val, test)",dimensionless,string (categorical),312,0,0,0,0.00%
+local_index,Index within the split array (0-based),index,int64,312,0,0,0,0.00%
+global_index,Global sample index across all splits (0-311),index,int64,312,0,0,0,0.00%
+target_snr_db,"Prescribed target SNR level (-3, 0, 3, 6, 10, 15)",dB,float64,312,0,0,0,0.00%
+measured_snr_db,Achieved SNR computed during synthesis with signal mask,dB,float64,312,0,0,0,0.00%
+phase_mode,Phase synthesis mode (single or P-S),dimensionless,string (categorical),312,0,0,0,0.00%
+p_s_interval_s,P-S arrival time difference in seconds; not applicable to single phase,s,float64 (optional),312,156,156,0,0.00%
+moveout_s_per_channel,Waveform moveout slope(s) per channel; semicolon-separated for P-S,s/channel,string (float list),312,0,0,0,0.00%
+frequency_hz,Phase synthesis frequency peak(s); semicolon-separated for P-S,Hz,string (float list),312,0,0,0,0.00%
+normalization,Scale divisor = q99.5(|x_original|) used to normalize both x and y,raw waveform amplitude (uncalibrated),float64,312,0,0,0,0.00%
+noise_cut_ids,Semicolon-separated cut IDs of spliced pre-event noise records,cut_id (integer list),string (int list),312,0,0,0,0.00%
+noise_seam_samples,Time sample indices of noise crossfade seams,sample index,string (int list),312,0,0,0,0.00%
+noise_boundary_difference_percentile,Max boundary difference percentile across seams (QC metric),ratio / percentile,float64,312,0,0,0,0.00%
+noise_adjacent_corr_increase,Max adjacent channel correlation increase at seams (QC metric),correlation difference,float64,312,0,0,0,0.00%

@@ -1,0 +1,10 @@
+﻿sample_order,tier,global_index,split,local_index,target_snr_db,measured_snr_db,phase_mode,moveout_s_per_channel,frequency_hz,normalization,selected_channel_for_waveform,vmax_colorbar,clamped_percent,random_seed,selection_reason,figure_file
+1,primary,222,train,222,-3.0,-3.0000002641241776,single,+0.003800,13.176,128.2500457763672,64,1.0,0.5,20261024,"Primary: SNR -3dB, train split, single phase",sample_01_glob_222_train_snr_-3db.png
+2,primary,247,val,7,0.0,-3.6294000460630566e-07,P-S,-0.004550;+0.003750,10.202;7.563,153.4178924560547,64,1.0,0.5,20261024,"Primary: SNR 0dB, val split, P-S phase",sample_02_glob_247_val_snr_+0db.png
+3,primary,308,test,32,3.0,2.999999961590809,single,+0.006200,7.478,281.3573303222656,64,1.0,0.5,20261024,"Primary: SNR 3dB, test split, single phase",sample_03_glob_308_test_snr_+3db.png
+4,primary,27,train,27,6.0,5.999999847575046,P-S,-0.002750;+0.005050,9.378;12.133,315.29888916015625,64,1.0,0.5,20261024,"Primary: SNR 6dB, train split, P-S phase",sample_04_glob_027_train_snr_+6db.png
+5,primary,256,val,16,10.0,9.999999775287172,single,+0.004700,8.729,463.4234313964844,64,1.0,0.5,20261024,"Primary: SNR 10dB, val split, single phase",sample_05_glob_256_val_snr_+10db.png
+6,primary,311,test,35,15.0,14.999999896741285,P-S,-0.004700;+0.003800,10.680;9.464,744.0132446289062,64,1.0,0.5,20261024,"Primary: SNR 15dB, test split, P-S phase",sample_06_glob_311_test_snr_+15db.png
+7,supplementary,10,train,10,10.0,9.99999986469868,single,+0.003750,10.888,389.188720703125,64,1.0,0.5,20261024,Supplementary: train split single phase high-SNR (10dB),sample_07_glob_010_train_snr_+10db.png
+8,supplementary,249,val,9,6.0,6.00000041326203,P-S,-0.005050;+0.002750,12.011;10.559,311.903076171875,64,1.0,0.5,20261024,Supplementary: val split P-S phase mid-SNR (6dB),sample_08_glob_249_val_snr_+6db.png
+9,supplementary,300,test,24,-3.0,-3.0000000935269933,single,+0.003500,10.509,139.6774444580078,64,1.0,0.5,20261024,Supplementary: test split single phase low-SNR (-3dB),sample_09_glob_300_test_snr_-3db.png

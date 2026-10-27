@@ -1,0 +1,25 @@
+﻿relative_path,category,file_type,file_bytes,sha256,read_status,error_message,shape,ndim,dtype,endianness,storage_order,total_elements,payload_bytes,header_offset,header_version,expected_total_bytes,length_matches,allow_pickle_verified,notes
+dataset/config.json,formal_dataset,json,1344,c072bbebafdc5a59e93025650a7fc4bc216948ff14ba3d284e794bf252b9191a,OK,,,,,,,,,,,,,True,
+dataset/manifest.csv,formal_dataset,csv,52896,e611d2304c4645dc1cea25ee5cf2909eadae9da542b74157b167f81af76137db,OK,,,,,,,,,,,,,True,
+dataset/test_x.npy,formal_dataset,npy,37748864,a0a9711f709a527c95b1f4d02f64785bd4a5dd1ed2a45734ac1f1f95eca21121,OK,,"(36, 128, 4096)",3,float16,little,C (row-major),18874368,37748736,128,1.0,37748864,True,True,
+dataset/test_y.npy,formal_dataset,npy,37748864,26745a84e3ba72ed9ce608d2b421aea94ddd22782dbed2dd74e7185fd02f8913,OK,,"(36, 128, 4096)",3,float16,little,C (row-major),18874368,37748736,128,1.0,37748864,True,True,
+dataset/train_x.npy,formal_dataset,npy,251658368,043d97bdf42c1173db26e72c85e78ddaa356ba3caee5279bf40fe131f36ea9c1,OK,,"(240, 128, 4096)",3,float16,little,C (row-major),125829120,251658240,128,1.0,251658368,True,True,
+dataset/train_y.npy,formal_dataset,npy,251658368,649d49bc86e61a85179858a6bb0b8faad8268853e77f75a41298d0f2ee6b041d,OK,,"(240, 128, 4096)",3,float16,little,C (row-major),125829120,251658240,128,1.0,251658368,True,True,
+dataset/val_x.npy,formal_dataset,npy,37748864,54e77d9c91ce464289b8cb0600d46c4ce3fa326c52b0cf1ca4c0889d5f95e917,OK,,"(36, 128, 4096)",3,float16,little,C (row-major),18874368,37748736,128,1.0,37748864,True,True,
+dataset/val_y.npy,formal_dataset,npy,37748864,8d6201fcbbe529ffeab4496807fc69b80469ff867388abbeec30d5ab17a127a6,OK,,"(36, 128, 4096)",3,float16,little,C (row-major),18874368,37748736,128,1.0,37748864,True,True,
+environment/conda_stage2_explicit.txt,environment,txt,45540,0c7a730c0e88ab3d617ccf9b8de90136810733e7c5da2d0226e904162f9ace2d,OK,,,,,,,,,,,,,True,
+environment/conda_stage2_pip_freeze.txt,environment,txt,31569,9f6f1e750889627312624a59258617cf2fbfeae6780173b8f73e5b932b186fc7,OK,,,,,,,,,,,,,True,
+examples/sample_01_arrays.npz,examples,npz,5900443,13450e0d08a2de435b53d8369e8fdfe7b620a31e9eb9f70c63095c5cfbfc0c0b,OK,,,,,,,,,,,,,True,"Zip members: y.npy, n.npy, x.npy, fs_hz.npy, metadata_json.npy"
+examples/sample_02_arrays.npz,examples,npz,5903274,e4e4a48ba9b59e0c31064484bb61b3f2d0f44b4a7b257c37ee343c47ec3ac7ff,OK,,,,,,,,,,,,,True,"Zip members: y.npy, n.npy, x.npy, fs_hz.npy, metadata_json.npy"
+examples/sample_03_arrays.npz,examples,npz,5901371,2dc5362bc38758567a264402122dd6e5ff41cd9b5eb7edf600c55ada9ce25448,OK,,,,,,,,,,,,,True,"Zip members: y.npy, n.npy, x.npy, fs_hz.npy, metadata_json.npy"
+examples/sample_04_arrays.npz,examples,npz,5900767,1f9d85ed32af89e83550b3cc42acd3669a98b7fb3d7f60d0c66359c6560906c6,OK,,,,,,,,,,,,,True,"Zip members: y.npy, n.npy, x.npy, fs_hz.npy, metadata_json.npy"
+examples/sample_05_arrays.npz,examples,npz,5912366,430579911a13002050da5d6956ca689b18bf5a784562b92e2256b7430eb0e2fc,OK,,,,,,,,,,,,,True,"Zip members: y.npy, n.npy, x.npy, fs_hz.npy, metadata_json.npy"
+examples/sample_06_arrays.npz,examples,npz,5903890,2c0c8d2c17fdbec3d19afb3f7da461fdb88d9076a1a8f433db87724967c4cb9e,OK,,,,,,,,,,,,,True,"Zip members: y.npy, n.npy, x.npy, fs_hz.npy, metadata_json.npy"
+outputs/baseline/smoke_test.json,historical_output,json,826,18f8fd5db32871cc6204cd1fc3bfb6da0081911f80951b9d11b333b901dfc772,OK,,,,,,,,,,,,,True,
+outputs/smoke_test/smoke_test.json,historical_output,json,825,ade69ca31974aa4df88de0fe906354a683c4652e0127acc572ed86b4451f25ff,OK,,,,,,,,,,,,,True,
+README.md,documentation_or_root,md,5886,98bac1f58de38f7f85b950611dfa5b0093a37ffa0403ade20f3b1fc5e0b08234,OK,,,,,,,,,,,,,True,
+scripts/__pycache__/audit_dataset.cpython-313.pyc,scripts,pyc,87314,0dd1f49076845eabfa2f008829fa05ef9cbbfa75bcf71dd4927698fc6f9b26b6,OK,,,,,,,,,,,,,True,
+scripts/audit_dataset.py,scripts,py,83450,5d9d89f63a943d730d5b2f4f3449dee24846059850af8439607ae37a3c1700c3,OK,,,,,,,,,,,,,True,
+scripts/audit_semisup_realism.py,scripts,py,6573,0ddeddd366b105618ea2fad60ed7e30fc5548014e00f89d6f89d10c667e3420e,OK,,,,,,,,,,,,,True,
+scripts/prepare_semisup_stage1.py,scripts,py,40721,8014c6661c1a839bd93b24689bbf1d2643e79bd1669fd3020d863af02db8e9df,OK,,,,,,,,,,,,,True,
+scripts/train_semisup_stage2.py,scripts,py,10362,b4d3c33766be69d4cc98261067bcdcfe81acc75298c1683ca193426568efcb0b,OK,,,,,,,,,,,,,True,
