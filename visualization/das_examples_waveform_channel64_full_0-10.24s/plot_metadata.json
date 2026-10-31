@@ -1,0 +1,135 @@
+{
+  "rendering_source": "dev f659525:261023_Leizheng_resshift/visualize_das.py",
+  "plot_type": "center_channel_waveform",
+  "colormap": null,
+  "normalization": null,
+  "percentile": null,
+  "vmax_scale": null,
+  "interpolation": null,
+  "dpi": 320,
+  "time_seconds": null,
+  "data_scale": "original example mixing scale; no renormalization",
+  "noise_definition": "x - y",
+  "samples": [
+    {
+      "source": "E:\\VS project\\261023_Yuqing_Resshift_expertiment\\DAS_Semisynthetic_Test\\DAS_Semisynthetic_Test\\examples\\sample_01_arrays.npz",
+      "file": "sample_01.png",
+      "title": "Sample 01 | Target SNR -3 dB | single",
+      "fs_hz": 400.0,
+      "shape": [
+        128,
+        4096
+      ],
+      "group_vmax": null,
+      "channel_index": 64,
+      "time_samples": [
+        0,
+        4096
+      ],
+      "display_shape": [
+        1,
+        4096
+      ]
+    },
+    {
+      "source": "E:\\VS project\\261023_Yuqing_Resshift_expertiment\\DAS_Semisynthetic_Test\\DAS_Semisynthetic_Test\\examples\\sample_02_arrays.npz",
+      "file": "sample_02.png",
+      "title": "Sample 02 | Target SNR +0 dB | P-S",
+      "fs_hz": 400.0,
+      "shape": [
+        128,
+        4096
+      ],
+      "group_vmax": null,
+      "channel_index": 64,
+      "time_samples": [
+        0,
+        4096
+      ],
+      "display_shape": [
+        1,
+        4096
+      ]
+    },
+    {
+      "source": "E:\\VS project\\261023_Yuqing_Resshift_expertiment\\DAS_Semisynthetic_Test\\DAS_Semisynthetic_Test\\examples\\sample_03_arrays.npz",
+      "file": "sample_03.png",
+      "title": "Sample 03 | Target SNR +3 dB | single",
+      "fs_hz": 400.0,
+      "shape": [
+        128,
+        4096
+      ],
+      "group_vmax": null,
+      "channel_index": 64,
+      "time_samples": [
+        0,
+        4096
+      ],
+      "display_shape": [
+        1,
+        4096
+      ]
+    },
+    {
+      "source": "E:\\VS project\\261023_Yuqing_Resshift_expertiment\\DAS_Semisynthetic_Test\\DAS_Semisynthetic_Test\\examples\\sample_04_arrays.npz",
+      "file": "sample_04.png",
+      "title": "Sample 04 | Target SNR +6 dB | P-S",
+      "fs_hz": 400.0,
+      "shape": [
+        128,
+        4096
+      ],
+      "group_vmax": null,
+      "channel_index": 64,
+      "time_samples": [
+        0,
+        4096
+      ],
+      "display_shape": [
+        1,
+        4096
+      ]
+    },
+    {
+      "source": "E:\\VS project\\261023_Yuqing_Resshift_expertiment\\DAS_Semisynthetic_Test\\DAS_Semisynthetic_Test\\examples\\sample_05_arrays.npz",
+      "file": "sample_05.png",
+      "title": "Sample 05 | Target SNR +10 dB | single",
+      "fs_hz": 400.0,
+      "shape": [
+        128,
+        4096
+      ],
+      "group_vmax": null,
+      "channel_index": 64,
+      "time_samples": [
+        0,
+        4096
+      ],
+      "display_shape": [
+        1,
+        4096
+      ]
+    },
+    {
+      "source": "E:\\VS project\\261023_Yuqing_Resshift_expertiment\\DAS_Semisynthetic_Test\\DAS_Semisynthetic_Test\\examples\\sample_06_arrays.npz",
+      "file": "sample_06.png",
+      "title": "Sample 06 | Target SNR +15 dB | P-S",
+      "fs_hz": 400.0,
+      "shape": [
+        128,
+        4096
+      ],
+      "group_vmax": null,
+      "channel_index": 64,
+      "time_samples": [
+        0,
+        4096
+      ],
+      "display_shape": [
+        1,
+        4096
+      ]
+    }
+  ]
+}

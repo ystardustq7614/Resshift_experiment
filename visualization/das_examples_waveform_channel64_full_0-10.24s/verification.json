@@ -1,0 +1,11 @@
+{
+  "source_sha256_unchanged": true,
+  "channel_index": 64,
+  "time_samples": [
+    0,
+    4096
+  ],
+  "png_count": 6,
+  "pdf_count": 6,
+  "tests": "3 passed: heatmap, crop and exact waveform values"
+}

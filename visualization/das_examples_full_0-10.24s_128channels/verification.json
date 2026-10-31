@@ -1,0 +1,14 @@
+{
+  "rendering_matches_dev_except_titles": true,
+  "source_sha256_unchanged": true,
+  "source_sha256": {
+    "DAS_Semisynthetic_Test\\DAS_Semisynthetic_Test\\examples\\sample_01_arrays.npz": "13450e0d08a2de435b53d8369e8fdfe7b620a31e9eb9f70c63095c5cfbfc0c0b",
+    "DAS_Semisynthetic_Test\\DAS_Semisynthetic_Test\\examples\\sample_02_arrays.npz": "e4e4a48ba9b59e0c31064484bb61b3f2d0f44b4a7b257c37ee343c47ec3ac7ff",
+    "DAS_Semisynthetic_Test\\DAS_Semisynthetic_Test\\examples\\sample_03_arrays.npz": "2dc5362bc38758567a264402122dd6e5ff41cd9b5eb7edf600c55ada9ce25448",
+    "DAS_Semisynthetic_Test\\DAS_Semisynthetic_Test\\examples\\sample_04_arrays.npz": "1f9d85ed32af89e83550b3cc42acd3669a98b7fb3d7f60d0c66359c6560906c6",
+    "DAS_Semisynthetic_Test\\DAS_Semisynthetic_Test\\examples\\sample_05_arrays.npz": "430579911a13002050da5d6956ca689b18bf5a784562b92e2256b7430eb0e2fc",
+    "DAS_Semisynthetic_Test\\DAS_Semisynthetic_Test\\examples\\sample_06_arrays.npz": "2c0c8d2c17fdbec3d19afb3f7da461fdb88d9076a1a8f433db87724967c4cb9e"
+  },
+  "png_count": 6,
+  "pdf_count": 6
+}

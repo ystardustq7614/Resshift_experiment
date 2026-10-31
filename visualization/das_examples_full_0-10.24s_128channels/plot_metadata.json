@@ -1,0 +1,97 @@
+{
+  "rendering_source": "dev f659525:261023_Leizheng_resshift/visualize_das.py",
+  "colormap": "RdBu_r",
+  "normalization": "TwoSlopeNorm",
+  "percentile": 99.5,
+  "vmax_scale": 1.0,
+  "interpolation": "nearest",
+  "dpi": 320,
+  "data_scale": "original example mixing scale; no renormalization",
+  "noise_definition": "x - y",
+  "samples": [
+    {
+      "source": "E:\\VS project\\261023_Yuqing_Resshift_expertiment\\DAS_Semisynthetic_Test\\DAS_Semisynthetic_Test\\examples\\sample_01_arrays.npz",
+      "file": "sample_01.png",
+      "title": "Sample 01 | Target SNR -3 dB | single",
+      "fs_hz": 400.0,
+      "shape": [
+        128,
+        4096
+      ],
+      "group_vmax": {
+        "main": 124.58618354797363,
+        "noise": 132.12302266217776
+      }
+    },
+    {
+      "source": "E:\\VS project\\261023_Yuqing_Resshift_expertiment\\DAS_Semisynthetic_Test\\DAS_Semisynthetic_Test\\examples\\sample_02_arrays.npz",
+      "file": "sample_02.png",
+      "title": "Sample 02 | Target SNR +0 dB | P-S",
+      "fs_hz": 400.0,
+      "shape": [
+        128,
+        4096
+      ],
+      "group_vmax": {
+        "main": 339.1903762817383,
+        "noise": 362.611505714059
+      }
+    },
+    {
+      "source": "E:\\VS project\\261023_Yuqing_Resshift_expertiment\\DAS_Semisynthetic_Test\\DAS_Semisynthetic_Test\\examples\\sample_03_arrays.npz",
+      "file": "sample_03.png",
+      "title": "Sample 03 | Target SNR +3 dB | single",
+      "fs_hz": 400.0,
+      "shape": [
+        128,
+        4096
+      ],
+      "group_vmax": {
+        "main": 219.24134254455566,
+        "noise": 118.58095878124237
+      }
+    },
+    {
+      "source": "E:\\VS project\\261023_Yuqing_Resshift_expertiment\\DAS_Semisynthetic_Test\\DAS_Semisynthetic_Test\\examples\\sample_04_arrays.npz",
+      "file": "sample_04.png",
+      "title": "Sample 04 | Target SNR +6 dB | P-S",
+      "fs_hz": 400.0,
+      "shape": [
+        128,
+        4096
+      ],
+      "group_vmax": {
+        "main": 434.10007095336914,
+        "noise": 261.47355362892154
+      }
+    },
+    {
+      "source": "E:\\VS project\\261023_Yuqing_Resshift_expertiment\\DAS_Semisynthetic_Test\\DAS_Semisynthetic_Test\\examples\\sample_05_arrays.npz",
+      "file": "sample_05.png",
+      "title": "Sample 05 | Target SNR +10 dB | single",
+      "fs_hz": 400.0,
+      "shape": [
+        128,
+        4096
+      ],
+      "group_vmax": {
+        "main": 473.369815826416,
+        "noise": 116.50807172179223
+      }
+    },
+    {
+      "source": "E:\\VS project\\261023_Yuqing_Resshift_expertiment\\DAS_Semisynthetic_Test\\DAS_Semisynthetic_Test\\examples\\sample_06_arrays.npz",
+      "file": "sample_06.png",
+      "title": "Sample 06 | Target SNR +15 dB | P-S",
+      "fs_hz": 400.0,
+      "shape": [
+        128,
+        4096
+      ],
+      "group_vmax": {
+        "main": 785.679573059082,
+        "noise": 118.54059394836426
+      }
+    }
+  ]
+}

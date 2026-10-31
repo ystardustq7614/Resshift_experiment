@@ -89,6 +89,22 @@ max|x-(y+n)| = 0
 
 样例保持生成时的原始混合尺度，与 `dataset/` 中已经归一化的 float16 NPY 用途不同。
 
+### 样例可视化
+
+绘图脚本和结果集中保存在项目根目录的 `visualization/`，详见
+[可视化说明](../../visualization/README.md)。在项目根目录执行（需要 NumPy 和 Matplotlib）：
+
+```powershell
+python visualization/scripts/visualize_examples.py --output-dir visualization/das_examples_full_0-10.24s_128channels
+python visualization/scripts/visualize_examples.py --time-seconds 1 2 --output-dir visualization/das_examples_zoom_1-2s_128channels
+```
+
+输出目录必须不存在；生成六组 PNG/PDF，以及 `index.html` 和 `plot_metadata.json`。
+绘图复用 dev `f659525` 的 `visualize_das.py`，只调整样例标题和面板文字：
+合成干净信号、含噪观测、背景噪声 `x-y`。色图、colorbar、色阶计算、插值和布局沿用原实现；
+clean/noisy 共用显示窗口内合并绝对振幅的 P99.5 对称色阶，噪声独立计算。
+使用 NPZ 自带采样率，保留原始混合幅值，不做重新归一化或滤波。
+
 ## 3. `scripts/train_semisup_stage2.py`：可直接运行的训练脚本
 
 这是交付适配版，只读取本包 `dataset/` 中现成的 x/y 数据：
