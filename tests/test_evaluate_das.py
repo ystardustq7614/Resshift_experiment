@@ -13,7 +13,7 @@ import torch
 import matplotlib.pyplot as plt
 
 import evaluate_das as evaluation
-import visualize_das as visualization
+from visualization.scripts import visualize_das as visualization
 from models.script_util import create_gaussian_diffusion
 from models.unet import UNetModelSwin
 

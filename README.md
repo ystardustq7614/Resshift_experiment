@@ -1,5 +1,8 @@
 # ResShift DAS 训练代码
 
+已有绘图脚本与图像集中在 [visualization/](visualization/README.md)，可直接打开
+[服务器模型去噪结果图库](visualization/index.html) 查看原有全时长及1.0–2.2秒局部四联图。
+
 将 Swin U-Net / ResShift 用于配对 DAS 波场去噪：输入 noisy，监督目标 clean，使用普通 MSE。支持单卡 BF16、梯度累积、两类梯度检查点，以及完整 epoch 保存/下一 epoch 恢复。支持独立测试集完整15步采样评估与可视化；训练中尚未自动验证或按best选模。
 
 代码来自已验收的 R008：`bbb4c89`。本分支保留服务器训练与评估代码及回传日志；不合并回 dev。评估回归测试位于 `tests/test_evaluate_das.py`。
@@ -84,9 +87,9 @@ python evaluate_das.py \
   --device cuda
 
 # 默认绘制全部测试样本，每个样本生成一张四联图 PNG 和 PDF。
-python visualize_das.py \
+python visualization/scripts/visualize_das.py \
   --results outputs/das_4gpu_test/evaluation_results.json \
-  --output-dir outputs/das_4gpu_test/figures
+  --output-dir visualization/das_4gpu_test_full_denoising_comparison
 ```
 
 `--checkpoint` 只接受自己生成且可信的训练 checkpoint，默认使用其中保存的模型/扩散配置。可选 `--config` 接受原始配置或 `resolved_config.json`，并校验与 checkpoint 一致。默认 FP32 推理以延续既有评估口径；显存不足可显式加 `--precision bf16`，结果记录实际精度。CPU 使用 `--device cpu --precision fp32`。默认不裁剪预测振幅、不重复归一化；`--clip-denoised` 会在采样中将 x0 截到 [-1,1]，只有确认数据范围适用时才开启。
@@ -107,7 +110,7 @@ python visualize_das.py \
 例如将服务器评估目录同步到本地 `outputs/downloaded_eval/` 后：
 
 ```bash
-python visualize_das.py --results outputs/downloaded_eval/evaluation_results.json \
+python visualization/scripts/visualize_das.py --results outputs/downloaded_eval/evaluation_results.json \
   --output-dir outputs/downloaded_eval/figures --indices 0 1 2
 ```
 
@@ -139,11 +142,11 @@ error = np.load(root / result["absolute_errors_path"], mmap_mode="r")
 没有 checkpoint 或预测数组时，也可以直接预览训练集的 clean、noisy、真实噪声三图。此模式不显示去噪预测、不计算模型指标；预览模式、样本索引和参数保存在 `plot_metadata.json`，不叠加到图片上：
 
 ```bash
-python visualize_das.py --data-dir /data2/user/zyq/datasets/das-v1/dataset \
+python visualization/scripts/visualize_das.py --data-dir /data2/user/zyq/datasets/das-v1/dataset \
   --split train --indices 0 1 2 --output-dir outputs/train_preview
 
 # 局部放大；坐标仍显示原始时间采样点。
-python visualize_das.py --data-dir /data2/user/zyq/datasets/das-v1/dataset \
+python visualization/scripts/visualize_das.py --data-dir /data2/user/zyq/datasets/das-v1/dataset \
   --split train --indices 0 --time-samples 300 1800 --output-dir outputs/train_preview_zoom
 ```
 
@@ -154,9 +157,9 @@ python visualize_das.py --data-dir /data2/user/zyq/datasets/das-v1/dataset \
 加 `--zoom-time-samples START STOP`，每个选中样本会额外生成同一窗口的四联图，保留所有通道。窗口为从0开始的采样点范围 `[START,STOP)`，不改变预测数组或重新运行模型。若实际采样率为400 Hz，参考图的1.00～2.20秒对应 `[400,880)`：
 
 ```bash
-python visualize_das.py \
+python visualization/scripts/visualize_das.py \
   --results outputs/das_4gpu_test_gpu7/evaluation_results.json \
-  --output-dir outputs/das_4gpu_test_gpu7/figures_with_zoom \
+  --output-dir visualization/das_4gpu_test_gpu7_full_and_zoom_1.0-2.2s_denoising_comparison \
   --zoom-time-samples 400 880 --sample-rate 400
 ```
 
@@ -179,7 +182,7 @@ git pull --ff-only
 python -m zipfile -e outputs/matplotlib_offline_py310_linux.zip .
 python -m pip install --no-index --find-links matplotlib_offline_py310_linux/wheels -r matplotlib_offline_py310_linux/requirements-eval.txt
 python -c "import matplotlib; print(matplotlib.__version__)"
-python visualize_das.py --results outputs/das_4gpu_test/evaluation_results.json --output-dir outputs/das_4gpu_test/figures
+python visualization/scripts/visualize_das.py --results outputs/das_4gpu_test/evaluation_results.json --output-dir visualization/das_4gpu_test_full_denoising_comparison
 ```
 
 安装只读取本地 wheel，不连接 PyPI；不包含或请求安装 torch/CUDA 包。NumPy 1.26.4 作为依赖备用，已有满足要求的NumPy会保留。无需重新运行模型评估。ZIP中附带各wheel的SHA-256清单；ZIP自身SHA-256为 `9d9fd478e2ced504174178741514c1835bc77b6570e5b500a7a3aa27d2120b8d`。
