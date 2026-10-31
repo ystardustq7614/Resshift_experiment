@@ -98,7 +98,7 @@ class EvaluationTests(unittest.TestCase):
         clean = np.arange(16 * 32, dtype=np.float32).reshape(16, 32) / 100
         original = clean.copy()
         fig, limits = visualization.comparison_figure(
-            clean + 0.2, clean, clean * 0.9, title="Layout test", sample_rate=400,
+            clean + 0.2, clean, clean * 0.9, title="Layout test", footer="Hidden metrics", sample_rate=400,
             time_samples=(4, 20), vmax=0.5, noise_vmax=0.25, error_vmax=0.05,
         )
         try:
@@ -128,9 +128,12 @@ class EvaluationTests(unittest.TestCase):
             np.testing.assert_allclose(fig.axes[0].images[0].get_extent(), (-0.5, 15.5, 19.5 / 400, 3.5 / 400))
             np.testing.assert_array_equal(clean, original)
             fig.canvas.draw()
-            title_box = fig._suptitle.get_window_extent(fig.canvas.get_renderer())
-            self.assertLessEqual(title_box.y1, fig.bbox.y1)
-            self.assertGreaterEqual(title_box.y0, 0)
+            self.assertIsNone(fig._suptitle)
+            self.assertFalse(fig.texts)
+            self.assertTrue(all(not ax.texts for ax in fig.axes))
+            self.assertTrue(all(image.axes.get_title() for image in images))
+            self.assertEqual(images[0].axes.get_ylabel(), "Time (s)")
+            self.assertTrue(all(image.axes.get_xlabel() == "Relative channel" for image in images))
         finally:
             plt.close(fig)
 

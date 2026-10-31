@@ -136,7 +136,7 @@ error = np.load(root / result["absolute_errors_path"], mmap_mode="r")
 
 分位数只在当前显示时间窗口内计算；为零时回退到该组最大绝对值，全零信号组使用安全范围[-1,1]，全零绝对误差使用[0,1]。`--vmax` 固定主信号上限，`--noise-vmax` 仅用于数据预览的噪声图，`--error-vmax` 固定绝对误差上限。元数据记录误差定义、各自色图、`group_vmax` 和 `display_saturation_fraction`（原始显示窗口内超过各面板色阶的采样点比例）。裁剪只限定显示色阶，不对原数组执行平滑、滤波或降采样，不改动模型输入与评估指标。
 
-没有 checkpoint 或预测数组时，也可以直接预览训练集的 clean、noisy、真实噪声三图。此模式明确标注 `PAIRED DATA PREVIEW ONLY`，不显示去噪预测，不计算模型指标：
+没有 checkpoint 或预测数组时，也可以直接预览训练集的 clean、noisy、真实噪声三图。此模式不显示去噪预测、不计算模型指标；预览模式、样本索引和参数保存在 `plot_metadata.json`，不叠加到图片上：
 
 ```bash
 python visualize_das.py --data-dir /data2/user/zyq/datasets/das-v1/dataset \
@@ -147,7 +147,7 @@ python visualize_das.py --data-dir /data2/user/zyq/datasets/das-v1/dataset \
   --split train --indices 0 --time-samples 300 1800 --output-dir outputs/train_preview_zoom
 ```
 
-默认纵轴为采样点，避免从示意图猜测物理采样率。已知实际采样率时传 `--sample-rate <实际Hz>`，纵轴即可显示秒。可选 `--indices 0 6 12` 只绘制指定样本；`--time-samples 0 480` 只显示前480个时间采样点，图上指标仍对应完整样本。绘图参数保存在 `plot_metadata.json`。新版结果默认使用随目录同步的配对数组；也可用 `--data-dir` 和 `--predictions` 显式覆盖路径，两者必须来自同一次评估，脚本会校验形状与样本数。
+默认纵轴为采样点，避免从示意图猜测物理采样率。已知实际采样率时传 `--sample-rate <实际Hz>`，纵轴即可显示秒。可选 `--indices 0 6 12` 只绘制指定样本；`--time-samples 0 480` 只显示前480个时间采样点，评估JSON中的指标仍对应完整样本。图片仅保留面板标题、坐标轴标签和colorbar说明；样本信息、参数和评估指标不显示在图上。绘图参数保存在 `plot_metadata.json`。新版结果默认使用随目录同步的配对数组；也可用 `--data-dir` 和 `--predictions` 显式覆盖路径，两者必须来自同一次评估，脚本会校验形状与样本数。
 
 ### 同时保存全图与局部纹理对比
 

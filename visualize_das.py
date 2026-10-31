@@ -28,7 +28,7 @@ def symmetric_limit(arrays, percentile, manual=None, scale=1.0):
     return limit or 1.0
 
 
-def comparison_figure(noisy, clean, prediction, *, title, sample_rate=None,
+def comparison_figure(noisy, clean, prediction, *, title=None, sample_rate=None,
                       time_samples=None, vmax=None, noise_vmax=None, error_vmax=None,
                       percentile=99.5, vmax_scale=1.0, footer=""):
     """[channel,time]；prediction=None 时只预览真实配对数据，不伪造预测。"""
@@ -64,7 +64,7 @@ def comparison_figure(noisy, clean, prediction, *, title, sample_rate=None,
     dt = 1.0 / sample_rate if sample_rate is not None else 1.0
     extent = (-0.5, clean.shape[0] - 0.5, (stop - 0.5) * dt, (start - 0.5) * dt)
     fig = plt.figure(figsize=(18 if prediction is not None else 16, 6.5), layout="constrained")
-    grid = fig.add_gridspec(3, len(panels), height_ratios=[1, 0.055, 0.18],
+    grid = fig.add_gridspec(2, len(panels), height_ratios=[1, 0.055],
                            hspace=0.08, wspace=0.05)
     first_ax, images = None, {}
     norms = {group: (Normalize(vmin=0.0, vmax=limit) if group == "error"
@@ -94,19 +94,8 @@ def comparison_figure(noisy, clean, prediction, *, title, sample_rate=None,
                            format=FormatStrFormatter("%.3g"))
         bar.set_label(label, fontsize=10)
         bar.ax.tick_params(labelsize=9)
-    foot = fig.add_subplot(grid[-1, :])
-    foot.set_axis_off()
-    text = (footer + ("\n" if footer else "") + "Original amplitudes | nearest-neighbor display"
-            + f" | auto limits P{percentile:g} x {vmax_scale:g}")
-    foot.text(0.5, 0.5, text, ha="center", va="center", fontsize=10, transform=foot.transAxes)
-    fig.suptitle(title, fontsize=14)
+    # title/footer 保留以兼容旧调用；图中仅显示面板标题、坐标轴和色条说明。
     return fig, limits
-
-
-def metric_label(row):
-    relative = row["relative_l2"]
-    relative = f"{relative:.4f}" if relative is not None else "undefined (zero truth)"
-    return f"RMSE={row['rmse']:.4f} | relative L2={relative} | SSIM={row['ssim']:.4f}"
 
 
 def main():
@@ -198,19 +187,12 @@ def main():
         "figures": [],
     }
     # 先验证首图参数，再创建目录，避免参数错误留下空输出目录。
-    progress = result.get("checkpoint_progress", {}).get("global_step", "unknown") if result else None
     jobs = [(i, window, suffix) for i in indices for window, suffix in windows]
     for count, (i, window, suffix) in enumerate(jobs):
-        title = (f"{split}[{i}] | checkpoint updates: {progress} | full 15-step sampling" if result
-                 else f"{split}[{i}] | PAIRED DATA PREVIEW ONLY - no model prediction")
-        if window is not None:
-            title += f" | samples {window[0]}:{window[1]}"
-        footer = (f"Noisy: {metric_label(result['baseline_per_sample'][i])}\n"
-                  f"Denoised: {metric_label(result['per_sample'][i])}") if result else ""
         print(f"Rendering {split}[{i}]{suffix} ...", flush=True)
         fig, limits = comparison_figure(
             noisy[i], clean[i], prediction[i] if prediction is not None else None,
-            title=title, sample_rate=args.sample_rate, footer=footer,
+            sample_rate=args.sample_rate,
             time_samples=window, vmax=args.vmax, noise_vmax=args.noise_vmax,
             error_vmax=args.error_vmax, percentile=args.percentile, vmax_scale=args.vmax_scale,
         )
