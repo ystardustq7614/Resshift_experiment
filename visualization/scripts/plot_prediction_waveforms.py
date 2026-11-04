@@ -17,7 +17,7 @@ FULL = "full_0-10.24s_prediction_truth_absolute_error"
 ZOOM = "zoom_1-2s_prediction_truth_absolute_error"
 
 
-def waveform_figure(prediction, truth, *, sample_index, time_samples):
+def waveform_figure(prediction, truth, *, sample_index, time_samples, channel_index=CHANNEL):
     """Render exact samples without normalizing, filtering or clipping amplitudes."""
     if (prediction.ndim != 1 or truth.shape != prediction.shape
             or not np.isfinite(prediction).all() or not np.isfinite(truth).all()):
@@ -33,7 +33,7 @@ def waveform_figure(prediction, truth, *, sample_index, time_samples):
     ax.plot(time, prediction, color="#4995ce", lw=0.8, label="Model prediction", zorder=2)
     ax.plot(time, truth, color="#ed4848", lw=0.8, label="Ground truth", zorder=3)
     ax.plot(time, error, color="0.4", lw=0.8, ls=":", label="Error |prediction - truth|", zorder=4)
-    ax.set_title(f"Test sample {sample_index:04d} | Center channel {CHANNEL} | "
+    ax.set_title(f"Test sample {sample_index:04d} | Channel {channel_index} | "
                  f"{start / SAMPLE_RATE:g}-{stop / SAMPLE_RATE:g} s", fontsize=12)
     ax.set_xlabel("Time (s) [sampling interval dt = 2.5 ms]")
     ax.set_ylabel("Amplitude (evaluation data scale)")

@@ -34,6 +34,17 @@ class PredictionWaveformTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             waveform_figure(trace, trace, sample_index=0, time_samples=(0, 400))
 
+    def test_selected_channel_is_labeled_correctly(self):
+        trace = np.zeros(4096)
+        fig = waveform_figure(trace, trace, sample_index=6,
+                              time_samples=(1100, 1300), channel_index=28)
+        try:
+            self.assertIn("Channel 28", fig.axes[0].get_title())
+            np.testing.assert_array_equal(fig.axes[0].lines[0].get_xdata(),
+                                          np.arange(1100, 1300) / 400)
+        finally:
+            plt.close(fig)
+
 
 if __name__ == "__main__":
     unittest.main()
