@@ -8,6 +8,7 @@
 | `scripts/plot_prediction_waveforms.py` | 绘制模型预测、真值及绝对误差的中心通道波形 |
 | `scripts/plot_selected_prediction_waveforms.py` | 按指定测试样本、通道和窗口绘制六组局部波形 |
 | `scripts/plot_signal_decomposition.py` | 七组信号分解及相邻通道对照，残差保留正负号 |
+| `scripts/plot_fk_spectrum.py` | 单个数据集样本的 clean、noisy、噪声 F-K 幅度谱，共用 dB 色阶 |
 | `das_4gpu_test_full_denoising_comparison/` | das_4gpu_test 的36组全时长六面板对比图，error 使用独立 magma 绝对误差色阶 |
 | `das_4gpu_test_gpu7_full_denoising_comparison/` | das_4gpu_test_gpu7 的36组全时长去噪对比图 |
 | `das_4gpu_test_gpu7_full_and_zoom_1.0-2.2s_denoising_comparison/` | 同一批36个样本的全图及1.0–2.2秒局部去噪对比图，共72组 |
@@ -27,6 +28,25 @@
 
 今后绘图使用 `python visualization/scripts/visualize_das.py`，参数与原脚本一致。
 输出目录必须不存在，重新绘制时需指定新的目录。
+
+## F-K 谱单样本预览
+
+读取正式配对 NPY 的完整 `[channel,time]` 样本，不需要模型预测。每通道去时间均值后，
+在通道和时间两个方向加 Hann 窗以减少边缘泄漏，再用 NumPy `rfft2` 计算二维幅度谱。
+空间轴仅做 `fftshift`，保留正负波数；时间轴展示非负频率。
+幅度除以窗权重总和，三个面板共用完整三组谱的最大幅度为参考，显示 `20*log10(A/A_ref)`，默认色阶为 `[-60,0] dB`。
+这是相对 Fourier 幅度谱，不是经物理标定的功率谱密度；原数组不修改，也不逐图独立归一化。
+
+采样率沿用数据集声明的 400 Hz；通道物理间距未知，波数单位为 `cycles/channel`。
+NumPy 正向变换约定下，`cos(2π(f*t-k*c))` 在 `(-k,+f)` 处出现谱峰，不据此直接标注物理传播方向。
+参考 [NumPy rfft2](https://numpy.org/doc/stable/reference/generated/numpy.fft.rfft2.html)。
+以下仅画训练集样本0的一张三联图；`--max-frequency 50` 只限制显示范围，计算仍使用全部4096点和128通道。
+省略该参数则显示至 Nyquist 频率。输出320 DPI PNG、PDF与记录源样本哈希、FFT参数和公共参考值的元数据。
+
+```powershell
+python visualization/scripts/plot_fk_spectrum.py --data-dir DAS_Semisynthetic_Test/DAS_Semisynthetic_Test/dataset --split train --index 0 --sample-rate 400 --max-frequency 50 --output-dir visualization/fk_train0000_preview
+python -m unittest discover -s tests -p test_fk_spectrum.py -v
+```
 
 ## 单通道波形
 

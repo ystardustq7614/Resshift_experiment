@@ -1,0 +1,46 @@
+{
+  "sample_rate_hz": 400.0,
+  "channel_spacing": "unknown; index spacing = 1 channel",
+  "input_shape": [
+    128,
+    4096
+  ],
+  "frequency_display_hz": [
+    0,
+    50.0
+  ],
+  "frequency_resolution_hz": 0.09765625,
+  "wavenumber_resolution_cycles_per_channel": 0.0078125,
+  "preprocessing": "subtract each channel's time mean; separable symmetric Hann window",
+  "transform": "abs(fftshift(rfft2(windowed_field), axes=0)) / sum(window); no zero padding",
+  "k_sign_convention": "NumPy forward FFT: cos(2*pi*(f*t-k*c)) peaks at (-k,+f)",
+  "spectrum": "Fourier amplitude, not calibrated PSD; nonnegative temporal frequencies",
+  "db_definition": "20*log10(amplitude/reference); shared full-spectrum peak over all 3 panels",
+  "reference_amplitude": 0.015703338058997315,
+  "all_spectra_zero": false,
+  "color_limits_db": [
+    -60,
+    0
+  ],
+  "colormap": "magma",
+  "dpi": 320,
+  "data_scale": "original paired data scale; source arrays unchanged",
+  "split": "train",
+  "sample_index": 0,
+  "sources": [
+    {
+      "path": "E:\\VS project\\261023_Yuqing_Resshift_expertiment\\DAS_Semisynthetic_Test\\DAS_Semisynthetic_Test\\dataset\\train_x.npy",
+      "dtype": "float16",
+      "selected_sample_sha256": "1d4c806e0fcb797fc0d7c23fd9de389a68606882b093f0b71b1540beb6bd0dec"
+    },
+    {
+      "path": "E:\\VS project\\261023_Yuqing_Resshift_expertiment\\DAS_Semisynthetic_Test\\DAS_Semisynthetic_Test\\dataset\\train_y.npy",
+      "dtype": "float16",
+      "selected_sample_sha256": "2eee4befe2bf5d5c2ea9b3e084782c631ec3eb46fcbd321395434a8cdc205528"
+    }
+  ],
+  "figures": [
+    "train_0000_fk.png",
+    "train_0000_fk.pdf"
+  ]
+}
