@@ -1,0 +1,20 @@
+[
+  {
+    "branch": "codex/weak-signal-diagnosis",
+    "before": "003afb3f5f0196021cf5e015718d294050b9653a",
+    "after": "69005d82d877fc85c86263534db1014b528e89f0",
+    "resolved_documentation_conflicts": [
+      "docs/integration_20261115/README.md"
+    ],
+    "policy": "keep primary current guide; incoming variant archived; non-documentation code unchanged"
+  },
+  {
+    "branch": "test/dataset",
+    "before": "69005d82d877fc85c86263534db1014b528e89f0",
+    "after": "5e98db4e2776d6eeedadc02815e505040905ed8f",
+    "resolved_documentation_conflicts": [
+      "docs/RESEARCH_MAINLINE.md"
+    ],
+    "policy": "keep primary current guide; incoming variant archived; non-documentation code unchanged"
+  }
+]

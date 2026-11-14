@@ -7890,10 +7890,10 @@
   {
     "workspace": "261023_Yuqing_Resshift_weak_signal",
     "original_path": "run_full_noise_amplitude_inference.py",
-    "preserved_path": "run_full_noise_amplitude_inference.py",
+    "preserved_path": "backups/integration_20261115/original_261023_Yuqing_Resshift_weak_signal/run_full_noise_amplitude_inference.py",
     "sha256": "feae1baf5db7fccbd0534bc8cceadff8bf0926bdb60e5d84fd6ed3065fccbc9e",
     "size": 13234,
-    "action": "identical_in_integrated_workspace"
+    "action": "original_bytes_preserved_in_archive"
   },
   {
     "workspace": "261023_Yuqing_Resshift_weak_signal",

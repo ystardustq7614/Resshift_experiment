@@ -12,3 +12,18 @@ def saved_path(value, *, root=ROOT):
         if part in WORKTREES:
             return Path(root).joinpath(*parts[index + 1:])
     return Path(value)
+
+
+def saved_source_path(value, checksum, *, root=ROOT):
+    from prepare_control_inputs import digest
+
+    path = saved_path(value, root=root)
+    candidates = [path]
+    if path.suffix == '.py' and path.is_relative_to(root):
+        relative = path.relative_to(root)
+        candidates.extend(Path(root) / 'backups/integration_20261115' /
+                          ('original_' + name) / relative for name in WORKTREES)
+    for candidate in candidates:
+        if candidate.is_file() and digest(candidate) == checksum:
+            return candidate
+    raise ValueError(f'No preserved source matches the recorded SHA-256: {value}')

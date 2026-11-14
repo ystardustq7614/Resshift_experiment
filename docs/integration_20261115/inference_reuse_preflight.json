@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "all36_existing_control_reuse_preflight": "passed",
+  "launch_intercepted_before_subprocess": true,
+  "formal_inference_launched": false,
+  "existing_preparation_metadata_unchanged": true,
+  "source_paths_inside_primary_workspace": true,
+  "checkpoint_argument": "E:\\VS project\\261023_Yuqing_Resshift_expertiment\\runs\\das_4gpu\\checkpoints\\last.pt",
+  "temporary_failed_manifest": "expected interception record; removed with temporary directory"
+}

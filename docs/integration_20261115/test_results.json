@@ -1,11 +1,11 @@
 {
   "status": "passed",
-  "test_count": 52,
+  "test_count": 55,
   "formal_checkpoint_inference_rerun": false,
   "suites": [
     {
       "command": "python -m unittest discover -s tests -v",
-      "tests": 28,
+      "tests": 31,
       "result": "OK"
     },
     {

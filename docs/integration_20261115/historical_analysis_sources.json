@@ -1,0 +1,187 @@
+{
+  "status": "passed",
+  "sources_checked": 36,
+  "failed": [],
+  "entries": [
+    {
+      "recorded_path": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\noise_amplitude_sweep_all36_20261113\\run.json",
+      "resolved_path": "outputs\\noise_amplitude_sweep_all36_20261113\\run.json",
+      "sha256": "ef8b2c801243b0be9b7b044f35bee4dea3d69c1a12701c79a4c904c1efe53985"
+    },
+    {
+      "recorded_path": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\analyze_full_noise_amplitude_sweep.py",
+      "resolved_path": "backups\\integration_20261115\\original_261023_Yuqing_Resshift_weak_signal\\analyze_full_noise_amplitude_sweep.py",
+      "sha256": "ef76f5b56750ba48b321ce82396874a23cc8e9ea7a33fc71838e45cd9d5aa6be"
+    },
+    {
+      "recorded_path": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\analyze_noise_amplitude_sweep.py",
+      "resolved_path": "backups\\integration_20261115\\original_261023_Yuqing_Resshift_weak_signal\\analyze_noise_amplitude_sweep.py",
+      "sha256": "86aaf7cb3440db6aaf26042c0f9801b095828645d0e029ee94305c7cbde108ba"
+    },
+    {
+      "recorded_path": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\analyze_control_results.py",
+      "resolved_path": "analyze_control_results.py",
+      "sha256": "621219913a9a2f4fe60f8d787c33fdc35757c682ea44a0ca778d05767aad5811"
+    },
+    {
+      "recorded_path": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\noise_amplitude_sweep_all36_20261113\\review_20261113.json",
+      "resolved_path": "outputs\\noise_amplitude_sweep_all36_20261113\\review_20261113.json",
+      "sha256": "b583b229fd179a5272751c6c853e6405e5b711278e8e738d46f28e71085d633c"
+    },
+    {
+      "recorded_path": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\noise_amplitude_sweep_20261113\\analysis_20261113\\report.md",
+      "resolved_path": "outputs\\noise_amplitude_sweep_20261113\\analysis_20261113\\report.md",
+      "sha256": "b00ccb4adaa9ce02be725c1022f58da27d7650ac4779db233826ac4c20c75170"
+    },
+    {
+      "recorded_path": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\weak_signal_controls_20261112\\clean_only\\evaluation_results.json",
+      "resolved_path": "outputs\\weak_signal_controls_20261112\\clean_only\\evaluation_results.json",
+      "sha256": "15ab3a7bfe0c02d324e83381f8ba71d27911d9f8a4edb724fa9fb34082191b73"
+    },
+    {
+      "recorded_path": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\weak_signal_controls_20261112\\clean_only\\evaluation_results_inputs.npy",
+      "resolved_path": "outputs\\weak_signal_controls_20261112\\clean_only\\evaluation_results_inputs.npy",
+      "sha256": "26745a84e3ba72ed9ce608d2b421aea94ddd22782dbed2dd74e7185fd02f8913"
+    },
+    {
+      "recorded_path": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\weak_signal_controls_20261112\\clean_only\\evaluation_results_targets.npy",
+      "resolved_path": "outputs\\weak_signal_controls_20261112\\clean_only\\evaluation_results_targets.npy",
+      "sha256": "26745a84e3ba72ed9ce608d2b421aea94ddd22782dbed2dd74e7185fd02f8913"
+    },
+    {
+      "recorded_path": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\weak_signal_controls_20261112\\clean_only\\evaluation_results_predictions.npy",
+      "resolved_path": "outputs\\weak_signal_controls_20261112\\clean_only\\evaluation_results_predictions.npy",
+      "sha256": "34cb9397656d535fd05ebecbbf6d2857a3db8da2cd51af6c7694d5a7635727c9"
+    },
+    {
+      "recorded_path": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\weak_signal_controls_20261112\\clean_only\\evaluation_results_absolute_errors.npy",
+      "resolved_path": "outputs\\weak_signal_controls_20261112\\clean_only\\evaluation_results_absolute_errors.npy",
+      "sha256": "688e40e2c3335f9f929c438017d71d70cdaaf24c835fc211bdd7ffbab1b7f10c"
+    },
+    {
+      "recorded_path": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p125\\evaluation_results.json",
+      "resolved_path": "outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p125\\evaluation_results.json",
+      "sha256": "44efe7e71597abbb633520df787ffc5297663028114b3fa8bb416257b22bc0dd"
+    },
+    {
+      "recorded_path": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p125\\evaluation_results_inputs.npy",
+      "resolved_path": "outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p125\\evaluation_results_inputs.npy",
+      "sha256": "5187fa0d750db68cb3f17620c6906f7b37b0793e17e784c57c42e09000d7c53e"
+    },
+    {
+      "recorded_path": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p125\\evaluation_results_targets.npy",
+      "resolved_path": "outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p125\\evaluation_results_targets.npy",
+      "sha256": "62fadbee9f4c226727b4c5e266e3318211d079afabc150104bb7f3a09a28c5fa"
+    },
+    {
+      "recorded_path": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p125\\evaluation_results_predictions.npy",
+      "resolved_path": "outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p125\\evaluation_results_predictions.npy",
+      "sha256": "2ead4cac1ac54621c926e0bc426fe89f34b4a47936f5d83bfa90b7ac5aa9c61f"
+    },
+    {
+      "recorded_path": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p125\\evaluation_results_absolute_errors.npy",
+      "resolved_path": "outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p125\\evaluation_results_absolute_errors.npy",
+      "sha256": "0ad4d21a4722a69c93382ad9931281d9ec83cb97d158fecb21d7ad3d2dba0a60"
+    },
+    {
+      "recorded_path": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p25\\evaluation_results.json",
+      "resolved_path": "outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p25\\evaluation_results.json",
+      "sha256": "82f62c793b1cfe827e12097bb1b9d36d8efa0bc5b65ff3abd276fb464da26aa1"
+    },
+    {
+      "recorded_path": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p25\\evaluation_results_inputs.npy",
+      "resolved_path": "outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p25\\evaluation_results_inputs.npy",
+      "sha256": "5edf1bd7ca86cafbf25507c4787a7420afe68022f4785247a0ecbb55097a308f"
+    },
+    {
+      "recorded_path": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p25\\evaluation_results_targets.npy",
+      "resolved_path": "outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p25\\evaluation_results_targets.npy",
+      "sha256": "62fadbee9f4c226727b4c5e266e3318211d079afabc150104bb7f3a09a28c5fa"
+    },
+    {
+      "recorded_path": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p25\\evaluation_results_predictions.npy",
+      "resolved_path": "outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p25\\evaluation_results_predictions.npy",
+      "sha256": "ee967fdaaa827cce8c3e596777604adb5ea7f1c074ac1525df55a369c41495e4"
+    },
+    {
+      "recorded_path": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p25\\evaluation_results_absolute_errors.npy",
+      "resolved_path": "outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p25\\evaluation_results_absolute_errors.npy",
+      "sha256": "2456f111e2964545ea910c46661e8fef3c717438c94888667a863485f2f2031e"
+    },
+    {
+      "recorded_path": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p5\\evaluation_results.json",
+      "resolved_path": "outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p5\\evaluation_results.json",
+      "sha256": "d188ff2ffbab76e4f6909c4e506748c2ce978123669a10b69be07be8c6fe18b2"
+    },
+    {
+      "recorded_path": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p5\\evaluation_results_inputs.npy",
+      "resolved_path": "outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p5\\evaluation_results_inputs.npy",
+      "sha256": "08ff419f153a4c34dcb1d57982fefeba103047020666f10a1fc861662445481d"
+    },
+    {
+      "recorded_path": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p5\\evaluation_results_targets.npy",
+      "resolved_path": "outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p5\\evaluation_results_targets.npy",
+      "sha256": "62fadbee9f4c226727b4c5e266e3318211d079afabc150104bb7f3a09a28c5fa"
+    },
+    {
+      "recorded_path": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p5\\evaluation_results_predictions.npy",
+      "resolved_path": "outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p5\\evaluation_results_predictions.npy",
+      "sha256": "b2b359e69cd306e0207031bae0d7e750f13f727c77399354b79cebae7e8f9dc0"
+    },
+    {
+      "recorded_path": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p5\\evaluation_results_absolute_errors.npy",
+      "resolved_path": "outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p5\\evaluation_results_absolute_errors.npy",
+      "sha256": "e0b0f491222d650aed865d08ba5e14264a695eaef039beae2fc9d01658505a8e"
+    },
+    {
+      "recorded_path": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p75\\evaluation_results.json",
+      "resolved_path": "outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p75\\evaluation_results.json",
+      "sha256": "c030edc2c801cef37a51ecd368c7a511227284b0337b00da6854c92e8bc41e06"
+    },
+    {
+      "recorded_path": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p75\\evaluation_results_inputs.npy",
+      "resolved_path": "outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p75\\evaluation_results_inputs.npy",
+      "sha256": "1a3e45035a7072f8ad7c69f607b8bf3d50c1a9964223ebcee5ca3572749786f1"
+    },
+    {
+      "recorded_path": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p75\\evaluation_results_targets.npy",
+      "resolved_path": "outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p75\\evaluation_results_targets.npy",
+      "sha256": "62fadbee9f4c226727b4c5e266e3318211d079afabc150104bb7f3a09a28c5fa"
+    },
+    {
+      "recorded_path": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p75\\evaluation_results_predictions.npy",
+      "resolved_path": "outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p75\\evaluation_results_predictions.npy",
+      "sha256": "46b62adab4d1bdfaf987ffccf6012cb42d53180a78d356b7c5cf15f3e33074f8"
+    },
+    {
+      "recorded_path": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p75\\evaluation_results_absolute_errors.npy",
+      "resolved_path": "outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p75\\evaluation_results_absolute_errors.npy",
+      "sha256": "53a510b067795e2cc4c9421cc95d9d6f0c9a9c65f96d86b5c9648088c7743a79"
+    },
+    {
+      "recorded_path": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\weak_signal_controls_20261112\\noisy_baseline\\evaluation_results.json",
+      "resolved_path": "outputs\\weak_signal_controls_20261112\\noisy_baseline\\evaluation_results.json",
+      "sha256": "d636eab4355322c0a8d105c2d3d0597afb5701b7c4547b7f0245b2ed9da2e85f"
+    },
+    {
+      "recorded_path": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\weak_signal_controls_20261112\\noisy_baseline\\evaluation_results_inputs.npy",
+      "resolved_path": "outputs\\weak_signal_controls_20261112\\noisy_baseline\\evaluation_results_inputs.npy",
+      "sha256": "a0a9711f709a527c95b1f4d02f64785bd4a5dd1ed2a45734ac1f1f95eca21121"
+    },
+    {
+      "recorded_path": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\weak_signal_controls_20261112\\noisy_baseline\\evaluation_results_targets.npy",
+      "resolved_path": "outputs\\weak_signal_controls_20261112\\noisy_baseline\\evaluation_results_targets.npy",
+      "sha256": "26745a84e3ba72ed9ce608d2b421aea94ddd22782dbed2dd74e7185fd02f8913"
+    },
+    {
+      "recorded_path": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\weak_signal_controls_20261112\\noisy_baseline\\evaluation_results_predictions.npy",
+      "resolved_path": "outputs\\weak_signal_controls_20261112\\noisy_baseline\\evaluation_results_predictions.npy",
+      "sha256": "69283414f0499617f97e8d138321a568d611f391b39e926d14a2960d66ce3202"
+    },
+    {
+      "recorded_path": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\weak_signal_controls_20261112\\noisy_baseline\\evaluation_results_absolute_errors.npy",
+      "resolved_path": "outputs\\weak_signal_controls_20261112\\noisy_baseline\\evaluation_results_absolute_errors.npy",
+      "sha256": "6cf80a126af3a068128ce17a6c11693c8e44c8acbfec466fec36a6ad21627235"
+    }
+  ]
+}

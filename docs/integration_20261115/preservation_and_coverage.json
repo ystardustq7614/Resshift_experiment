@@ -6,8 +6,8 @@
   "workspaces": {
     "261023_Yuqing_Resshift_expertiment": {
       "instruction_files": 123,
-      "directories_covered": 173,
-      "inherited_directories": 50
+      "directories_covered": 179,
+      "inherited_directories": 56
     },
     "261023_Yuqing_Resshift_weak_signal": {
       "instruction_files": 77,

@@ -1,0 +1,52 @@
+[
+  {
+    "source_snapshot": "261023_Yuqing_Resshift_weak_signal/analyze_full_noise_amplitude_sweep.py",
+    "line_endings_normalized_for_comparison_only": true,
+    "status": "passed"
+  },
+  {
+    "source_snapshot": "261023_Yuqing_Resshift_weak_signal/analyze_noise_amplitude_sweep.py",
+    "line_endings_normalized_for_comparison_only": true,
+    "status": "passed"
+  },
+  {
+    "source_snapshot": "261023_Yuqing_Resshift_weak_signal/run_full_noise_amplitude_inference.py",
+    "line_endings_normalized_for_comparison_only": true,
+    "status": "passed"
+  },
+  {
+    "source_snapshot": "261023_Yuqing_Resshift_weak_signal/evaluate_das.py",
+    "line_endings_normalized_for_comparison_only": true,
+    "status": "passed"
+  },
+  {
+    "source_snapshot": "261023_Yuqing_Resshift_weak_signal/tests/test_evaluate_das.py",
+    "line_endings_normalized_for_comparison_only": true,
+    "status": "passed"
+  },
+  {
+    "source_snapshot": "261023_Yuqing_Resshift_expertiment/visualization/scripts/plot_noise_sweep_triptychs.py",
+    "line_endings_normalized_for_comparison_only": true,
+    "status": "passed"
+  },
+  {
+    "source_snapshot": "261023_Yuqing_Resshift_expertiment/visualization/scripts/analyze_recovery_locations.py",
+    "line_endings_normalized_for_comparison_only": true,
+    "status": "passed"
+  },
+  {
+    "source_snapshot": "261023_Yuqing_Resshift_expertiment/visualization/scripts/prepare_recovery_report_figures.py",
+    "line_endings_normalized_for_comparison_only": true,
+    "status": "passed"
+  },
+  {
+    "source_snapshot": "261023_Yuqing_Resshift_expertiment/docs/report_materials_20261114/汇报文案.md",
+    "line_endings_normalized_for_comparison_only": true,
+    "status": "passed"
+  },
+  {
+    "source_snapshot": "261023_Yuqing_Resshift_expertiment/docs/dataset_noise_analysis_plan_20261114.md",
+    "line_endings_normalized_for_comparison_only": true,
+    "status": "passed"
+  }
+]

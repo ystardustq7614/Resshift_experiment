@@ -11,6 +11,7 @@ import numpy as np
 
 from prepare_control_inputs import digest
 from run_noise_amplitude_inference import SEED
+from visualization.scripts.result_paths import saved_path
 
 ROOT = Path(__file__).resolve().parent
 MIDDLE_ALPHAS = (0.125, 0.25, 0.5, 0.75)
@@ -81,6 +82,7 @@ def run(data_dir, output_dir, checkpoint):
     assert prep['status'] == 'completed' and prep['original_sample_indices'] == list(range(36))
     assert prep['shape'] == [36, 128, 4096]
     assert [c['alpha'] for c in prep['cases']] == list(MIDDLE_ALPHAS)
+    prep['source_sha256'] = {str(saved_path(p)): h for p, h in prep['source_sha256'].items()}
     for path, checksum in prep['source_sha256'].items():
         assert digest(Path(path)) == checksum
     for case in prep['cases']:
@@ -100,7 +102,7 @@ def run(data_dir, output_dir, checkpoint):
         assert meta['checkpoint_progress'] == {'epoch': 107, 'global_step': 1620}
         assert meta['seed'] == SEED and meta['precision'] == 'bf16'
         assert meta['diffusion_steps'] == 15 and meta['clip_denoised'] is False
-        assert Path(meta['checkpoint']).resolve() == checkpoint
+        assert saved_path(meta['checkpoint']).resolve() == checkpoint
         current = (meta['model_config'], meta['diffusion_config'])
         if config is not None:
             assert current == config

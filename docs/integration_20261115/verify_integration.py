@@ -11,7 +11,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / 'visualization/scripts'))
 from analyze_control_results import digest, signal_metrics
 from plot_noise_sweep_triptychs import ALPHAS, load_region
-from result_paths import saved_path
+from result_paths import saved_path, saved_source_path
 
 OUT = Path(__file__).resolve().parent
 RESULTS = ROOT / 'outputs/noise_amplitude_sweep_all36_20261113'
@@ -38,7 +38,7 @@ def main():
     assert run['status'] == 'completed' and run['inference_integrity_checks'] == 'passed'
     assert analysis['status'] == 'completed' and analysis['conclusions_valid'] is True
     assert run['original_sample_indices'] == list(range(36))
-    protected = {saved_path(p): h for p, h in run['source_sha256'].items()}
+    protected = {saved_source_path(p, h): h for p, h in run['source_sha256'].items()}
     protected[saved_path(run['checkpoint'])] = run['checkpoint_sha256']
     assert all(p.is_relative_to(ROOT) and digest(p) == h for p, h in protected.items())
     old = {(float(r['alpha']), r['region'], int(r['sample_index'])): r

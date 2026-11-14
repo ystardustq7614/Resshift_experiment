@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "verified_content_commit": "5e98db4e2776d6eeedadc02815e505040905ed8f",
+  "verification_artifacts_committed_after_this_content_commit": true,
+  "backup": "E:\\VS project\\resshift_merge_backup_20261115_042153",
+  "backup_verified": true,
+  "original_files_preserved": 1436,
+  "directory_coverage": {
+    "261023_Yuqing_Resshift_expertiment": {
+      "instruction_files": 123,
+      "directories_covered": 179,
+      "inherited_directories": 56
+    },
+    "261023_Yuqing_Resshift_weak_signal": {
+      "instruction_files": 77,
+      "directories_covered": 81,
+      "inherited_directories": 4
+    }
+  },
+  "local_branches_covered": 8,
+  "non_integration_branch_code_trees_unchanged": true,
+  "source_branch_tips_are_ancestors": true,
+  "unmerged_entries": 0,
+  "original_workspaces_retained": true,
+  "weak_signal_original_tracked_edits_retained": true,
+  "test_count": 52,
+  "saved_sample_window_conditions_recomputed": 648,
+  "protected_run_and_checkpoint_hash_checks": 16,
+  "application_failure_threshold": "not yet agreed by user",
+  "remote_refs_tags_stashes_unchanged": true,
+  "no_push_publish_or_formal_training": true
+}

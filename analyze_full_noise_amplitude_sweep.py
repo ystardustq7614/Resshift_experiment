@@ -12,7 +12,7 @@ import torch
 from analyze_noise_amplitude_sweep import measure, snr_improvement, write_csv, plt
 from evaluate_das import calculate_ssim, make_gaussian_window
 from prepare_control_inputs import digest
-from visualization.scripts.result_paths import saved_path
+from visualization.scripts.result_paths import saved_path, saved_source_path
 
 ROOT = Path(__file__).resolve().parent
 ALPHAS = [0, .125, .25, .5, .75, 1]
@@ -185,7 +185,7 @@ def analyze(results, output):
     cases = sorted(run['cases'], key=lambda c: c['alpha'])
     assert [c['alpha'] for c in cases] == ALPHAS and all(c['status'] == 'completed' for c in cases)
     for path, checksum in run['source_sha256'].items():
-        assert digest(saved_path(path)) == checksum
+        assert digest(saved_source_path(path, checksum)) == checksum
     assert digest(saved_path(run['checkpoint'])) == run['checkpoint_sha256']
     paths = [run_path, Path(__file__), ROOT / 'analyze_noise_amplitude_sweep.py', ROOT / 'analyze_control_results.py']
     review_path = results / 'review_20261113.json'
