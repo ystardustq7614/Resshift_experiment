@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "verified_content_commit": "5e98db4e2776d6eeedadc02815e505040905ed8f",
+  "verified_content_commit": "17829ef0b0dd685eac8e0efa69de912d9ea7cb12",
   "verification_artifacts_committed_after_this_content_commit": true,
   "backup": "E:\\VS project\\resshift_merge_backup_20261115_042153",
   "backup_verified": true,
@@ -23,7 +23,7 @@
   "unmerged_entries": 0,
   "original_workspaces_retained": true,
   "weak_signal_original_tracked_edits_retained": true,
-  "test_count": 52,
+  "test_count": 55,
   "saved_sample_window_conditions_recomputed": 648,
   "protected_run_and_checkpoint_hash_checks": 16,
   "application_failure_threshold": "not yet agreed by user",

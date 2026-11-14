@@ -18,7 +18,7 @@
 
 备份包含两个目录的全部文件、公共Git目录、worktree元数据、index、sparse配置、未提交差异、分支/远端/标签/stash记录，以及通过验证的`all_refs.bundle`。`manifest.json`记录每个备份文件的SHA-256及字节数，状态为verified。备份与原目录保留；恢复时先在新目录核验，不在现有工作区硬重置。
 
-[文件保护清单](original_file_preservation.json)逐项覆盖整合前1436个非Git工作文件：1393个在主目录保持原字节，43个原版本因有意编辑或缓存变化另存归档。所有1436份原字节均可在主目录或其归档中找到。旧AGENTS原件另存为`AGENTS.original.md`，避免归档旧指令覆盖当前主线。
+[文件保护清单](original_file_preservation.json)逐项覆盖整合前1436个非Git工作文件：1392个在主目录保持原字节，44个原版本因有意编辑或缓存变化另存归档。所有1436份原字节均可在主目录或其归档中找到。旧AGENTS原件另存为`AGENTS.original.md`，避免归档旧指令覆盖当前主线。
 
 [文件并集清单](file_union.json)记录来自weak_signal的1098份提交/工作文件及处理方式；[保护与目录覆盖汇总](preservation_and_coverage.json)提供计数。完整备份还包括未在此计数内的Git内部文件和历史对象。
 
