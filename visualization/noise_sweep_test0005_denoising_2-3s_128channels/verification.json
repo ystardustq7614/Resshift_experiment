@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "crop": "test[5], channels [0,128), samples [800,1200), 2-3 s",
+  "local_snr_independent_norm_check": "passed for all six levels",
+  "original_time_coordinates": "unit test passed",
+  "visual_layout": "inspected",
+  "inference_rerun": false
+}

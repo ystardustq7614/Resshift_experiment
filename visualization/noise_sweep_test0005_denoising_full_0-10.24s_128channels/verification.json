@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "full_region_128x4096": "passed",
+  "all_six_snr_gains_match_saved_sample5_metrics": "passed",
+  "same_prediction_and_truth_sources_as_recovery_figure": "passed",
+  "visual_layout": "inspected",
+  "visualization_tests": "9 passed",
+  "inference_rerun": false
+}

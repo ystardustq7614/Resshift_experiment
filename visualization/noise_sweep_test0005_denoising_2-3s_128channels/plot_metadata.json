@@ -1,0 +1,121 @@
+{
+  "script": "E:\\VS project\\261023_Yuqing_Resshift_expertiment\\visualization\\scripts\\plot_noise_sweep_denoising.py",
+  "run": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\noise_amplitude_sweep_all36_20261113\\run.json",
+  "sample_index": 5,
+  "channel_range": [
+    0,
+    128
+  ],
+  "time_samples": [
+    800,
+    1200
+  ],
+  "time_seconds": [
+    2.0,
+    3.0
+  ],
+  "sample_rate_hz": 400,
+  "display_shape": [
+    128,
+    400
+  ],
+  "row_alphas": [
+    0,
+    0.125,
+    0.25,
+    0.5,
+    0.75,
+    1
+  ],
+  "columns": [
+    "noisy_input",
+    "prediction"
+  ],
+  "colormap": "preview_seismic",
+  "normalization": "TwoSlopeNorm",
+  "percentile": 99.5,
+  "amplitude_vmax": 1.34375,
+  "scale_pooling": "all six inputs and predictions; one shared scale",
+  "snr_improvement_db": [
+    null,
+    -9.766123495503692,
+    -4.09811184372853,
+    0.7868601030137977,
+    2.9446103890409425,
+    4.120506726356939
+  ],
+  "snr_improvement_definition": "10*log10(sum((input-truth)^2)/sum((prediction-truth)^2)); displayed region, float64",
+  "interpretation": "Net reconstruction-error benefit relative to input; not isolated noise removal or signal recovery accuracy.",
+  "alpha0_policy": "No input noise; SNR improvement undefined, stored as null.",
+  "data_scale": "stored dataset scale; no filtering or renormalization",
+  "interpolation": "nearest",
+  "dpi": 320,
+  "checks": {
+    "matching_inference_settings": "passed",
+    "same_truth_all_levels": "passed",
+    "selected_regions_finite": "passed",
+    "alpha0_input_equals_truth": "passed"
+  },
+  "outside_color_limits": {
+    "inputs": [
+      250,
+      256,
+      259,
+      257,
+      262,
+      273
+    ],
+    "predictions": [
+      251,
+      249,
+      247,
+      248,
+      247,
+      250
+    ]
+  },
+  "sources": [
+    {
+      "alpha": 0,
+      "evaluation": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\weak_signal_controls_20261112\\clean_only\\evaluation_results.json",
+      "targets": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\weak_signal_controls_20261112\\clean_only\\evaluation_results_targets.npy",
+      "predictions": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\weak_signal_controls_20261112\\clean_only\\evaluation_results_predictions.npy",
+      "inputs": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\weak_signal_controls_20261112\\clean_only\\evaluation_results_inputs.npy"
+    },
+    {
+      "alpha": 0.125,
+      "evaluation": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p125\\evaluation_results.json",
+      "targets": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p125\\evaluation_results_targets.npy",
+      "predictions": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p125\\evaluation_results_predictions.npy",
+      "inputs": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p125\\evaluation_results_inputs.npy"
+    },
+    {
+      "alpha": 0.25,
+      "evaluation": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p25\\evaluation_results.json",
+      "targets": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p25\\evaluation_results_targets.npy",
+      "predictions": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p25\\evaluation_results_predictions.npy",
+      "inputs": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p25\\evaluation_results_inputs.npy"
+    },
+    {
+      "alpha": 0.5,
+      "evaluation": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p5\\evaluation_results.json",
+      "targets": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p5\\evaluation_results_targets.npy",
+      "predictions": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p5\\evaluation_results_predictions.npy",
+      "inputs": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p5\\evaluation_results_inputs.npy"
+    },
+    {
+      "alpha": 0.75,
+      "evaluation": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p75\\evaluation_results.json",
+      "targets": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p75\\evaluation_results_targets.npy",
+      "predictions": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p75\\evaluation_results_predictions.npy",
+      "inputs": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p75\\evaluation_results_inputs.npy"
+    },
+    {
+      "alpha": 1,
+      "evaluation": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\weak_signal_controls_20261112\\noisy_baseline\\evaluation_results.json",
+      "targets": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\weak_signal_controls_20261112\\noisy_baseline\\evaluation_results_targets.npy",
+      "predictions": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\weak_signal_controls_20261112\\noisy_baseline\\evaluation_results_predictions.npy",
+      "inputs": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\weak_signal_controls_20261112\\noisy_baseline\\evaluation_results_inputs.npy"
+    }
+  ]
+}

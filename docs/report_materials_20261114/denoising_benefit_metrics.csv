@@ -1,0 +1,13 @@
+﻿alpha,region,sample_count,input_snr_db_mean,output_snr_db_mean,snr_improvement_db_mean,snr_improvement_db_sd,lower_error_count,definition
+0.0,full,36,+inf,23.772125940323935,,,,net squared-error reduction relative to noisy input; not isolated residual-noise removal
+0.0,tail,36,+inf,14.392246624133078,,,,net squared-error reduction relative to noisy input; not isolated residual-noise removal
+0.125,full,36,21.96314702652142,22.576810998568213,0.613663972046795,4.108675894035341,22,net squared-error reduction relative to noisy input; not isolated residual-noise removal
+0.125,tail,36,6.87011320789397,12.28027706494771,5.410163857053735,4.8736429766102125,30,net squared-error reduction relative to noisy input; not isolated residual-noise removal
+0.25,full,36,15.94254711321367,20.665360364908537,4.722813251694863,3.21953828155186,31,net squared-error reduction relative to noisy input; not isolated residual-noise removal
+0.25,tail,36,0.8495132946136249,10.080097633079653,9.230584338466025,4.061011052412788,36,net squared-error reduction relative to noisy input; not isolated residual-noise removal
+0.5,full,36,9.921947199860258,17.64855749911469,7.726610299254432,2.365481879985147,36,net squared-error reduction relative to noisy input; not isolated residual-noise removal
+0.5,tail,36,-5.171086618665537,7.250130060402357,12.421216679067896,3.8380457324147272,36,net squared-error reduction relative to noisy input; not isolated residual-noise removal
+0.75,full,36,6.400122018806474,15.469534398274634,9.069412379468158,2.0686754657354336,36,net squared-error reduction relative to noisy input; not isolated residual-noise removal
+0.75,tail,36,-8.692911799756075,5.572992308722199,14.265904108478274,4.07056823352871,36,net squared-error reduction relative to noisy input; not isolated residual-noise removal
+1.0,full,36,3.901347286664354,13.860567076339883,9.959219789675528,2.002692661200716,36,net squared-error reduction relative to noisy input; not isolated residual-noise removal
+1.0,tail,36,-11.191686531919988,4.434889806829639,15.626576338749626,4.336390440325486,36,net squared-error reduction relative to noisy input; not isolated residual-noise removal

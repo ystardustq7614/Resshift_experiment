@@ -33,3 +33,43 @@ python visualization/scripts/visualize_examples.py --waveform --output-dir visua
 python visualization/scripts/visualize_examples.py --waveform --time-seconds 1 2 --output-dir visualization/das_examples_waveform_channel64_zoom_1-2s
 python -m unittest discover -s visualization/tests -p 'test_visualize_examples.py' -v
 ```
+
+## 六档噪声结果对比
+
+`scripts/plot_noise_sweep_triptychs.py` 读取噪声幅值扫描的 `run.json`，按
+`α=0、0.125、0.25、0.5、0.75、1` 从上到下展示结果；三列依次为
+Prediction、Ground truth、Error = Prediction − Ground truth。
+默认选取 `test[5]`、`[2,3)` 秒、全部 128 道，不重新运行推理。
+
+配色沿用 `draft/scripts/plot_test_0005_wavefields.py` 的 `preview_seismic` 蓝–浅灰–红色带，
+其余沿用 `visualize_examples.py` 的 P99.5、TwoSlopeNorm、nearest 插值和320 DPI。
+预测和真值跨行共用色阶，有符号误差使用 RdBu_r 蓝–白–红配色、独立且跨行统一的对称色阶。
+误差仍为 Prediction − Ground truth，色条保留负值、零和正值刻度。
+P99.5 之外的值仅在颜色显示上饱和，数量记录在 `plot_metadata.json` 中。
+输出 PNG、PDF 和来源元数据，输出目录必须不存在。
+
+```powershell
+& 'E:/CondaData/envs_dirs/pytorch/python.exe' visualization/scripts/plot_noise_sweep_triptychs.py --results-dir 'E:/VS project/261023_Yuqing_Resshift_weak_signal/outputs/noise_amplitude_sweep_all36_20261113' --output-dir visualization/noise_sweep_test0005_2-3s_128channels
+```
+
+通过 `--sample-index 5 --time-seconds 2 3 --channels 0 128` 更换区域，
+样本和通道从 0 编号，通道与时间区间均为左闭右开；更换区域时请使用新的输出目录。
+
+```powershell
+python -m unittest discover -s visualization/tests -p 'test_plot_noise_sweep_triptychs.py' -v
+```
+
+## 六档噪声去噪前后对比
+
+`scripts/plot_noise_sweep_denoising.py` 复用上述扫描数据读取和蓝–浅灰–红配色，
+两列依次为含噪输入与预测，六行按α递增，共用一个P99.5对称色阶。
+默认使用test[5]、0–10.24 s、全部128道，右侧标注该样本全场的ΔSNR。
+使用`--time-seconds 2 3`绘制2–3 s局部图，保留原始时间坐标，右侧ΔSNR按显示窗口重新计算。
+α=0无输入噪声，ΔSNR不定义；负值如实显示。ΔSNR为相对于输入的净误差收益，
+不能解释为纯噪声去除率或信号恢复准确度。
+
+```powershell
+& 'E:/CondaData/envs_dirs/pytorch/python.exe' visualization/scripts/plot_noise_sweep_denoising.py --results-dir 'E:/VS project/261023_Yuqing_Resshift_weak_signal/outputs/noise_amplitude_sweep_all36_20261113' --output-dir visualization/noise_sweep_test0005_denoising_full_0-10.24s_128channels
+```
+
+通过`--sample-index`更换测试样本；输出PNG、PDF及来源/色阶/ΔSNR元数据，输出目录必须不存在。

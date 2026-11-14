@@ -1,0 +1,124 @@
+{
+  "figure_region": {
+    "sample_index": 5,
+    "channels": [
+      0,
+      128
+    ],
+    "time_samples": [
+      800,
+      1200
+    ]
+  },
+  "local_metric_scaling_self_check": "passed",
+  "local_l2_identity_and_rmse_norm": "passed",
+  "summary_reaggregation_36_samples_all_levels": "passed",
+  "aggregation": "local CC is mean of 128 uncentered signed trace CCs; gain/L2 use region energies. Overall metrics first per sample, then equal-weight sample mean and sample SD (ddof=1).",
+  "source_files_sha256": {
+    "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\noise_amplitude_sweep_all36_20261113\\analysis_20261113\\summary.csv": "ff3b891a38b30e3c9129324dba8ff1ca0262c12efe4566c568e4b817b017ee9c",
+    "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\noise_amplitude_sweep_all36_20261113\\analysis_20261113\\per_sample.csv": "dc625979d8767dc4cdb761036bd545d8f0a5d54b9824766bedb45980e1fa09b8",
+    "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\noise_amplitude_sweep_all36_20261113\\run.json": "ef8b2c801243b0be9b7b044f35bee4dea3d69c1a12701c79a4c904c1efe53985"
+  },
+  "figure_sources": [
+    {
+      "alpha": 0,
+      "evaluation": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\weak_signal_controls_20261112\\clean_only\\evaluation_results.json",
+      "targets": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\weak_signal_controls_20261112\\clean_only\\evaluation_results_targets.npy",
+      "predictions": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\weak_signal_controls_20261112\\clean_only\\evaluation_results_predictions.npy"
+    },
+    {
+      "alpha": 0.125,
+      "evaluation": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p125\\evaluation_results.json",
+      "targets": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p125\\evaluation_results_targets.npy",
+      "predictions": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p125\\evaluation_results_predictions.npy"
+    },
+    {
+      "alpha": 0.25,
+      "evaluation": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p25\\evaluation_results.json",
+      "targets": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p25\\evaluation_results_targets.npy",
+      "predictions": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p25\\evaluation_results_predictions.npy"
+    },
+    {
+      "alpha": 0.5,
+      "evaluation": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p5\\evaluation_results.json",
+      "targets": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p5\\evaluation_results_targets.npy",
+      "predictions": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p5\\evaluation_results_predictions.npy"
+    },
+    {
+      "alpha": 0.75,
+      "evaluation": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p75\\evaluation_results.json",
+      "targets": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p75\\evaluation_results_targets.npy",
+      "predictions": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p75\\evaluation_results_predictions.npy"
+    },
+    {
+      "alpha": 1,
+      "evaluation": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\weak_signal_controls_20261112\\noisy_baseline\\evaluation_results.json",
+      "targets": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\weak_signal_controls_20261112\\noisy_baseline\\evaluation_results_targets.npy",
+      "predictions": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\weak_signal_controls_20261112\\noisy_baseline\\evaluation_results_predictions.npy"
+    }
+  ],
+  "inference_rerun": false,
+  "document_pages": 4,
+  "document_rounded_tables_and_links": "passed; denoising, full/tail recovery and local case tables all verified",
+  "all36_cc_l2_monotonic_trends": "passed",
+  "all36_alpha1_error_improvement_full_and_tail": "passed",
+  "input_snr_reaggregation_36_samples": "passed",
+  "noise_amplitude_snr_relation_atol_db": 1e-05,
+  "noise_amplitude_snr_relation": "passed for every sample and region at alpha>0; alpha=0 input SNR is +inf",
+  "relative_l2_ge1_samples": {
+    "0_full": [],
+    "0_tail": [],
+    "0.125_full": [],
+    "0.125_tail": [],
+    "0.25_full": [],
+    "0.25_tail": [],
+    "0.5_full": [],
+    "0.5_tail": [],
+    "0.75_full": [],
+    "0.75_tail": [
+      6
+    ],
+    "1_full": [],
+    "1_tail": [
+      6
+    ]
+  },
+  "failure_reference": "relative_l2 >= 1 means output squared error >= target energy; diagnostic reference, not a universal recovery criterion",
+  "sample6_tail_reference": [
+    {
+      "alpha": "0",
+      "input_snr_db": "+inf",
+      "relative_l2": "0.3184763096391301"
+    },
+    {
+      "alpha": "0.125",
+      "input_snr_db": "-8.786524334367337",
+      "relative_l2": "0.5535008472431396"
+    },
+    {
+      "alpha": "0.25",
+      "input_snr_db": "-14.80712424764696",
+      "relative_l2": "0.7229406746124462"
+    },
+    {
+      "alpha": "0.5",
+      "input_snr_db": "-20.827724160926586",
+      "relative_l2": "0.9348733571719448"
+    },
+    {
+      "alpha": "0.75",
+      "input_snr_db": "-24.349549341406295",
+      "relative_l2": "1.062333067387125"
+    },
+    {
+      "alpha": "1",
+      "input_snr_db": "-26.848324073977206",
+      "relative_l2": "1.1404812084739602"
+    }
+  ],
+  "denoising_net_benefit_per_sample_energy_check": "passed",
+  "denoising_improved_sample_counts": "passed",
+  "excluded_pure_noise_analysis": "weak_signal_controls_20261112/analysis_20261112.json has status invalidated; no noise-removal percentage quoted",
+  "document_structure": "4 pages: setup/local recovery example; denoising net benefit; signal recovery; signal recovery boundary",
+  "interpretation_boundary": "SNR gain is net error benefit, not isolated noise removal. P-Y is reconstruction error, not pure residual noise."
+}

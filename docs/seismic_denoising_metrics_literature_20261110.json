@@ -1,0 +1,119 @@
+{
+  "date": "2026-11-10",
+  "scope": "12 purposively selected papers, 2019-2026: 4 earthquake-waveform, 5 DAS/VSP, 3 seismic-section studies. Counts are confirmed-use lower bounds within this sample, not field-wide prevalence.",
+  "counting_rules": "Count each paper once per metric family only when quantitative evaluation is explicitly confirmed. Exclude training-loss-only uses, general mentions, qualitative amplitude/onset claims, and channel-alignment correlation from waveform-reference CC. PSNR is separate from SNR. Empty flags mean not counted, not proof of absence. Formula equivalence is assessed separately.",
+  "papers": [
+    {
+      "id": "P01", "year": 2019, "group": "earthquake_waveform",
+      "title": "Seismic Signal Denoising and Decomposition Using Deep Neural Networks",
+      "doi": "10.1109/TGRS.2019.2926772",
+      "url": "https://arxiv.org/html/1811.02695",
+      "evidence_location": "Section IV-C, Figure 10 caption; arXiv v1 is dated 2018, journal publication 2019; one work only",
+      "metrics": ["snr", "waveform_reference_cc", "zero_lag_explicit", "peak_amplitude", "arrival_time"],
+      "notes": "Zero-lag waveform CC, maximum amplitude changes, STA/LTA picked-arrival changes. SNR uses pre/post-arrival waveform statistics; not our reconstruction-energy SNR definition. Demeaning details of CC not established from prose."
+    },
+    {
+      "id": "P02", "year": 2023, "group": "earthquake_waveform",
+      "title": "A deep learning approach for suppressing noise in livestream earthquake data from a large seismic network",
+      "doi": "10.1093/gji/ggad009",
+      "url": "https://academic.oup.com/gji/article/233/3/1546/6991217",
+      "evidence_url": "https://academic.oup.com/view-large/figure/395043473/ggad009fig11.jpg",
+      "evidence_location": "RTDenoiser Figure 11 caption and accompanying description, publisher-hosted figure text accessible",
+      "metrics": ["snr", "waveform_reference_cc", "peak_amplitude", "arrival_time"],
+      "notes": "SNR improvement, reference cross-correlation, maximum amplitude changes and arrival delay using fixed STA/LTA parameters. Do not infer exact normalization, demeaning or MAE aggregation from these names."
+    },
+    {
+      "id": "P03", "year": 2024, "group": "earthquake_waveform",
+      "title": "Cold Diffusion Model for Seismic Denoising",
+      "doi": "10.1029/2024JH000179",
+      "url": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2024JH000179",
+      "evidence_location": "Section 2.1.4; Sections 4.1.1-4.1.3; Figures 10-11 and quantitative summary table",
+      "metrics": ["snr", "waveform_reference_cc", "zero_lag_explicit", "arrival_time"],
+      "notes": "Zero-lag CC; PhaseNet picks compared with STEAD labels, signed residual distribution/mean/std and recall within a matching tolerance. Amplitude analysis in 4.2.3 is qualitative and is not counted as a numerical peak-error metric."
+    },
+    {
+      "id": "P04", "year": 2026, "group": "earthquake_waveform",
+      "title": "Earthquake Seismogram Denoising Across Time, Time-Frequency, and Hybrid Domain Approaches",
+      "doi": "10.1029/2026JH001403",
+      "url": "https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2026JH001403",
+      "evidence_location": "Sections 2.5 and 3, Figures 3-4 and 7-8",
+      "metrics": ["snr", "waveform_reference_cc", "peak_amplitude", "arrival_time"],
+      "notes": "Waveform similarity/cross-correlation, logarithmic peak-amplitude ratio; median absolute P/S picking errors plus fraction picked. SNR based on signal/pre-event windows; noise-only input/output standard-deviation ratio and spectral coherence also evaluated. Does not directly establish our absolute-percentage peak error or mean-absolute arrival aggregation."
+    },
+    {
+      "id": "P05", "year": 2022, "group": "das_vsp",
+      "title": "Multi-scale interactive network in the application of DAS seismic data processing",
+      "doi": "10.3389/feart.2022.991860",
+      "url": "https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2022.991860/full",
+      "evidence_location": "Synthetic-data quantitative evaluation, Table 4, Figure 8; F-K analysis Figure 7",
+      "metrics": ["snr", "ssim", "ssim_reference", "mse_rmse"],
+      "notes": "Explicit SNR, waveform MAE, MSE and SSIM; local SNR moving windows; F-K spectra. Waveform MAE is not arrival-time MAE."
+    },
+    {
+      "id": "P06", "year": 2023, "group": "das_vsp",
+      "title": "Diffusion Model for DAS-VSP Data Denoising",
+      "doi": "10.3390/s23208619",
+      "url": "https://www.mdpi.com/1424-8220/23/20/8619",
+      "evidence_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10611154/",
+      "evidence_location": "Section 3.1, Figure 5; publisher-deposited full text verified via Europe PMC fullTextXML API",
+      "metrics": ["snr", "ssim", "ssim_reference"],
+      "notes": "Explicit input/output SNR 8 to 24 dB and SSIM 0.67 to 0.81. Qualitative preservation of first arrivals and amplitudes is not counted as quantitative arrival/peak error."
+    },
+    {
+      "id": "P07", "year": 2024, "group": "das_vsp",
+      "title": "DAS-N2N: machine learning distributed acoustic sensing (DAS) signal denoising without clean data",
+      "doi": "10.1093/gji/ggad460",
+      "url": "https://academic.oup.com/gji/article/236/2/1026/7453669",
+      "evidence_url": "https://nora.nerc.ac.uk/id/eprint/534376/1/ggad460.pdf",
+      "evidence_location": "Equations 6-7 and Figures 4/7, PDF pages 8-9; amplitude discussion around Figure 5",
+      "metrics": ["snr"],
+      "notes": "Semblance-based local SNR S/(1-S); channel correlation used for moveout alignment is not prediction-vs-truth waveform CC. Numerical amplitude attenuation about 4/5 versus bandpass is a separate non-peak diagnostic, not our relative peak error."
+    },
+    {
+      "id": "P08", "year": 2025, "group": "das_vsp",
+      "title": "Hybrid multi-resolution network for DAS data denoising",
+      "doi": "10.1371/journal.pone.0325299",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0325299",
+      "evidence_location": "Section 4.1 Table 2; Section 5 Figure 10 discussion",
+      "metrics": ["snr", "ssim", "mse_rmse"],
+      "notes": "SNR/RMSE quantitatively evaluated. Field SSIM compares denoised data with removed components, lower preferred as a leakage diagnostic; not reference-truth SSIM."
+    },
+    {
+      "id": "P09", "year": 2024, "group": "das_vsp",
+      "title": "Unsupervised Coherent Noise Removal From Seismological Distributed Acoustic Sensing Data",
+      "doi": "10.1029/2024JH000356",
+      "url": "https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2024JH000356",
+      "evidence_location": "Section 4, Equation 18 and Figure 7; Equations 20-21 and Figures 9-11",
+      "metrics": ["snr", "nmse", "mse_rmse"],
+      "notes": "Per-trace normalized MSE averaged over space; semblance-based local SNR/coherence gain for field data. NMSE is not Relative L2; squaring/root and aggregation order differ. Channel-alignment correlation not counted as prediction-vs-truth CC."
+    },
+    {
+      "id": "P10", "year": 2019, "group": "seismic_section",
+      "title": "Seismic signal denoising using total generalized variation with overlapping group sparsity in the accelerated ADMM framework",
+      "doi": "10.1093/jge/gxy003",
+      "url": "https://academic.oup.com/jge/article/16/1/30/5319297",
+      "evidence_location": "Numerical-experiments evaluation-metrics paragraph; publisher-indexed full-text excerpts confirmed PSNR, SSIM, RE and SNR",
+      "metrics": ["snr", "psnr", "relative_error_family", "ssim", "ssim_reference"],
+      "notes": "RE name/family confirmed; exact formula not independently extracted in this audit. Publisher full-page retrieval blocked, so do not treat uncounted metrics as absent or claim exact formula equality."
+    },
+    {
+      "id": "P11", "year": 2021, "group": "seismic_section",
+      "title": "Dictionary learning with convolutional structure for seismic data denoising and interpolation",
+      "doi": "10.1190/geo2019-0689.1",
+      "url": "https://pure.kfupm.edu.sa/en/publications/dictionary-learning-with-convolutional-structure-for-seismic-data/",
+      "evidence_url": "https://arxiv.org/abs/2411.05956",
+      "evidence_location": "Author-deposited PDF page 14, Equation 22; institutional publication metadata verifies 2021 journal year (arXiv deposit 2024 is not a second paper)",
+      "metrics": ["psnr", "relative_error_family", "relative_l2_formula_verified", "ssim", "ssim_reference"],
+      "notes": "RLNE = norm(xhat-x,2)/norm(x,2), algebraically the same as our Relative L2. PSNR is separate from SNR. Per-trace normalization and SSIM choices differ from our dataset protocol."
+    },
+    {
+      "id": "P12", "year": 2025, "group": "seismic_section",
+      "title": "Seismic random noise separation and suppression based on improved variational mode decomposition via grey wolf optimization",
+      "doi": "10.1371/journal.pone.0330988",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0330988",
+      "evidence_location": "Equations 17-19, Tables 1-2, Figure 6 and its discussion",
+      "metrics": ["snr", "ssim", "ssim_reference", "mse_rmse"],
+      "notes": "SNR/RMSE/SSIM quantitatively reported; reference CC is not counted because its correlation diagnostic concerns removed noise versus retained signal. P-wave arrival illustrations are qualitative, not quantitative arrival error."
+    }
+  ]
+}

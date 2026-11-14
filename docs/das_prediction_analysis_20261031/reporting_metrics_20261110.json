@@ -1,0 +1,857 @@
+{
+  "date": "2026-11-10",
+  "checkpoint_progress": {
+    "epoch": 107,
+    "global_step": 1620
+  },
+  "shape": [
+    36,
+    128,
+    4096
+  ],
+  "calculation_dtype": "float64",
+  "window_samples": [
+    0,
+    4096
+  ],
+  "sample_rate_hz_project_declared": 400,
+  "window_reason": "No signal window was predefined; use the full record for main-peak evaluation, not weak-signal amplitude preservation.",
+  "aggregation": "SNR/L2 per sample; CC/peak per channel then mean within sample; SSIM from evaluation JSON; mean and sample std(ddof=1) across 36 samples.",
+  "definitions": {
+    "snr_improvement_db": "10*log10(sum((X-Y)^2)/sum((P-Y)^2)); full-sample sums",
+    "relative_l2": "sqrt(sum((P-Y)^2)/sum(Y^2)); full-sample sums",
+    "zero_lag_cc": "sum_t(P*Y)/sqrt(sum_t(P^2)*sum_t(Y^2)); no demeaning, shift, or absolute value",
+    "relative_peak_amplitude_error_percent": "100*abs(max_t(abs(P))/max_t(abs(Y))-1); full record",
+    "ssim": "Copied per-sample values; signed 2D Gaussian11 sigma1.5, population covariance, reflect padding, mean including boundary; data_range=5.70703125; not recomputed here",
+    "invalid_policy": "Zero denominator yields null and is excluded with valid counts; zero prediction CC undefined; zero target peak error undefined; zero noise/error SNR undefined or infinite is stored as null, never epsilon-clipped."
+  },
+  "arrival_time_mae": {
+    "status": "not_computed",
+    "reason": "No verified per-channel P/S onset labels for this formal test set and no validated fixed picker/matching rule; example sample metadata is not a substitute."
+  },
+  "runtime": {
+    "python": "3.11.15",
+    "numpy": "2.4.6"
+  },
+  "summary": {
+    "noisy": {
+      "snr_improvement_db": {
+        "mean": 0.0,
+        "std_ddof1": 0.0,
+        "valid_samples": 36
+      },
+      "relative_l2": {
+        "mean": 0.7980425435090645,
+        "std_ddof1": 0.5073863873181165,
+        "valid_samples": 36
+      },
+      "zero_lag_cc": {
+        "mean": 0.7859831697815773,
+        "std_ddof1": 0.16044651100778415,
+        "valid_samples": 36
+      },
+      "ssim": {
+        "mean": 0.6250447045628573,
+        "std_ddof1": 0.20702677270661202,
+        "valid_samples": 36
+      },
+      "relative_peak_amplitude_error_percent": {
+        "mean": 21.933412151618562,
+        "std_ddof1": 21.793611058619742,
+        "valid_samples": 36
+      }
+    },
+    "prediction": {
+      "snr_improvement_db": {
+        "mean": 9.944073731536854,
+        "std_ddof1": 2.011542397808208,
+        "valid_samples": 36
+      },
+      "relative_l2": {
+        "mean": 0.23288591999165037,
+        "std_ddof1": 0.12067934333651865,
+        "valid_samples": 36
+      },
+      "zero_lag_cc": {
+        "mean": 0.9612750016641878,
+        "std_ddof1": 0.03585033926527863,
+        "valid_samples": 36
+      },
+      "ssim": {
+        "mean": 0.9393651836731673,
+        "std_ddof1": 0.03811747848594352,
+        "valid_samples": 36
+      },
+      "relative_peak_amplitude_error_percent": {
+        "mean": 5.7830120726806316,
+        "std_ddof1": 4.2069813606538125,
+        "valid_samples": 36
+      }
+    }
+  },
+  "per_sample": [
+    {
+      "sample_index": 0,
+      "noisy": {
+        "snr_improvement_db": 0.0,
+        "relative_l2": 1.693992580766846,
+        "ssim": 0.29801209033557263,
+        "zero_lag_cc": 0.4866901026646169,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 57.278677504393656,
+        "peak_valid_channels": 128
+      },
+      "prediction": {
+        "snr_improvement_db": 12.041525219700537,
+        "relative_l2": 0.42348228028709556,
+        "ssim": 0.8801911573447617,
+        "zero_lag_cc": 0.8803527312740544,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 10.243542898014455,
+        "peak_valid_channels": 128
+      }
+    },
+    {
+      "sample_index": 1,
+      "noisy": {
+        "snr_improvement_db": 0.0,
+        "relative_l2": 1.0749811490676038,
+        "ssim": 0.4142880857241952,
+        "zero_lag_cc": 0.680617604330719,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 27.889634483199266,
+        "peak_valid_channels": 128
+      },
+      "prediction": {
+        "snr_improvement_db": 10.13502925565134,
+        "relative_l2": 0.33469512425430403,
+        "ssim": 0.8733068909148445,
+        "zero_lag_cc": 0.9407295256928943,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 6.071368425942926,
+        "peak_valid_channels": 128
+      }
+    },
+    {
+      "sample_index": 2,
+      "noisy": {
+        "snr_improvement_db": 0.0,
+        "relative_l2": 0.8282182155923746,
+        "ssim": 0.5307535135544055,
+        "zero_lag_cc": 0.7685361329278402,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 12.076134494113768,
+        "peak_valid_channels": 128
+      },
+      "prediction": {
+        "snr_improvement_db": 11.640542654922347,
+        "relative_l2": 0.2168291389934761,
+        "ssim": 0.9376233521765182,
+        "zero_lag_cc": 0.9737113857970031,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 4.065403797697904,
+        "peak_valid_channels": 128
+      }
+    },
+    {
+      "sample_index": 3,
+      "noisy": {
+        "snr_improvement_db": 0.0,
+        "relative_l2": 0.5534227465374443,
+        "ssim": 0.6652927706622777,
+        "zero_lag_cc": 0.8720486853876155,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 10.713818791478852,
+        "peak_valid_channels": 128
+      },
+      "prediction": {
+        "snr_improvement_db": 8.741219604412581,
+        "relative_l2": 0.2023000663133493,
+        "ssim": 0.9417161890033203,
+        "zero_lag_cc": 0.9784942452829044,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 5.01095272241526,
+        "peak_valid_channels": 128
+      }
+    },
+    {
+      "sample_index": 4,
+      "noisy": {
+        "snr_improvement_db": 0.0,
+        "relative_l2": 0.399570175327851,
+        "ssim": 0.7867145910370066,
+        "zero_lag_cc": 0.9131753193276001,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 5.230006382049533,
+        "peak_valid_channels": 128
+      },
+      "prediction": {
+        "snr_improvement_db": 10.301359372547537,
+        "relative_l2": 0.12204643428727618,
+        "ssim": 0.9784768097450142,
+        "zero_lag_cc": 0.9910051645180855,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 3.163225459142466,
+        "peak_valid_channels": 128
+      }
+    },
+    {
+      "sample_index": 5,
+      "noisy": {
+        "snr_improvement_db": 0.0,
+        "relative_l2": 0.20786597346070654,
+        "ssim": 0.9029831606816363,
+        "zero_lag_cc": 0.9781819297778981,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 2.541125159690833,
+        "peak_valid_channels": 128
+      },
+      "prediction": {
+        "snr_improvement_db": 8.162793585430066,
+        "relative_l2": 0.08121639797638189,
+        "ssim": 0.9855303431699065,
+        "zero_lag_cc": 0.9965737300738229,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 2.091935214039281,
+        "peak_valid_channels": 128
+      }
+    },
+    {
+      "sample_index": 6,
+      "noisy": {
+        "snr_improvement_db": 0.0,
+        "relative_l2": 1.8534112932444753,
+        "ssim": 0.3104360603990118,
+        "zero_lag_cc": 0.4703693746720978,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 53.275828310673795,
+        "peak_valid_channels": 128
+      },
+      "prediction": {
+        "snr_improvement_db": 13.249168416058744,
+        "relative_l2": 0.40319337191649,
+        "ssim": 0.9030977584681255,
+        "zero_lag_cc": 0.9130793645939472,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 8.143327081741997,
+        "peak_valid_channels": 128
+      }
+    },
+    {
+      "sample_index": 7,
+      "noisy": {
+        "snr_improvement_db": 0.0,
+        "relative_l2": 1.097316694723689,
+        "ssim": 0.43855778392166633,
+        "zero_lag_cc": 0.6885062788362672,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 36.7947846288294,
+        "peak_valid_channels": 128
+      },
+      "prediction": {
+        "snr_improvement_db": 9.8490041597441,
+        "relative_l2": 0.3530870412416058,
+        "ssim": 0.885640495452491,
+        "zero_lag_cc": 0.9352684113248839,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 9.112095329476224,
+        "peak_valid_channels": 128
+      }
+    },
+    {
+      "sample_index": 8,
+      "noisy": {
+        "snr_improvement_db": 0.0,
+        "relative_l2": 0.8141049716693021,
+        "ssim": 0.5357339453843375,
+        "zero_lag_cc": 0.7440061222403537,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 22.59295564590304,
+        "peak_valid_channels": 128
+      },
+      "prediction": {
+        "snr_improvement_db": 10.194844262243464,
+        "relative_l2": 0.2517318652710613,
+        "ssim": 0.9324400526776266,
+        "zero_lag_cc": 0.9571339608190632,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 5.773375164423413,
+        "peak_valid_channels": 128
+      }
+    },
+    {
+      "sample_index": 9,
+      "noisy": {
+        "snr_improvement_db": 0.0,
+        "relative_l2": 0.5335045394257139,
+        "ssim": 0.7065853379950394,
+        "zero_lag_cc": 0.8826814105821694,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 9.380244036010023,
+        "peak_valid_channels": 128
+      },
+      "prediction": {
+        "snr_improvement_db": 8.212903652142428,
+        "relative_l2": 0.2072492351397846,
+        "ssim": 0.9356346830522919,
+        "zero_lag_cc": 0.9771180286810779,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 4.597736755976888,
+        "peak_valid_channels": 128
+      }
+    },
+    {
+      "sample_index": 10,
+      "noisy": {
+        "snr_improvement_db": 0.0,
+        "relative_l2": 0.41795539225967115,
+        "ssim": 0.7532792323393278,
+        "zero_lag_cc": 0.9155048127766832,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 5.266509619324019,
+        "peak_valid_channels": 128
+      },
+      "prediction": {
+        "snr_improvement_db": 10.651870013538273,
+        "relative_l2": 0.12261297556249678,
+        "ssim": 0.9753804193975404,
+        "zero_lag_cc": 0.9918667809358798,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 3.3265376839174206,
+        "peak_valid_channels": 128
+      }
+    },
+    {
+      "sample_index": 11,
+      "noisy": {
+        "snr_improvement_db": 0.0,
+        "relative_l2": 0.1932579540826296,
+        "ssim": 0.9245676908485366,
+        "zero_lag_cc": 0.9777581691399095,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 1.9163504693622724,
+        "peak_valid_channels": 128
+      },
+      "prediction": {
+        "snr_improvement_db": 5.4314134732313875,
+        "relative_l2": 0.1034109919242346,
+        "ssim": 0.9809528352521844,
+        "zero_lag_cc": 0.9939296585214694,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 2.777842266579371,
+        "peak_valid_channels": 128
+      }
+    },
+    {
+      "sample_index": 12,
+      "noisy": {
+        "snr_improvement_db": 0.0,
+        "relative_l2": 1.6211062381443142,
+        "ssim": 0.8322892623737885,
+        "zero_lag_cc": 0.7455903857327641,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 71.0300455342342,
+        "peak_valid_channels": 128
+      },
+      "prediction": {
+        "snr_improvement_db": 9.347761609045989,
+        "relative_l2": 0.552615925637452,
+        "ssim": 0.9593844623273733,
+        "zero_lag_cc": 0.8775440307535918,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 25.915100190176037,
+        "peak_valid_channels": 128
+      }
+    },
+    {
+      "sample_index": 13,
+      "noisy": {
+        "snr_improvement_db": 0.0,
+        "relative_l2": 1.0569675975041506,
+        "ssim": 0.4412819120504392,
+        "zero_lag_cc": 0.6928274742026144,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 24.849875126932865,
+        "peak_valid_channels": 128
+      },
+      "prediction": {
+        "snr_improvement_db": 9.453552757779898,
+        "relative_l2": 0.3559459336160654,
+        "ssim": 0.8645547294457989,
+        "zero_lag_cc": 0.9349338495284543,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 7.396443061283679,
+        "peak_valid_channels": 128
+      }
+    },
+    {
+      "sample_index": 14,
+      "noisy": {
+        "snr_improvement_db": 0.0,
+        "relative_l2": 0.8441806228905263,
+        "ssim": 0.5397477228992609,
+        "zero_lag_cc": 0.7332166077052535,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 24.81729636117568,
+        "peak_valid_channels": 128
+      },
+      "prediction": {
+        "snr_improvement_db": 11.190474228142044,
+        "relative_l2": 0.23276177899437445,
+        "ssim": 0.946518780992134,
+        "zero_lag_cc": 0.961203398368822,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 7.024039844710197,
+        "peak_valid_channels": 128
+      }
+    },
+    {
+      "sample_index": 15,
+      "noisy": {
+        "snr_improvement_db": 0.0,
+        "relative_l2": 0.551406071346779,
+        "ssim": 0.6908614551581379,
+        "zero_lag_cc": 0.8735961028840659,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 9.441388476058158,
+        "peak_valid_channels": 128
+      },
+      "prediction": {
+        "snr_improvement_db": 9.717212141895802,
+        "relative_l2": 0.18014032277313327,
+        "ssim": 0.9420962503252971,
+        "zero_lag_cc": 0.9829445305865305,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 4.048214797557151,
+        "peak_valid_channels": 128
+      }
+    },
+    {
+      "sample_index": 16,
+      "noisy": {
+        "snr_improvement_db": 0.0,
+        "relative_l2": 0.37894564846138495,
+        "ssim": 0.7714253465961842,
+        "zero_lag_cc": 0.9225071941006733,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 3.3803502965653838,
+        "peak_valid_channels": 128
+      },
+      "prediction": {
+        "snr_improvement_db": 10.591229238103956,
+        "relative_l2": 0.11194777400756327,
+        "ssim": 0.9727814420258324,
+        "zero_lag_cc": 0.9923978883056688,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 2.528121607894213,
+        "peak_valid_channels": 128
+      }
+    },
+    {
+      "sample_index": 17,
+      "noisy": {
+        "snr_improvement_db": 0.0,
+        "relative_l2": 0.19832504406849194,
+        "ssim": 0.9192475756990908,
+        "zero_lag_cc": 0.9800353119232956,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 2.3186005464374446,
+        "peak_valid_channels": 128
+      },
+      "prediction": {
+        "snr_improvement_db": 7.317340440526136,
+        "relative_l2": 0.08541035705703791,
+        "ssim": 0.985837319812648,
+        "zero_lag_cc": 0.9962328488632344,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 2.014356808196717,
+        "peak_valid_channels": 128
+      }
+    },
+    {
+      "sample_index": 18,
+      "noisy": {
+        "snr_improvement_db": 0.0,
+        "relative_l2": 1.586182906057717,
+        "ssim": 0.38537555089517916,
+        "zero_lag_cc": 0.5337437055029746,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 80.37156690221167,
+        "peak_valid_channels": 128
+      },
+      "prediction": {
+        "snr_improvement_db": 12.857711212284793,
+        "relative_l2": 0.360967170067816,
+        "ssim": 0.9146314677071157,
+        "zero_lag_cc": 0.9256470444652481,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 7.294569981423642,
+        "peak_valid_channels": 128
+      }
+    },
+    {
+      "sample_index": 19,
+      "noisy": {
+        "snr_improvement_db": 0.0,
+        "relative_l2": 1.2199294316959288,
+        "ssim": 0.37942698444218853,
+        "zero_lag_cc": 0.6255550086577291,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 32.14371817768253,
+        "peak_valid_channels": 128
+      },
+      "prediction": {
+        "snr_improvement_db": 12.341771470110299,
+        "relative_l2": 0.2946090852337345,
+        "ssim": 0.912696992247924,
+        "zero_lag_cc": 0.9509786153034734,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 6.679064839760466,
+        "peak_valid_channels": 128
+      }
+    },
+    {
+      "sample_index": 20,
+      "noisy": {
+        "snr_improvement_db": 0.0,
+        "relative_l2": 0.9224589020369625,
+        "ssim": 0.4886739597208687,
+        "zero_lag_cc": 0.7187419190507893,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 17.99949883358055,
+        "peak_valid_channels": 128
+      },
+      "prediction": {
+        "snr_improvement_db": 13.121069820270947,
+        "relative_l2": 0.20365427701584699,
+        "ssim": 0.9522255386555507,
+        "zero_lag_cc": 0.9762609128594347,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 5.219970613167455,
+        "peak_valid_channels": 128
+      }
+    },
+    {
+      "sample_index": 21,
+      "noisy": {
+        "snr_improvement_db": 0.0,
+        "relative_l2": 0.5533405998734602,
+        "ssim": 0.658123495371244,
+        "zero_lag_cc": 0.8698693667974667,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 7.71178685909564,
+        "peak_valid_channels": 128
+      },
+      "prediction": {
+        "snr_improvement_db": 10.15025947586267,
+        "relative_l2": 0.17198064079141415,
+        "ssim": 0.9464984785384623,
+        "zero_lag_cc": 0.9837416553901825,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 3.587484356300388,
+        "peak_valid_channels": 128
+      }
+    },
+    {
+      "sample_index": 22,
+      "noisy": {
+        "snr_improvement_db": 0.0,
+        "relative_l2": 0.37038116593381804,
+        "ssim": 0.8046896735469089,
+        "zero_lag_cc": 0.9227827599918296,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 4.506069414179062,
+        "peak_valid_channels": 128
+      },
+      "prediction": {
+        "snr_improvement_db": 9.647099388765488,
+        "relative_l2": 0.12198148749904517,
+        "ssim": 0.9772576189708335,
+        "zero_lag_cc": 0.9905644023739657,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 2.9421848157443513,
+        "peak_valid_channels": 128
+      }
+    },
+    {
+      "sample_index": 23,
+      "noisy": {
+        "snr_improvement_db": 0.0,
+        "relative_l2": 0.19311907810832257,
+        "ssim": 0.9235185663092618,
+        "zero_lag_cc": 0.9801013011543382,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 2.959718645319183,
+        "peak_valid_channels": 128
+      },
+      "prediction": {
+        "snr_improvement_db": 5.756680057719144,
+        "relative_l2": 0.09953851944634994,
+        "ssim": 0.9834159332731515,
+        "zero_lag_cc": 0.9947056126173631,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 2.6468313387479796,
+        "peak_valid_channels": 128
+      }
+    },
+    {
+      "sample_index": 24,
+      "noisy": {
+        "snr_improvement_db": 0.0,
+        "relative_l2": 1.6557764731596392,
+        "ssim": 0.3382405428553815,
+        "zero_lag_cc": 0.48661166737923406,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 68.5605541077581,
+        "peak_valid_channels": 128
+      },
+      "prediction": {
+        "snr_improvement_db": 12.129511275188364,
+        "relative_l2": 0.40975677562342183,
+        "ssim": 0.8959302954078384,
+        "zero_lag_cc": 0.8762578200129646,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 11.008627113109798,
+        "peak_valid_channels": 128
+      }
+    },
+    {
+      "sample_index": 25,
+      "noisy": {
+        "snr_improvement_db": 0.0,
+        "relative_l2": 1.1090331562239466,
+        "ssim": 0.4022615507998286,
+        "zero_lag_cc": 0.6704208557710452,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 24.46214076166413,
+        "peak_valid_channels": 128
+      },
+      "prediction": {
+        "snr_improvement_db": 10.972167864731073,
+        "relative_l2": 0.31357117761975367,
+        "ssim": 0.8733822626467115,
+        "zero_lag_cc": 0.9467416942823087,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 6.0912624092027645,
+        "peak_valid_channels": 128
+      }
+    },
+    {
+      "sample_index": 26,
+      "noisy": {
+        "snr_improvement_db": 0.0,
+        "relative_l2": 0.8172673344007011,
+        "ssim": 0.5565124513592928,
+        "zero_lag_cc": 0.7351834043428481,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 15.76424104365081,
+        "peak_valid_channels": 128
+      },
+      "prediction": {
+        "snr_improvement_db": 10.775829974208975,
+        "relative_l2": 0.23635927115802866,
+        "ssim": 0.9336841098649196,
+        "zero_lag_cc": 0.9577037064201718,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 5.954482163081515,
+        "peak_valid_channels": 128
+      }
+    },
+    {
+      "sample_index": 27,
+      "noisy": {
+        "snr_improvement_db": 0.0,
+        "relative_l2": 0.5385667054088052,
+        "ssim": 0.6734532123863349,
+        "zero_lag_cc": 0.8696123175942652,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 9.352980399901377,
+        "peak_valid_channels": 128
+      },
+      "prediction": {
+        "snr_improvement_db": 9.204348574517885,
+        "relative_l2": 0.18664745509488817,
+        "ssim": 0.940940618858173,
+        "zero_lag_cc": 0.9802629413252395,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 4.238912979598407,
+        "peak_valid_channels": 128
+      }
+    },
+    {
+      "sample_index": 28,
+      "noisy": {
+        "snr_improvement_db": 0.0,
+        "relative_l2": 0.376357918771725,
+        "ssim": 0.8021782039777577,
+        "zero_lag_cc": 0.9183009947220979,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 5.972072814793854,
+        "peak_valid_channels": 128
+      },
+      "prediction": {
+        "snr_improvement_db": 10.605145471417831,
+        "relative_l2": 0.11100531784300113,
+        "ssim": 0.9829409035097949,
+        "zero_lag_cc": 0.9920623029492613,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 3.522843390842402,
+        "peak_valid_channels": 128
+      }
+    },
+    {
+      "sample_index": 29,
+      "noisy": {
+        "snr_improvement_db": 0.0,
+        "relative_l2": 0.20740979589152939,
+        "ssim": 0.9242248563903166,
+        "zero_lag_cc": 0.9780165102440507,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 3.066473662809721,
+        "peak_valid_channels": 128
+      },
+      "prediction": {
+        "snr_improvement_db": 6.329032951151929,
+        "relative_l2": 0.10008698723702825,
+        "ssim": 0.986054801279864,
+        "zero_lag_cc": 0.9946838382455901,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 2.60328843077727,
+        "peak_valid_channels": 128
+      }
+    },
+    {
+      "sample_index": 30,
+      "noisy": {
+        "snr_improvement_db": 0.0,
+        "relative_l2": 1.7461050373485867,
+        "ssim": 0.29963736365054394,
+        "zero_lag_cc": 0.4911673475735468,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 51.63127306644924,
+        "peak_valid_channels": 128
+      },
+      "prediction": {
+        "snr_improvement_db": 12.556539976009578,
+        "relative_l2": 0.41138018243508856,
+        "ssim": 0.8954953552785792,
+        "zero_lag_cc": 0.9036411420896039,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 9.421737001406882,
+        "peak_valid_channels": 128
+      }
+    },
+    {
+      "sample_index": 31,
+      "noisy": {
+        "snr_improvement_db": 0.0,
+        "relative_l2": 1.1380373074324612,
+        "ssim": 0.4322894084697923,
+        "zero_lag_cc": 0.6546948938769283,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 30.111843138741136,
+        "peak_valid_channels": 128
+      },
+      "prediction": {
+        "snr_improvement_db": 11.091466321351557,
+        "relative_l2": 0.31738265102188046,
+        "ssim": 0.8923230119191115,
+        "zero_lag_cc": 0.9459715173802646,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 5.650690111159821,
+        "peak_valid_channels": 128
+      }
+    },
+    {
+      "sample_index": 32,
+      "noisy": {
+        "snr_improvement_db": 0.0,
+        "relative_l2": 0.8153348797389777,
+        "ssim": 0.57931825477442,
+        "zero_lag_cc": 0.7574960287715428,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 31.815670552101423,
+        "peak_valid_channels": 128
+      },
+      "prediction": {
+        "snr_improvement_db": 9.778881885008726,
+        "relative_l2": 0.2644794465577913,
+        "ssim": 0.9510357394793987,
+        "zero_lag_cc": 0.9510933668365935,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 7.501389780592276,
+        "peak_valid_channels": 128
+      }
+    },
+    {
+      "sample_index": 33,
+      "noisy": {
+        "snr_improvement_db": 0.0,
+        "relative_l2": 0.549506521485589,
+        "ssim": 0.6762665208032483,
+        "zero_lag_cc": 0.8698753981332816,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 8.301245940196821,
+        "peak_valid_channels": 128
+      },
+      "prediction": {
+        "snr_improvement_db": 8.404473119631042,
+        "relative_l2": 0.20880899108270484,
+        "ssim": 0.9400190046493488,
+        "zero_lag_cc": 0.9763750287106505,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 4.553009975160766,
+        "peak_valid_channels": 128
+      }
+    },
+    {
+      "sample_index": 34,
+      "noisy": {
+        "snr_improvement_db": 0.0,
+        "relative_l2": 0.42003327868698126,
+        "ssim": 0.7892828995183887,
+        "zero_lag_cc": 0.9072245378426558,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 11.756483186550398,
+        "peak_valid_channels": 128
+      },
+      "prediction": {
+        "snr_improvement_db": 9.542007480903536,
+        "relative_l2": 0.14001782472500426,
+        "ssim": 0.9735409749779391,
+        "zero_lag_cc": 0.9889677960451606,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 3.4894597343128937,
+        "peak_valid_channels": 128
+      }
+    },
+    {
+      "sample_index": 35,
+      "noisy": {
+        "snr_improvement_db": 0.0,
+        "relative_l2": 0.1921581654972107,
+        "ssim": 0.9260783313319942,
+        "zero_lag_cc": 0.980147075517723,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 2.3218740851502826,
+        "peak_valid_channels": 128
+      },
+      "prediction": {
+        "snr_improvement_db": 6.493413931076261,
+        "relative_l2": 0.09098884399343274,
+        "ssim": 0.9839095333856098,
+        "zero_lag_cc": 0.9957211286818914,
+        "cc_valid_channels": 128,
+        "relative_peak_amplitude_error_percent": 2.4790064729280923,
+        "peak_valid_channels": 128
+      }
+    }
+  ],
+  "source_sha256": {
+    "outputs/das_4gpu_test_gpu7/evaluation_results.json": "3ea0d8bf29125fef3e0f1244e4631dc098cce234a9785b4860ddd0a661a12b78",
+    "outputs/das_4gpu_test_gpu7/evaluation_results_inputs.npy": "a0a9711f709a527c95b1f4d02f64785bd4a5dd1ed2a45734ac1f1f95eca21121",
+    "outputs/das_4gpu_test_gpu7/evaluation_results_targets.npy": "26745a84e3ba72ed9ce608d2b421aea94ddd22782dbed2dd74e7185fd02f8913",
+    "outputs/das_4gpu_test_gpu7/evaluation_results_predictions.npy": "1068b575e2dd0a9f4922aa7f2344171a89e9434ad8918203153928e116a24759"
+  },
+  "reproduction_script_sha256": "54a44fe0990b33a0e77d617f21045ddb824206fc66d5711af6b1c7c1fbbc98b2"
+}
