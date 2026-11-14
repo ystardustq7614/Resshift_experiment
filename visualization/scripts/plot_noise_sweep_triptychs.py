@@ -6,6 +6,7 @@ from pathlib import Path
 
 from matplotlib.colors import LinearSegmentedColormap
 from visualize_examples import plt, symmetric_limit, TwoSlopeNorm, FormatStrFormatter
+from result_paths import saved_path
 import numpy as np
 
 
@@ -32,7 +33,7 @@ def load_region(results_dir, sample_index, channels, time_samples):
     truth, reference = None, None
     predictions, sources = [], []
     for case in cases:
-        path = Path(case["result"])
+        path = saved_path(case["result"])
         if not path.is_absolute():
             path = results_dir / path
         meta = json.loads(path.read_text(encoding="utf-8"))

@@ -1,0 +1,108 @@
+{
+  "results": "E:\\VS project\\261023_Yuqing_Resshift_expertiment\\outputs\\das_4gpu_test_gpu7\\evaluation_results.json",
+  "sample_rate_hz": 400.0,
+  "checkpoint_progress": {
+    "epoch": 107,
+    "global_step": 1620
+  },
+  "source_sha256": {
+    "E:\\VS project\\261023_Yuqing_Resshift_expertiment\\outputs\\das_4gpu_test_gpu7\\evaluation_results.json": "3ea0d8bf29125fef3e0f1244e4631dc098cce234a9785b4860ddd0a661a12b78",
+    "E:\\VS project\\261023_Yuqing_Resshift_expertiment\\outputs\\das_4gpu_test_gpu7\\evaluation_results_predictions.npy": "1068b575e2dd0a9f4922aa7f2344171a89e9434ad8918203153928e116a24759",
+    "E:\\VS project\\261023_Yuqing_Resshift_expertiment\\outputs\\das_4gpu_test_gpu7\\evaluation_results_targets.npy": "26745a84e3ba72ed9ce608d2b421aea94ddd22782dbed2dd74e7185fd02f8913"
+  },
+  "source_sha256_unchanged": true,
+  "error_definition": "abs(prediction - truth), float64",
+  "data_scale": "unchanged evaluation scale; no filtering or renormalization",
+  "figures": [
+    {
+      "priority": 1,
+      "sample_index": 0,
+      "channel_index": 64,
+      "time_samples": [
+        600,
+        800
+      ],
+      "time_seconds": [
+        1.5,
+        2.0
+      ],
+      "purpose": "主体保留较好时，小波峰是否出现幅度、相位或形状偏差",
+      "file": "priority01_test0000_ch064_samples600-800.png"
+    },
+    {
+      "priority": 2,
+      "sample_index": 6,
+      "channel_index": 28,
+      "time_samples": [
+        1100,
+        1300
+      ],
+      "time_seconds": [
+        2.75,
+        3.25
+      ],
+      "purpose": "解释通道28的误差尖峰",
+      "file": "priority02_test0006_ch028_samples1100-1300.png"
+    },
+    {
+      "priority": 3,
+      "sample_index": 12,
+      "channel_index": 90,
+      "time_samples": [
+        800,
+        1000
+      ],
+      "time_seconds": [
+        2.0,
+        2.5
+      ],
+      "purpose": "检查80–110通道宽峰中的严重错误",
+      "file": "priority03_test0012_ch090_samples800-1000.png"
+    },
+    {
+      "priority": 4,
+      "sample_index": 7,
+      "channel_index": 100,
+      "time_samples": [
+        500,
+        700
+      ],
+      "time_seconds": [
+        1.25,
+        1.75
+      ],
+      "purpose": "判断宽峰是否在另一个样本中表现为相同失真",
+      "file": "priority04_test0007_ch100_samples500-700.png"
+    },
+    {
+      "priority": 5,
+      "sample_index": 0,
+      "channel_index": 64,
+      "time_samples": [
+        3200,
+        3600
+      ],
+      "time_seconds": [
+        8.0,
+        9.0
+      ],
+      "purpose": "判断后半段弱信号被压掉，还是恢复成了错误波形",
+      "file": "priority05_test0000_ch064_samples3200-3600.png"
+    },
+    {
+      "priority": 6,
+      "sample_index": 5,
+      "channel_index": 64,
+      "time_samples": [
+        900,
+        1100
+      ],
+      "time_seconds": [
+        2.25,
+        2.75
+      ],
+      "purpose": "高信噪比、恢复良好的参照",
+      "file": "priority06_test0005_ch064_samples900-1100.png"
+    }
+  ]
+}

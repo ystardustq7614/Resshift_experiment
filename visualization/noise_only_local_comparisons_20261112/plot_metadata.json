@@ -1,0 +1,196 @@
+{
+  "results": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\weak_signal_controls_20261112\\noise_only\\evaluation_results.json",
+  "checkpoint_progress": {
+    "epoch": 107,
+    "global_step": 1620
+  },
+  "precision": "bf16",
+  "sample_rate_hz": 400.0,
+  "truth": "zero target from noise-only evaluation",
+  "cases": "same six diagnostic windows as earlier W1-W6",
+  "panels": "top: noise input/zero truth; bottom: prediction/zero truth; independent amplitude axes, shared time axis",
+  "array_processing": "float64 extraction; original amplitudes, no filtering, smoothing or normalization",
+  "source_and_existing_script_sha256": {
+    "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\weak_signal_controls_20261112\\noise_only\\evaluation_results.json": "9114229583170f9c1501466dda113dcaea9d1f56d5ff852015f7ad5aab7277f6",
+    "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\weak_signal_controls_20261112\\noise_only\\evaluation_results_inputs.npy": "f1253118bdf445299588686d47f88f7cc99df7472b3bef2020db37d5d4efc849",
+    "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\weak_signal_controls_20261112\\noise_only\\evaluation_results_targets.npy": "12c9e6ef61b4967fcf8157d2cb098af355185f42a173443430ac34b194752157",
+    "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\weak_signal_controls_20261112\\noise_only\\evaluation_results_predictions.npy": "0deb42e1153296de8b58ee6a9345a496e7b252ad1bc7313a2be133e5443c79ec",
+    "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\visualization\\scripts\\plot_fk_spectrum.py": "ed0efa3f810e1aaf188d94dc26a10847819e100fb02bf7e7dada462a74c945a4",
+    "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\visualization\\scripts\\plot_prediction_waveforms.py": "2cfeee3e7790877d44c05f960387339c06ffdbd8cd931a6ee430cfca3975a62b",
+    "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\visualization\\scripts\\plot_selected_prediction_waveforms.py": "92d078953987a0c9c0cbff935ad83f376a26c5f2b714a02c4c4b294af1378fc1",
+    "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\visualization\\scripts\\plot_signal_decomposition.py": "9b16705f36f15d7a11a13a0acc80e34960595f02688717eb06793601ec88e521",
+    "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\visualization\\scripts\\visualize_das.py": "dea2b79d67fafe3199330c812687b1d9e7cd1d403135a7b1d94f2d2f0ef2f887"
+  },
+  "hashes_unchanged": true,
+  "plot_script_sha256": "fbbebd4923b236fda324c123b0be8b5ecad831d3a5330ee4042e0995ec116eb0",
+  "figures": [
+    {
+      "case": "W1",
+      "sample_index": 0,
+      "channel_index": 64,
+      "time_samples": [
+        600,
+        800
+      ],
+      "time_seconds": [
+        1.5,
+        2.0
+      ],
+      "panel_ylim": [
+        [
+          -0.5363085937500001,
+          0.5363085937500001
+        ],
+        [
+          -0.09703125000000001,
+          0.09703125000000001
+        ]
+      ],
+      "input_rms": 0.21417273560756542,
+      "prediction_rms": 0.026404801842520777,
+      "residual_energy_percent": 1.51997854378549,
+      "png": "W1_test0000_ch064_samples600-800.png",
+      "pdf": "W1_test0000_ch064_samples600-800.pdf"
+    },
+    {
+      "case": "W2",
+      "sample_index": 6,
+      "channel_index": 28,
+      "time_samples": [
+        1100,
+        1300
+      ],
+      "time_seconds": [
+        2.75,
+        3.25
+      ],
+      "panel_ylim": [
+        [
+          -1.6219775390625002,
+          1.6219775390625002
+        ],
+        [
+          -0.81,
+          0.81
+        ]
+      ],
+      "input_rms": 0.6694296687991995,
+      "prediction_rms": 0.3661890189414336,
+      "residual_energy_percent": 29.9226960600546,
+      "png": "W2_test0006_ch028_samples1100-1300.png",
+      "pdf": "W2_test0006_ch028_samples1100-1300.pdf"
+    },
+    {
+      "case": "W3",
+      "sample_index": 12,
+      "channel_index": 90,
+      "time_samples": [
+        800,
+        1000
+      ],
+      "time_seconds": [
+        2.0,
+        2.5
+      ],
+      "panel_ylim": [
+        [
+          -4.45341796875,
+          4.45341796875
+        ],
+        [
+          -0.97875,
+          0.97875
+        ]
+      ],
+      "input_rms": 1.3947954570678456,
+      "prediction_rms": 0.292704255332601,
+      "residual_energy_percent": 4.4038956934988285,
+      "png": "W3_test0012_ch090_samples800-1000.png",
+      "pdf": "W3_test0012_ch090_samples800-1000.pdf"
+    },
+    {
+      "case": "W4",
+      "sample_index": 7,
+      "channel_index": 100,
+      "time_samples": [
+        500,
+        700
+      ],
+      "time_seconds": [
+        1.25,
+        1.75
+      ],
+      "panel_ylim": [
+        [
+          -2.2144482421875002,
+          2.2144482421875002
+        ],
+        [
+          -0.14554687500000002,
+          0.14554687500000002
+        ]
+      ],
+      "input_rms": 0.5960623925726908,
+      "prediction_rms": 0.04622407649029598,
+      "residual_energy_percent": 0.6013856250207223,
+      "png": "W4_test0007_ch100_samples500-700.png",
+      "pdf": "W4_test0007_ch100_samples500-700.pdf"
+    },
+    {
+      "case": "W5",
+      "sample_index": 0,
+      "channel_index": 64,
+      "time_samples": [
+        3200,
+        3600
+      ],
+      "time_seconds": [
+        8.0,
+        9.0
+      ],
+      "panel_ylim": [
+        [
+          -0.4538328552246094,
+          0.4538328552246094
+        ],
+        [
+          -0.0253125,
+          0.0253125
+        ]
+      ],
+      "input_rms": 0.15510608429088427,
+      "prediction_rms": 0.00803259411002782,
+      "residual_energy_percent": 0.26819703778115145,
+      "png": "W5_test0000_ch064_samples3200-3600.png",
+      "pdf": "W5_test0000_ch064_samples3200-3600.pdf"
+    },
+    {
+      "case": "W6",
+      "sample_index": 5,
+      "channel_index": 64,
+      "time_samples": [
+        900,
+        1100
+      ],
+      "time_seconds": [
+        2.25,
+        2.75
+      ],
+      "panel_ylim": [
+        [
+          -0.1027001953125,
+          0.1027001953125
+        ],
+        [
+          -0.0188525390625,
+          0.0188525390625
+        ]
+      ],
+      "input_rms": 0.033897183444129377,
+      "prediction_rms": 0.006681194916115369,
+      "residual_energy_percent": 3.884910844958153,
+      "png": "W6_test0005_ch064_samples900-1100.png",
+      "pdf": "W6_test0005_ch064_samples900-1100.pdf"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+[
+  {
+    "branch": "dev",
+    "before": "f659525def571bb87ff19a16a6d770c528b22570",
+    "after": "b5f3121cbc1a9578e8d7aa10a74bbbe0b09c6fc7",
+    "instruction_files": 20,
+    "changed_files": 22,
+    "code_unchanged": true,
+    "method": "isolated index; documentation-only child commit"
+  },
+  {
+    "branch": "local-training",
+    "before": "39ac53c81c98002dd8dfe0c792bc933db21f53e1",
+    "after": "09e9ac607386b77da37fb53ba882ab671872c42d",
+    "instruction_files": 19,
+    "changed_files": 21,
+    "code_unchanged": true,
+    "method": "isolated index; documentation-only child commit"
+  },
+  {
+    "branch": "main",
+    "before": "5147608e9bedd762fcb77fa4f0a0627df3a2bb3d",
+    "after": "6396666f7807e50211480938c3a3c222e9b50184",
+    "instruction_files": 11,
+    "changed_files": 13,
+    "code_unchanged": true,
+    "method": "isolated index; documentation-only child commit"
+  },
+  {
+    "branch": "server-code",
+    "before": "9b12d496c1c58daff9ab27fdeea75aa6d0cf836a",
+    "after": "58b3612a6145b6658fe95417cfa7874e4c97baff",
+    "instruction_files": 34,
+    "changed_files": 36,
+    "code_unchanged": true,
+    "method": "isolated index; documentation-only child commit"
+  },
+  {
+    "branch": "test/code",
+    "before": "f659525def571bb87ff19a16a6d770c528b22570",
+    "after": "488e3babac9f1064540e716de294dd908a2514c9",
+    "instruction_files": 20,
+    "changed_files": 22,
+    "code_unchanged": true,
+    "method": "isolated index; documentation-only child commit"
+  },
+  {
+    "branch": "test/dataset",
+    "before": "78dedebebd331d932dc5fa6b799c8aa691bd896b",
+    "after": "8a7de006ca9055902832c498890f24cf5ee4cb89",
+    "instruction_files": 23,
+    "changed_files": 25,
+    "code_unchanged": true,
+    "method": "isolated index; documentation-only child commit"
+  }
+]

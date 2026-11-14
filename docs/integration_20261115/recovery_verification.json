@@ -1,0 +1,50 @@
+{
+  "status": "passed",
+  "formal_inference_rerun": false,
+  "arrays_read_only": true,
+  "normalization": "stored amplitudes; no rescaling",
+  "protected_hash_checks": 16,
+  "sample_window_conditions_checked": 648,
+  "summary_rows": 18,
+  "existing_full_tail_last_metrics_match": true,
+  "all_operational_inputs_inside_primary_workspace": true,
+  "mathematical_reference": "relative_l2 >= 1; not a user-approved application threshold",
+  "sources": [
+    "outputs\\weak_signal_controls_20261112\\clean_only\\evaluation_results.json",
+    "outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p125\\evaluation_results.json",
+    "outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p25\\evaluation_results.json",
+    "outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p5\\evaluation_results.json",
+    "outputs\\noise_amplitude_sweep_all36_20261113\\alpha_0p75\\evaluation_results.json",
+    "outputs\\weak_signal_controls_20261112\\noisy_baseline\\evaluation_results.json"
+  ],
+  "reference_counts": {
+    "full": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "tail": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    "last": [
+      2,
+      4,
+      7,
+      15,
+      21,
+      23
+    ]
+  },
+  "evidence_sha256": {
+    "recovery_window_conditions.csv": "855c187bd81e40aebab9ecbcf72e8f10b1cb163ef6f763acc1f3b292d15d6dae",
+    "recovery_boundary_evidence.csv": "bbd769c8eb23859f251aff242a9d9f6841470b059c010070c860d41b28fe9b04"
+  }
+}

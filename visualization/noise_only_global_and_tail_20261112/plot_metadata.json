@@ -1,0 +1,995 @@
+{
+  "results": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\weak_signal_controls_20261112\\noise_only\\evaluation_results.json",
+  "sample_rate_hz": 400,
+  "sample_indices": [
+    3,
+    9,
+    15,
+    21,
+    27,
+    33
+  ],
+  "selection": "fixed additional indices; no selection by prediction quality",
+  "truth": "zero target of noise-only inference",
+  "layout": "input / prediction / zero truth / absolute error",
+  "color_scale": "per figure: input, prediction and truth share symmetric pooled P99.5; absolute error uses independent magma P99.5",
+  "processing": "original samples and all 128 channels; no filtering or renormalization",
+  "source_and_script_sha256": {
+    "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\weak_signal_controls_20261112\\noise_only\\evaluation_results.json": "9114229583170f9c1501466dda113dcaea9d1f56d5ff852015f7ad5aab7277f6",
+    "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\weak_signal_controls_20261112\\noise_only\\evaluation_results_inputs.npy": "f1253118bdf445299588686d47f88f7cc99df7472b3bef2020db37d5d4efc849",
+    "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\weak_signal_controls_20261112\\noise_only\\evaluation_results_targets.npy": "12c9e6ef61b4967fcf8157d2cb098af355185f42a173443430ac34b194752157",
+    "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\weak_signal_controls_20261112\\noise_only\\evaluation_results_predictions.npy": "0deb42e1153296de8b58ee6a9345a496e7b252ad1bc7313a2be133e5443c79ec",
+    "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\visualization\\noise_only_global_and_tail_20261112\\plot_noise_only_global_and_tail.py": "14f32cf7dd942db5f3bf0743bd7f50d6f028a131fd7b251521c14a3616ba94f2",
+    "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\visualization\\noise_only_local_comparisons_20261112\\plot_noise_only_local.py": "fbbebd4923b236fda324c123b0be8b5ecad831d3a5330ee4042e0995ec116eb0",
+    "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\visualization\\noise_only_wavefields_1s_128ch_20261112\\plot_noise_only_wavefields.py": "bdc19250816e753669921d6254bada3de328f3ffb1e3068667a4934740599b49",
+    "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\visualization\\noise_only_wavefields_after6s_20261112\\plot_noise_only_wavefields_after6s.py": "3104691ce9f5768b3c0d740315ab171e28b54283945402e5ce87d493a2bba0b3",
+    "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\visualization\\scripts\\plot_fk_spectrum.py": "ed0efa3f810e1aaf188d94dc26a10847819e100fb02bf7e7dada462a74c945a4",
+    "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\visualization\\scripts\\plot_prediction_waveforms.py": "2cfeee3e7790877d44c05f960387339c06ffdbd8cd931a6ee430cfca3975a62b",
+    "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\visualization\\scripts\\plot_selected_prediction_waveforms.py": "92d078953987a0c9c0cbff935ad83f376a26c5f2b714a02c4c4b294af1378fc1",
+    "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\visualization\\scripts\\plot_signal_decomposition.py": "9b16705f36f15d7a11a13a0acc80e34960595f02688717eb06793601ec88e521",
+    "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\visualization\\scripts\\visualize_das.py": "dea2b79d67fafe3199330c812687b1d9e7cd1d403135a7b1d94f2d2f0ef2f887"
+  },
+  "hashes_unchanged": true,
+  "figures": [
+    {
+      "sample_index": 3,
+      "view": "global",
+      "channel_range_inclusive": [
+        0,
+        127
+      ],
+      "time_samples": [
+        0,
+        4096
+      ],
+      "time_seconds": [
+        0.0,
+        10.24
+      ],
+      "field_shape_channel_time": [
+        128,
+        4096
+      ],
+      "color_limits": {
+        "main": 0.33203125,
+        "error": 0.1005859375
+      },
+      "display_saturation_fraction": {
+        "(a) Noise input": 0.014993667602539062,
+        "(b) Model prediction": 0.0,
+        "(c) Ground truth (zero)": 0.0,
+        "(d) Error: |prediction - truth|": 0.0048389434814453125
+      },
+      "png": "test0003_global_samples0-4096.png",
+      "pdf": "test0003_global_samples0-4096.pdf"
+    },
+    {
+      "sample_index": 3,
+      "view": "tail",
+      "channel_range_inclusive": [
+        0,
+        127
+      ],
+      "time_samples": [
+        2400,
+        2800
+      ],
+      "time_seconds": [
+        6.0,
+        7.0
+      ],
+      "field_shape_channel_time": [
+        128,
+        400
+      ],
+      "color_limits": {
+        "main": 0.28601104736328153,
+        "error": 0.058349609375
+      },
+      "display_saturation_fraction": {
+        "(a) Noise input": 0.015,
+        "(b) Model prediction": 0.0,
+        "(c) Ground truth (zero)": 0.0,
+        "(d) Error: |prediction - truth|": 0.0047265625
+      },
+      "png": "test0003_tail_samples2400-2800.png",
+      "pdf": "test0003_tail_samples2400-2800.pdf"
+    },
+    {
+      "sample_index": 3,
+      "view": "tail",
+      "channel_range_inclusive": [
+        0,
+        127
+      ],
+      "time_samples": [
+        2800,
+        3200
+      ],
+      "time_seconds": [
+        7.0,
+        8.0
+      ],
+      "field_shape_channel_time": [
+        128,
+        400
+      ],
+      "color_limits": {
+        "main": 0.2793961715698243,
+        "error": 0.1279296875
+      },
+      "display_saturation_fraction": {
+        "(a) Noise input": 0.015,
+        "(b) Model prediction": 0.0,
+        "(c) Ground truth (zero)": 0.0,
+        "(d) Error: |prediction - truth|": 0.0048828125
+      },
+      "png": "test0003_tail_samples2800-3200.png",
+      "pdf": "test0003_tail_samples2800-3200.pdf"
+    },
+    {
+      "sample_index": 3,
+      "view": "tail",
+      "channel_range_inclusive": [
+        0,
+        127
+      ],
+      "time_samples": [
+        3200,
+        3600
+      ],
+      "time_seconds": [
+        8.0,
+        9.0
+      ],
+      "field_shape_channel_time": [
+        128,
+        400
+      ],
+      "color_limits": {
+        "main": 0.23588596343994173,
+        "error": 0.1240234375
+      },
+      "display_saturation_fraction": {
+        "(a) Noise input": 0.015,
+        "(b) Model prediction": 0.0,
+        "(c) Ground truth (zero)": 0.0,
+        "(d) Error: |prediction - truth|": 0.00498046875
+      },
+      "png": "test0003_tail_samples3200-3600.png",
+      "pdf": "test0003_tail_samples3200-3600.pdf"
+    },
+    {
+      "sample_index": 3,
+      "view": "tail",
+      "channel_range_inclusive": [
+        0,
+        127
+      ],
+      "time_samples": [
+        3600,
+        4000
+      ],
+      "time_seconds": [
+        9.0,
+        10.0
+      ],
+      "field_shape_channel_time": [
+        128,
+        400
+      ],
+      "color_limits": {
+        "main": 0.24197420120239288,
+        "error": 0.1298828125
+      },
+      "display_saturation_fraction": {
+        "(a) Noise input": 0.01423828125,
+        "(b) Model prediction": 0.00076171875,
+        "(c) Ground truth (zero)": 0.0,
+        "(d) Error: |prediction - truth|": 0.004921875
+      },
+      "png": "test0003_tail_samples3600-4000.png",
+      "pdf": "test0003_tail_samples3600-4000.pdf"
+    },
+    {
+      "sample_index": 9,
+      "view": "global",
+      "channel_range_inclusive": [
+        0,
+        127
+      ],
+      "time_samples": [
+        0,
+        4096
+      ],
+      "time_seconds": [
+        0.0,
+        10.24
+      ],
+      "field_shape_channel_time": [
+        128,
+        4096
+      ],
+      "color_limits": {
+        "main": 0.30352783203125,
+        "error": 0.1142578125
+      },
+      "display_saturation_fraction": {
+        "(a) Noise input": 0.014957427978515625,
+        "(b) Model prediction": 4.1961669921875e-05,
+        "(c) Ground truth (zero)": 0.0,
+        "(d) Error: |prediction - truth|": 0.0049953460693359375
+      },
+      "png": "test0009_global_samples0-4096.png",
+      "pdf": "test0009_global_samples0-4096.pdf"
+    },
+    {
+      "sample_index": 9,
+      "view": "tail",
+      "channel_range_inclusive": [
+        0,
+        127
+      ],
+      "time_samples": [
+        2400,
+        2800
+      ],
+      "time_seconds": [
+        6.0,
+        7.0
+      ],
+      "field_shape_channel_time": [
+        128,
+        400
+      ],
+      "color_limits": {
+        "main": 0.19804389953613288,
+        "error": 0.103515625
+      },
+      "display_saturation_fraction": {
+        "(a) Noise input": 0.01498046875,
+        "(b) Model prediction": 1.953125e-05,
+        "(c) Ground truth (zero)": 0.0,
+        "(d) Error: |prediction - truth|": 0.00494140625
+      },
+      "png": "test0009_tail_samples2400-2800.png",
+      "pdf": "test0009_tail_samples2400-2800.pdf"
+    },
+    {
+      "sample_index": 9,
+      "view": "tail",
+      "channel_range_inclusive": [
+        0,
+        127
+      ],
+      "time_samples": [
+        2800,
+        3200
+      ],
+      "time_seconds": [
+        7.0,
+        8.0
+      ],
+      "field_shape_channel_time": [
+        128,
+        400
+      ],
+      "color_limits": {
+        "main": 0.21420303344726577,
+        "error": 0.10840332031249744
+      },
+      "display_saturation_fraction": {
+        "(a) Noise input": 0.015,
+        "(b) Model prediction": 0.0,
+        "(c) Ground truth (zero)": 0.0,
+        "(d) Error: |prediction - truth|": 0.005
+      },
+      "png": "test0009_tail_samples2800-3200.png",
+      "pdf": "test0009_tail_samples2800-3200.pdf"
+    },
+    {
+      "sample_index": 9,
+      "view": "tail",
+      "channel_range_inclusive": [
+        0,
+        127
+      ],
+      "time_samples": [
+        3200,
+        3600
+      ],
+      "time_seconds": [
+        8.0,
+        9.0
+      ],
+      "field_shape_channel_time": [
+        128,
+        400
+      ],
+      "color_limits": {
+        "main": 0.3428192138671875,
+        "error": 0.2060546875
+      },
+      "display_saturation_fraction": {
+        "(a) Noise input": 0.01478515625,
+        "(b) Model prediction": 0.0001953125,
+        "(c) Ground truth (zero)": 0.0,
+        "(d) Error: |prediction - truth|": 0.004921875
+      },
+      "png": "test0009_tail_samples3200-3600.png",
+      "pdf": "test0009_tail_samples3200-3600.pdf"
+    },
+    {
+      "sample_index": 9,
+      "view": "tail",
+      "channel_range_inclusive": [
+        0,
+        127
+      ],
+      "time_samples": [
+        3600,
+        4000
+      ],
+      "time_seconds": [
+        9.0,
+        10.0
+      ],
+      "field_shape_channel_time": [
+        128,
+        400
+      ],
+      "color_limits": {
+        "main": 0.3447421455383304,
+        "error": 0.1435546875
+      },
+      "display_saturation_fraction": {
+        "(a) Noise input": 0.015,
+        "(b) Model prediction": 0.0,
+        "(c) Ground truth (zero)": 0.0,
+        "(d) Error: |prediction - truth|": 0.0049609375
+      },
+      "png": "test0009_tail_samples3600-4000.png",
+      "pdf": "test0009_tail_samples3600-4000.pdf"
+    },
+    {
+      "sample_index": 15,
+      "view": "global",
+      "channel_range_inclusive": [
+        0,
+        127
+      ],
+      "time_samples": [
+        0,
+        4096
+      ],
+      "time_seconds": [
+        0.0,
+        10.24
+      ],
+      "field_shape_channel_time": [
+        128,
+        4096
+      ],
+      "color_limits": {
+        "main": 0.30615234375,
+        "error": 0.1376953125
+      },
+      "display_saturation_fraction": {
+        "(a) Noise input": 0.01439666748046875,
+        "(b) Model prediction": 0.00060272216796875,
+        "(c) Ground truth (zero)": 0.0,
+        "(d) Error: |prediction - truth|": 0.0049533843994140625
+      },
+      "png": "test0015_global_samples0-4096.png",
+      "pdf": "test0015_global_samples0-4096.pdf"
+    },
+    {
+      "sample_index": 15,
+      "view": "tail",
+      "channel_range_inclusive": [
+        0,
+        127
+      ],
+      "time_samples": [
+        2400,
+        2800
+      ],
+      "time_seconds": [
+        6.0,
+        7.0
+      ],
+      "field_shape_channel_time": [
+        128,
+        400
+      ],
+      "color_limits": {
+        "main": 0.6608279418945315,
+        "error": 0.3320410156249949
+      },
+      "display_saturation_fraction": {
+        "(a) Noise input": 0.014609375,
+        "(b) Model prediction": 0.000390625,
+        "(c) Ground truth (zero)": 0.0,
+        "(d) Error: |prediction - truth|": 0.005
+      },
+      "png": "test0015_tail_samples2400-2800.png",
+      "pdf": "test0015_tail_samples2400-2800.pdf"
+    },
+    {
+      "sample_index": 15,
+      "view": "tail",
+      "channel_range_inclusive": [
+        0,
+        127
+      ],
+      "time_samples": [
+        2800,
+        3200
+      ],
+      "time_seconds": [
+        7.0,
+        8.0
+      ],
+      "field_shape_channel_time": [
+        128,
+        400
+      ],
+      "color_limits": {
+        "main": 0.29638687133789077,
+        "error": 0.12402832031249744
+      },
+      "display_saturation_fraction": {
+        "(a) Noise input": 0.015,
+        "(b) Model prediction": 0.0,
+        "(c) Ground truth (zero)": 0.0,
+        "(d) Error: |prediction - truth|": 0.005
+      },
+      "png": "test0015_tail_samples2800-3200.png",
+      "pdf": "test0015_tail_samples2800-3200.pdf"
+    },
+    {
+      "sample_index": 15,
+      "view": "tail",
+      "channel_range_inclusive": [
+        0,
+        127
+      ],
+      "time_samples": [
+        3200,
+        3600
+      ],
+      "time_seconds": [
+        8.0,
+        9.0
+      ],
+      "field_shape_channel_time": [
+        128,
+        400
+      ],
+      "color_limits": {
+        "main": 0.303924560546875,
+        "error": 0.02160705566406218
+      },
+      "display_saturation_fraction": {
+        "(a) Noise input": 0.01498046875,
+        "(b) Model prediction": 0.0,
+        "(c) Ground truth (zero)": 0.0,
+        "(d) Error: |prediction - truth|": 0.005
+      },
+      "png": "test0015_tail_samples3200-3600.png",
+      "pdf": "test0015_tail_samples3200-3600.pdf"
+    },
+    {
+      "sample_index": 15,
+      "view": "tail",
+      "channel_range_inclusive": [
+        0,
+        127
+      ],
+      "time_samples": [
+        3600,
+        4000
+      ],
+      "time_seconds": [
+        9.0,
+        10.0
+      ],
+      "field_shape_channel_time": [
+        128,
+        400
+      ],
+      "color_limits": {
+        "main": 0.2996848487854007,
+        "error": 0.01171875
+      },
+      "display_saturation_fraction": {
+        "(a) Noise input": 0.015,
+        "(b) Model prediction": 0.0,
+        "(c) Ground truth (zero)": 0.0,
+        "(d) Error: |prediction - truth|": 0.004609375
+      },
+      "png": "test0015_tail_samples3600-4000.png",
+      "pdf": "test0015_tail_samples3600-4000.pdf"
+    },
+    {
+      "sample_index": 21,
+      "view": "global",
+      "channel_range_inclusive": [
+        0,
+        127
+      ],
+      "time_samples": [
+        0,
+        4096
+      ],
+      "time_seconds": [
+        0.0,
+        10.24
+      ],
+      "field_shape_channel_time": [
+        128,
+        4096
+      ],
+      "color_limits": {
+        "main": 0.3265380859375,
+        "error": 0.0947265625
+      },
+      "display_saturation_fraction": {
+        "(a) Noise input": 0.01499176025390625,
+        "(b) Model prediction": 0.0,
+        "(c) Ground truth (zero)": 0.0,
+        "(d) Error: |prediction - truth|": 0.0049533843994140625
+      },
+      "png": "test0021_global_samples0-4096.png",
+      "pdf": "test0021_global_samples0-4096.pdf"
+    },
+    {
+      "sample_index": 21,
+      "view": "tail",
+      "channel_range_inclusive": [
+        0,
+        127
+      ],
+      "time_samples": [
+        2400,
+        2800
+      ],
+      "time_seconds": [
+        6.0,
+        7.0
+      ],
+      "field_shape_channel_time": [
+        128,
+        400
+      ],
+      "color_limits": {
+        "main": 0.3567366790771498,
+        "error": 0.0322265625
+      },
+      "display_saturation_fraction": {
+        "(a) Noise input": 0.015,
+        "(b) Model prediction": 0.0,
+        "(c) Ground truth (zero)": 0.0,
+        "(d) Error: |prediction - truth|": 0.00482421875
+      },
+      "png": "test0021_tail_samples2400-2800.png",
+      "pdf": "test0021_tail_samples2400-2800.pdf"
+    },
+    {
+      "sample_index": 21,
+      "view": "tail",
+      "channel_range_inclusive": [
+        0,
+        127
+      ],
+      "time_samples": [
+        2800,
+        3200
+      ],
+      "time_seconds": [
+        7.0,
+        8.0
+      ],
+      "field_shape_channel_time": [
+        128,
+        400
+      ],
+      "color_limits": {
+        "main": 0.37303184866905237,
+        "error": 0.01257354736328109
+      },
+      "display_saturation_fraction": {
+        "(a) Noise input": 0.015,
+        "(b) Model prediction": 0.0,
+        "(c) Ground truth (zero)": 0.0,
+        "(d) Error: |prediction - truth|": 0.005
+      },
+      "png": "test0021_tail_samples2800-3200.png",
+      "pdf": "test0021_tail_samples2800-3200.pdf"
+    },
+    {
+      "sample_index": 21,
+      "view": "tail",
+      "channel_range_inclusive": [
+        0,
+        127
+      ],
+      "time_samples": [
+        3200,
+        3600
+      ],
+      "time_seconds": [
+        8.0,
+        9.0
+      ],
+      "field_shape_channel_time": [
+        128,
+        400
+      ],
+      "color_limits": {
+        "main": 0.36509759902954153,
+        "error": 0.017333984375
+      },
+      "display_saturation_fraction": {
+        "(a) Noise input": 0.015,
+        "(b) Model prediction": 0.0,
+        "(c) Ground truth (zero)": 0.0,
+        "(d) Error: |prediction - truth|": 0.0047265625
+      },
+      "png": "test0021_tail_samples3200-3600.png",
+      "pdf": "test0021_tail_samples3200-3600.pdf"
+    },
+    {
+      "sample_index": 21,
+      "view": "tail",
+      "channel_range_inclusive": [
+        0,
+        127
+      ],
+      "time_samples": [
+        3600,
+        4000
+      ],
+      "time_seconds": [
+        9.0,
+        10.0
+      ],
+      "field_shape_channel_time": [
+        128,
+        400
+      ],
+      "color_limits": {
+        "main": 0.3659719276428235,
+        "error": 0.017822265625
+      },
+      "display_saturation_fraction": {
+        "(a) Noise input": 0.015,
+        "(b) Model prediction": 0.0,
+        "(c) Ground truth (zero)": 0.0,
+        "(d) Error: |prediction - truth|": 0.00462890625
+      },
+      "png": "test0021_tail_samples3600-4000.png",
+      "pdf": "test0021_tail_samples3600-4000.pdf"
+    },
+    {
+      "sample_index": 27,
+      "view": "global",
+      "channel_range_inclusive": [
+        0,
+        127
+      ],
+      "time_samples": [
+        0,
+        4096
+      ],
+      "time_seconds": [
+        0.0,
+        10.24
+      ],
+      "field_shape_channel_time": [
+        128,
+        4096
+      ],
+      "color_limits": {
+        "main": 0.3079986572265625,
+        "error": 0.099609375
+      },
+      "display_saturation_fraction": {
+        "(a) Noise input": 0.0149993896484375,
+        "(b) Model prediction": 0.0,
+        "(c) Ground truth (zero)": 0.0,
+        "(d) Error: |prediction - truth|": 0.0048694610595703125
+      },
+      "png": "test0027_global_samples0-4096.png",
+      "pdf": "test0027_global_samples0-4096.pdf"
+    },
+    {
+      "sample_index": 27,
+      "view": "tail",
+      "channel_range_inclusive": [
+        0,
+        127
+      ],
+      "time_samples": [
+        2400,
+        2800
+      ],
+      "time_seconds": [
+        6.0,
+        7.0
+      ],
+      "field_shape_channel_time": [
+        128,
+        400
+      ],
+      "color_limits": {
+        "main": 0.3061833190917973,
+        "error": 0.01977600097656218
+      },
+      "display_saturation_fraction": {
+        "(a) Noise input": 0.015,
+        "(b) Model prediction": 0.0,
+        "(c) Ground truth (zero)": 0.0,
+        "(d) Error: |prediction - truth|": 0.005
+      },
+      "png": "test0027_tail_samples2400-2800.png",
+      "pdf": "test0027_tail_samples2400-2800.pdf"
+    },
+    {
+      "sample_index": 27,
+      "view": "tail",
+      "channel_range_inclusive": [
+        0,
+        127
+      ],
+      "time_samples": [
+        2800,
+        3200
+      ],
+      "time_seconds": [
+        7.0,
+        8.0
+      ],
+      "field_shape_channel_time": [
+        128,
+        400
+      ],
+      "color_limits": {
+        "main": 0.2999276733398446,
+        "error": 0.021240234375
+      },
+      "display_saturation_fraction": {
+        "(a) Noise input": 0.015,
+        "(b) Model prediction": 0.0,
+        "(c) Ground truth (zero)": 0.0,
+        "(d) Error: |prediction - truth|": 0.00482421875
+      },
+      "png": "test0027_tail_samples2800-3200.png",
+      "pdf": "test0027_tail_samples2800-3200.pdf"
+    },
+    {
+      "sample_index": 27,
+      "view": "tail",
+      "channel_range_inclusive": [
+        0,
+        127
+      ],
+      "time_samples": [
+        3200,
+        3600
+      ],
+      "time_seconds": [
+        8.0,
+        9.0
+      ],
+      "field_shape_channel_time": [
+        128,
+        400
+      ],
+      "color_limits": {
+        "main": 0.3031315612792973,
+        "error": 0.020263671875
+      },
+      "display_saturation_fraction": {
+        "(a) Noise input": 0.015,
+        "(b) Model prediction": 0.0,
+        "(c) Ground truth (zero)": 0.0,
+        "(d) Error: |prediction - truth|": 0.00484375
+      },
+      "png": "test0027_tail_samples3200-3600.png",
+      "pdf": "test0027_tail_samples3200-3600.pdf"
+    },
+    {
+      "sample_index": 27,
+      "view": "tail",
+      "channel_range_inclusive": [
+        0,
+        127
+      ],
+      "time_samples": [
+        3600,
+        4000
+      ],
+      "time_seconds": [
+        9.0,
+        10.0
+      ],
+      "field_shape_channel_time": [
+        128,
+        400
+      ],
+      "color_limits": {
+        "main": 0.30978408813476577,
+        "error": 0.03881958007812436
+      },
+      "display_saturation_fraction": {
+        "(a) Noise input": 0.015,
+        "(b) Model prediction": 0.0,
+        "(c) Ground truth (zero)": 0.0,
+        "(d) Error: |prediction - truth|": 0.005
+      },
+      "png": "test0027_tail_samples3600-4000.png",
+      "pdf": "test0027_tail_samples3600-4000.pdf"
+    },
+    {
+      "sample_index": 33,
+      "view": "global",
+      "channel_range_inclusive": [
+        0,
+        127
+      ],
+      "time_samples": [
+        0,
+        4096
+      ],
+      "time_seconds": [
+        0.0,
+        10.24
+      ],
+      "field_shape_channel_time": [
+        128,
+        4096
+      ],
+      "color_limits": {
+        "main": 0.3080408287048346,
+        "error": 0.0810546875
+      },
+      "display_saturation_fraction": {
+        "(a) Noise input": 0.015001296997070312,
+        "(b) Model prediction": 0.0,
+        "(c) Ground truth (zero)": 0.0,
+        "(d) Error: |prediction - truth|": 0.00493621826171875
+      },
+      "png": "test0033_global_samples0-4096.png",
+      "pdf": "test0033_global_samples0-4096.pdf"
+    },
+    {
+      "sample_index": 33,
+      "view": "tail",
+      "channel_range_inclusive": [
+        0,
+        127
+      ],
+      "time_samples": [
+        2400,
+        2800
+      ],
+      "time_seconds": [
+        6.0,
+        7.0
+      ],
+      "field_shape_channel_time": [
+        128,
+        400
+      ],
+      "color_limits": {
+        "main": 0.30422988891601577,
+        "error": 0.03271484375
+      },
+      "display_saturation_fraction": {
+        "(a) Noise input": 0.015,
+        "(b) Model prediction": 0.0,
+        "(c) Ground truth (zero)": 0.0,
+        "(d) Error: |prediction - truth|": 0.00490234375
+      },
+      "png": "test0033_tail_samples2400-2800.png",
+      "pdf": "test0033_tail_samples2400-2800.pdf"
+    },
+    {
+      "sample_index": 33,
+      "view": "tail",
+      "channel_range_inclusive": [
+        0,
+        127
+      ],
+      "time_samples": [
+        2800,
+        3200
+      ],
+      "time_seconds": [
+        7.0,
+        8.0
+      ],
+      "field_shape_channel_time": [
+        128,
+        400
+      ],
+      "color_limits": {
+        "main": 0.2854008483886723,
+        "error": 0.03125
+      },
+      "display_saturation_fraction": {
+        "(a) Noise input": 0.015,
+        "(b) Model prediction": 0.0,
+        "(c) Ground truth (zero)": 0.0,
+        "(d) Error: |prediction - truth|": 0.00484375
+      },
+      "png": "test0033_tail_samples2800-3200.png",
+      "pdf": "test0033_tail_samples2800-3200.pdf"
+    },
+    {
+      "sample_index": 33,
+      "view": "tail",
+      "channel_range_inclusive": [
+        0,
+        127
+      ],
+      "time_samples": [
+        3200,
+        3600
+      ],
+      "time_seconds": [
+        8.0,
+        9.0
+      ],
+      "field_shape_channel_time": [
+        128,
+        400
+      ],
+      "color_limits": {
+        "main": 0.23453578948974663,
+        "error": 0.10546875
+      },
+      "display_saturation_fraction": {
+        "(a) Noise input": 0.015,
+        "(b) Model prediction": 0.0,
+        "(c) Ground truth (zero)": 0.0,
+        "(d) Error: |prediction - truth|": 0.00498046875
+      },
+      "png": "test0033_tail_samples3200-3600.png",
+      "pdf": "test0033_tail_samples3200-3600.pdf"
+    },
+    {
+      "sample_index": 33,
+      "view": "tail",
+      "channel_range_inclusive": [
+        0,
+        127
+      ],
+      "time_samples": [
+        3600,
+        4000
+      ],
+      "time_seconds": [
+        9.0,
+        10.0
+      ],
+      "field_shape_channel_time": [
+        128,
+        400
+      ],
+      "color_limits": {
+        "main": 0.21362323760986346,
+        "error": 0.1123046875
+      },
+      "display_saturation_fraction": {
+        "(a) Noise input": 0.01474609375,
+        "(b) Model prediction": 0.00025390625,
+        "(c) Ground truth (zero)": 0.0,
+        "(d) Error: |prediction - truth|": 0.00498046875
+      },
+      "png": "test0033_tail_samples3600-4000.png",
+      "pdf": "test0033_tail_samples3600-4000.pdf"
+    }
+  ]
+}

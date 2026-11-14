@@ -12,7 +12,7 @@ from plot_noise_sweep_triptychs import ALPHAS, load_region, plt
 
 
 ROOT = Path(__file__).resolve().parents[2]
-RESULTS = ROOT.parent / "261023_Yuqing_Resshift_weak_signal/outputs/noise_amplitude_sweep_all36_20261113"
+RESULTS = ROOT / "outputs/noise_amplitude_sweep_all36_20261113"
 OUTPUT = ROOT / "docs/report_materials_20261114/recovery_locations_20261115"
 FIELDS = ("zero_lag_cc_mean_trace", "projection_gain", "relative_l2")
 

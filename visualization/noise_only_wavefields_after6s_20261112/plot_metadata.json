@@ -1,0 +1,408 @@
+{
+  "results": "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\weak_signal_controls_20261112\\noise_only\\evaluation_results.json",
+  "sample_rate_hz": 400,
+  "truth": "zero target of noise-only inference",
+  "layout": "input / prediction / zero truth / absolute error",
+  "signal_colormap": "RdBu_r",
+  "color_scale": "input, prediction and truth share symmetric pooled P99.5; absolute error uses independent magma P99.5",
+  "processing": "all 128 channels and 400 original samples; float64 display copy; no filtering, interpolation or renormalization",
+  "source_and_existing_script_sha256": {
+    "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\weak_signal_controls_20261112\\noise_only\\evaluation_results.json": "9114229583170f9c1501466dda113dcaea9d1f56d5ff852015f7ad5aab7277f6",
+    "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\weak_signal_controls_20261112\\noise_only\\evaluation_results_inputs.npy": "f1253118bdf445299588686d47f88f7cc99df7472b3bef2020db37d5d4efc849",
+    "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\weak_signal_controls_20261112\\noise_only\\evaluation_results_targets.npy": "12c9e6ef61b4967fcf8157d2cb098af355185f42a173443430ac34b194752157",
+    "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\outputs\\weak_signal_controls_20261112\\noise_only\\evaluation_results_predictions.npy": "0deb42e1153296de8b58ee6a9345a496e7b252ad1bc7313a2be133e5443c79ec",
+    "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\visualization\\scripts\\plot_fk_spectrum.py": "ed0efa3f810e1aaf188d94dc26a10847819e100fb02bf7e7dada462a74c945a4",
+    "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\visualization\\scripts\\plot_prediction_waveforms.py": "2cfeee3e7790877d44c05f960387339c06ffdbd8cd931a6ee430cfca3975a62b",
+    "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\visualization\\scripts\\plot_selected_prediction_waveforms.py": "92d078953987a0c9c0cbff935ad83f376a26c5f2b714a02c4c4b294af1378fc1",
+    "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\visualization\\scripts\\plot_signal_decomposition.py": "9b16705f36f15d7a11a13a0acc80e34960595f02688717eb06793601ec88e521",
+    "E:\\VS project\\261023_Yuqing_Resshift_weak_signal\\visualization\\scripts\\visualize_das.py": "dea2b79d67fafe3199330c812687b1d9e7cd1d403135a7b1d94f2d2f0ef2f887"
+  },
+  "hashes_unchanged": true,
+  "plot_script_sha256": "3104691ce9f5768b3c0d740315ab171e28b54283945402e5ce87d493a2bba0b3",
+  "figures": [
+    {
+      "case": "T01",
+      "sample_index": 6,
+      "channel_range_inclusive": [
+        0,
+        127
+      ],
+      "time_samples": [
+        2400,
+        2800
+      ],
+      "time_seconds": [
+        6.0,
+        7.0
+      ],
+      "field_shape_channel_time": [
+        128,
+        400
+      ],
+      "color_limits": {
+        "main": 0.7184143447875977,
+        "error": 0.0830078125
+      },
+      "display_saturation_fraction": {
+        "(a) Noise input": 0.015,
+        "(b) Model prediction": 0.0,
+        "(c) Ground truth (zero)": 0.0,
+        "(d) Error: |prediction - truth|": 0.00484375
+      },
+      "png": "T01_test0006_channels000-127_samples2400-2800.png",
+      "pdf": "T01_test0006_channels000-127_samples2400-2800.pdf"
+    },
+    {
+      "case": "T02",
+      "sample_index": 6,
+      "channel_range_inclusive": [
+        0,
+        127
+      ],
+      "time_samples": [
+        2800,
+        3200
+      ],
+      "time_seconds": [
+        7.0,
+        8.0
+      ],
+      "field_shape_channel_time": [
+        128,
+        400
+      ],
+      "color_limits": {
+        "main": 0.8841174101829545,
+        "error": 0.48636718749997954
+      },
+      "display_saturation_fraction": {
+        "(a) Noise input": 0.01330078125,
+        "(b) Model prediction": 0.00169921875,
+        "(c) Ground truth (zero)": 0.0,
+        "(d) Error: |prediction - truth|": 0.005
+      },
+      "png": "T02_test0006_channels000-127_samples2800-3200.png",
+      "pdf": "T02_test0006_channels000-127_samples2800-3200.pdf"
+    },
+    {
+      "case": "T03",
+      "sample_index": 6,
+      "channel_range_inclusive": [
+        0,
+        127
+      ],
+      "time_samples": [
+        3200,
+        3600
+      ],
+      "time_seconds": [
+        8.0,
+        9.0
+      ],
+      "field_shape_channel_time": [
+        128,
+        400
+      ],
+      "color_limits": {
+        "main": 0.8770461273193373,
+        "error": 0.023681640625
+      },
+      "display_saturation_fraction": {
+        "(a) Noise input": 0.015,
+        "(b) Model prediction": 0.0,
+        "(c) Ground truth (zero)": 0.0,
+        "(d) Error: |prediction - truth|": 0.00470703125
+      },
+      "png": "T03_test0006_channels000-127_samples3200-3600.png",
+      "pdf": "T03_test0006_channels000-127_samples3200-3600.pdf"
+    },
+    {
+      "case": "T04",
+      "sample_index": 6,
+      "channel_range_inclusive": [
+        0,
+        127
+      ],
+      "time_samples": [
+        3600,
+        4000
+      ],
+      "time_seconds": [
+        9.0,
+        10.0
+      ],
+      "field_shape_channel_time": [
+        128,
+        400
+      ],
+      "color_limits": {
+        "main": 0.8042267131805427,
+        "error": 0.3515625
+      },
+      "display_saturation_fraction": {
+        "(a) Noise input": 0.015,
+        "(b) Model prediction": 0.0,
+        "(c) Ground truth (zero)": 0.0,
+        "(d) Error: |prediction - truth|": 0.00490234375
+      },
+      "png": "T04_test0006_channels000-127_samples3600-4000.png",
+      "pdf": "T04_test0006_channels000-127_samples3600-4000.pdf"
+    },
+    {
+      "case": "T05",
+      "sample_index": 12,
+      "channel_range_inclusive": [
+        0,
+        127
+      ],
+      "time_samples": [
+        2400,
+        2800
+      ],
+      "time_seconds": [
+        6.0,
+        7.0
+      ],
+      "field_shape_channel_time": [
+        128,
+        400
+      ],
+      "color_limits": {
+        "main": 0.12113984107971221,
+        "error": 0.036865234375
+      },
+      "display_saturation_fraction": {
+        "(a) Noise input": 0.015,
+        "(b) Model prediction": 0.0,
+        "(c) Ground truth (zero)": 0.0,
+        "(d) Error: |prediction - truth|": 0.0048046875
+      },
+      "png": "T05_test0012_channels000-127_samples2400-2800.png",
+      "pdf": "T05_test0012_channels000-127_samples2400-2800.pdf"
+    },
+    {
+      "case": "T06",
+      "sample_index": 12,
+      "channel_range_inclusive": [
+        0,
+        127
+      ],
+      "time_samples": [
+        2800,
+        3200
+      ],
+      "time_seconds": [
+        7.0,
+        8.0
+      ],
+      "field_shape_channel_time": [
+        128,
+        400
+      ],
+      "color_limits": {
+        "main": 0.11932374954223635,
+        "error": 0.045654296875
+      },
+      "display_saturation_fraction": {
+        "(a) Noise input": 0.015,
+        "(b) Model prediction": 0.0,
+        "(c) Ground truth (zero)": 0.0,
+        "(d) Error: |prediction - truth|": 0.0049609375
+      },
+      "png": "T06_test0012_channels000-127_samples2800-3200.png",
+      "pdf": "T06_test0012_channels000-127_samples2800-3200.pdf"
+    },
+    {
+      "case": "T07",
+      "sample_index": 12,
+      "channel_range_inclusive": [
+        0,
+        127
+      ],
+      "time_samples": [
+        3200,
+        3600
+      ],
+      "time_seconds": [
+        8.0,
+        9.0
+      ],
+      "field_shape_channel_time": [
+        128,
+        400
+      ],
+      "color_limits": {
+        "main": 0.12169184207916273,
+        "error": 0.0517578125
+      },
+      "display_saturation_fraction": {
+        "(a) Noise input": 0.015,
+        "(b) Model prediction": 0.0,
+        "(c) Ground truth (zero)": 0.0,
+        "(d) Error: |prediction - truth|": 0.0049609375
+      },
+      "png": "T07_test0012_channels000-127_samples3200-3600.png",
+      "pdf": "T07_test0012_channels000-127_samples3200-3600.pdf"
+    },
+    {
+      "case": "T08",
+      "sample_index": 12,
+      "channel_range_inclusive": [
+        0,
+        127
+      ],
+      "time_samples": [
+        3600,
+        4000
+      ],
+      "time_seconds": [
+        9.0,
+        10.0
+      ],
+      "field_shape_channel_time": [
+        128,
+        400
+      ],
+      "color_limits": {
+        "main": 0.07738693028688437,
+        "error": 0.03759765625
+      },
+      "display_saturation_fraction": {
+        "(a) Noise input": 0.01486328125,
+        "(b) Model prediction": 0.00013671875,
+        "(c) Ground truth (zero)": 0.0,
+        "(d) Error: |prediction - truth|": 0.004921875
+      },
+      "png": "T08_test0012_channels000-127_samples3600-4000.png",
+      "pdf": "T08_test0012_channels000-127_samples3600-4000.pdf"
+    },
+    {
+      "case": "T09",
+      "sample_index": 24,
+      "channel_range_inclusive": [
+        0,
+        127
+      ],
+      "time_samples": [
+        2400,
+        2800
+      ],
+      "time_seconds": [
+        6.0,
+        7.0
+      ],
+      "field_shape_channel_time": [
+        128,
+        400
+      ],
+      "color_limits": {
+        "main": 0.49023513793945384,
+        "error": 0.326171875
+      },
+      "display_saturation_fraction": {
+        "(a) Noise input": 0.01427734375,
+        "(b) Model prediction": 0.00072265625,
+        "(c) Ground truth (zero)": 0.0,
+        "(d) Error: |prediction - truth|": 0.00494140625
+      },
+      "png": "T09_test0024_channels000-127_samples2400-2800.png",
+      "pdf": "T09_test0024_channels000-127_samples2400-2800.pdf"
+    },
+    {
+      "case": "T10",
+      "sample_index": 24,
+      "channel_range_inclusive": [
+        0,
+        127
+      ],
+      "time_samples": [
+        2800,
+        3200
+      ],
+      "time_seconds": [
+        7.0,
+        8.0
+      ],
+      "field_shape_channel_time": [
+        128,
+        400
+      ],
+      "color_limits": {
+        "main": 0.49023460388183615,
+        "error": 0.279296875
+      },
+      "display_saturation_fraction": {
+        "(a) Noise input": 0.01486328125,
+        "(b) Model prediction": 0.00013671875,
+        "(c) Ground truth (zero)": 0.0,
+        "(d) Error: |prediction - truth|": 0.00484375
+      },
+      "png": "T10_test0024_channels000-127_samples2800-3200.png",
+      "pdf": "T10_test0024_channels000-127_samples2800-3200.pdf"
+    },
+    {
+      "case": "T11",
+      "sample_index": 24,
+      "channel_range_inclusive": [
+        0,
+        127
+      ],
+      "time_samples": [
+        3200,
+        3600
+      ],
+      "time_seconds": [
+        8.0,
+        9.0
+      ],
+      "field_shape_channel_time": [
+        128,
+        400
+      ],
+      "color_limits": {
+        "main": 0.48864657163620046,
+        "error": 0.2431640625
+      },
+      "display_saturation_fraction": {
+        "(a) Noise input": 0.015,
+        "(b) Model prediction": 0.0,
+        "(c) Ground truth (zero)": 0.0,
+        "(d) Error: |prediction - truth|": 0.0049609375
+      },
+      "png": "T11_test0024_channels000-127_samples3200-3600.png",
+      "pdf": "T11_test0024_channels000-127_samples3200-3600.pdf"
+    },
+    {
+      "case": "T12",
+      "sample_index": 24,
+      "channel_range_inclusive": [
+        0,
+        127
+      ],
+      "time_samples": [
+        3600,
+        4000
+      ],
+      "time_seconds": [
+        9.0,
+        10.0
+      ],
+      "field_shape_channel_time": [
+        128,
+        400
+      ],
+      "color_limits": {
+        "main": 0.499393758773804,
+        "error": 0.25
+      },
+      "display_saturation_fraction": {
+        "(a) Noise input": 0.01494140625,
+        "(b) Model prediction": 5.859375e-05,
+        "(c) Ground truth (zero)": 0.0,
+        "(d) Error: |prediction - truth|": 0.004921875
+      },
+      "png": "T12_test0024_channels000-127_samples3600-4000.png",
+      "pdf": "T12_test0024_channels000-127_samples3600-4000.pdf"
+    }
+  ]
+}

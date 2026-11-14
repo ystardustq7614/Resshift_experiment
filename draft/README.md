@@ -1,3 +1,5 @@
+**唯一研究主线：模型在什么噪声程度上恢复不了真实信号？** 图表用于说明具体噪声条件下的波形、幅值恢复和失败区间；相对L2≥1仅作数学参照，ΔSNR增长不能证明恢复能力提高。当前证据与限制见[研究定义](../docs/RESEARCH_MAINLINE.md)，汇报见[当前文案](../docs/report_materials_20261114/汇报文案.md)。
+
 # 绘图草稿
 
 | 图 | 脚本 |
@@ -10,4 +12,30 @@
 
 ```powershell
 python draft/scripts/plot_sample_01_full_seismic.py draft/sample_01_full_seismic_reprint.png
+```
+
+## 整合保留的服务器分支说明
+
+以下保留原服务器代码分支的用法与历史图表说明；研究主线和当前判据以根AGENTS.md及docs/RESEARCH_MAINLINE.md为准。
+
+# 绘图草稿
+
+每张草稿与对应的独立绘图脚本一起保存。图放在本目录，脚本放在 `scripts/`。草稿样式在对应脚本中迭代。
+
+| 草稿 | 脚本 | 说明 |
+| --- | --- | --- |
+| [样本 01 中心道波形 · 两行](sample_01_waveform_two_rows.png) | [plot_sample_01_waveform_two_rows.py](scripts/plot_sample_01_waveform_two_rows.py) | 上排叠画含噪与干净波形，下排单独展示背景噪声。[图注](sample_01_waveform_two_rows_caption.md) |
+| [样本 01 局部三联图 · 1–2 s](sample_01_zoom_seismic.png) | [plot_sample_01_zoom_seismic.py](scripts/plot_sample_01_zoom_seismic.py) | A/B 共用振幅色阶，C 使用独立色阶。[图注](sample_01_zoom_seismic_caption.md) |
+| [测试样本 0 四联图 · 高对比配色](test_0000_four_panel_seismic.png) | [plot_test_0000_four_panel_seismic.py](scripts/plot_test_0000_four_panel_seismic.py) | A–C 采用旧预览的蓝–浅灰–红配色，D 使用 `magma`。[图注与指标](test_0000_four_panel_caption.md) |
+| [测试样本 0 四联图](test_0000_four_panel.png) | [plot_test_0000_four_panel.py](scripts/plot_test_0000_four_panel.py) | [图注、指标与数据来源](test_0000_four_panel_caption.md) |
+| [测试样本 0 六联图](test_0000_six_panel.png) | [plot_test_0000_six_panel.py](scripts/plot_test_0000_six_panel.py) | [图注、指标与数据来源](test_0000_six_panel_caption.md) |
+
+在项目根目录用现有 NumPy 和 Matplotlib 环境运行，输出指定为新的 PNG 路径。
+
+```powershell
+python draft/scripts/plot_sample_01_waveform_two_rows.py draft/sample_01_waveform_two_rows_reprint.png
+python draft/scripts/plot_sample_01_zoom_seismic.py draft/sample_01_zoom_seismic_reprint.png
+python draft/scripts/plot_test_0000_four_panel_seismic.py draft/test_0000_four_panel_seismic_reprint.png
+python draft/scripts/plot_test_0000_four_panel.py draft/test_0000_four_panel_reprint.png
+python draft/scripts/plot_test_0000_six_panel.py draft/test_0000_six_panel_reprint.png
 ```

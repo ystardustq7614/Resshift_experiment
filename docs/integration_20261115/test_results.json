@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "test_count": 52,
+  "formal_checkpoint_inference_rerun": false,
+  "suites": [
+    {
+      "command": "python -m unittest discover -s tests -v",
+      "tests": 28,
+      "result": "OK"
+    },
+    {
+      "command": "python -m unittest discover -s visualization/tests -v",
+      "tests": 9,
+      "result": "OK"
+    },
+    {
+      "command": "python -m unittest discover -s DAS_Semisynthetic_Test/DAS_Semisynthetic_Test/tests -v",
+      "tests": 15,
+      "result": "OK"
+    }
+  ],
+  "known_non_failing_warnings": [
+    "timm.models.layers import deprecation",
+    "torch.meshgrid future indexing requirement"
+  ],
+  "reader_review": {
+    "skill": "doc-coauthoring",
+    "files_reviewed": 4,
+    "local_markdown_links_checked": 60,
+    "finding": "mean-versus-median wording corrected",
+    "application_threshold_not_invented": true
+  }
+}

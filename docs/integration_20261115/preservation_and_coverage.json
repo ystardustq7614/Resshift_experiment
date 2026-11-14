@@ -1,0 +1,20 @@
+{
+  "backup": "E:\\VS project\\resshift_merge_backup_20261115_042153",
+  "original_files_checked": 1436,
+  "unchanged_files_in_integrated_workspace": 1393,
+  "archived_original_files": 43,
+  "workspaces": {
+    "261023_Yuqing_Resshift_expertiment": {
+      "instruction_files": 123,
+      "directories_covered": 173,
+      "inherited_directories": 50
+    },
+    "261023_Yuqing_Resshift_weak_signal": {
+      "instruction_files": 77,
+      "directories_covered": 81,
+      "inherited_directories": 4
+    }
+  },
+  "cache_and_git_internals_excluded": true,
+  "all_original_bytes_preserved": true
+}

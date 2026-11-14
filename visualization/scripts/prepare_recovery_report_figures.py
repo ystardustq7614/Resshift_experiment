@@ -15,7 +15,7 @@ from plot_noise_sweep_triptychs import (
 
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_RESULTS = ROOT.parent / "261023_Yuqing_Resshift_weak_signal/outputs/noise_amplitude_sweep_all36_20261113"
+DEFAULT_RESULTS = ROOT / "outputs/noise_amplitude_sweep_all36_20261113"
 SELECTED_ROWS = (0, 3, 4, 5)
 
 
