@@ -3,7 +3,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from prepare_control_inputs import digest
+from scripts.preparation.prepare_control_inputs import digest
 from visualization.scripts.result_paths import saved_path, saved_source_path
 
 
@@ -40,6 +40,34 @@ class SavedPathTests(unittest.TestCase):
                 saved_source_path('E:/VS project/261023_Yuqing_Resshift_weak_signal/missing.py',
                                   '0'*64, root=Path(temporary))
 
+    def test_migrated_implementation_and_original_bytes_are_selected_by_hash(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            for old, new in (('train_das.py', 'scripts/training/train_das.py'),
+                             ('das_dataset.py', 'data_io/das_dataset.py'),
+                             ('__init__.py', 'scripts/__init__.py')):
+                with self.subTest(old=old):
+                    current = root / new
+                    current.parent.mkdir(parents=True, exist_ok=True)
+                    current.write_bytes(b'new implementation')
+                    archived = root / 'backups/workspace_refactor_20261117_execution' / old
+                    archived.parent.mkdir(parents=True, exist_ok=True)
+                    archived.write_bytes(b'original bytes')
+                    legacy = 'E:/VS project/261023_Yuqing_Resshift_weak_signal/' + old
+                    self.assertEqual(saved_source_path(legacy, digest(current), root=root), current)
+                    self.assertEqual(saved_source_path(legacy, digest(archived), root=root), archived)
+                    with self.assertRaises(ValueError):
+                        saved_source_path(legacy, '0'*64, root=root)
+
+    def test_setup_manifest_evaluator_version_uses_matching_preserved_bytes(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            archived = root / 'backups/workspace_refactor_20261117_execution/setup_manifest_evaluator/evaluate_das.py'
+            archived.parent.mkdir(parents=True)
+            archived.write_bytes(b'older setup evaluator\r\n')
+            legacy = 'E:/VS project/261023_Yuqing_Resshift_expertiment/evaluate_das.py'
+            self.assertEqual(saved_source_path(legacy, digest(archived), root=root), archived)
+
     def test_archived_copy_cannot_hide_changed_input_data(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
@@ -47,6 +75,9 @@ class SavedPathTests(unittest.TestCase):
             archived = root / 'backups/integration_20261115/original_261023_Yuqing_Resshift_weak_signal/input.npy'
             archived.parent.mkdir(parents=True)
             archived.write_bytes(b'original data')
+            new_archive = root / 'backups/workspace_refactor_20261117_execution/input.npy'
+            new_archive.parent.mkdir(parents=True)
+            new_archive.write_bytes(b'original data')
             with self.assertRaises(ValueError):
                 saved_source_path('E:/VS project/261023_Yuqing_Resshift_weak_signal/input.npy',
                                   digest(archived), root=root)

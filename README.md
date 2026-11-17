@@ -6,6 +6,10 @@
 
 先读[协作说明](AGENTS.md)和[研究定义与证据边界](docs/RESEARCH_MAINLINE.md)。有效证据按信号窗口、噪声条件及判据报告；相对L2≥1是数学诊断参照，应用阈值仍待确认。ΔSNR增长不作为恢复能力提高的证据。
 
+当前工作见 [TASK](TASK.md)，协作步骤见 [WORKFLOW](docs/EXPERIMENT_WORKFLOW.md)，实际改动见 [CHANGELOG](CHANGELOG.md)，相关问题复盘见 [LESSONS](docs/WORKFLOW_LESSONS.md)。文档状态及目录覆盖统一在 [docs 导航](docs/README.md)维护。
+
+命令脚本已按职责归入 [scripts](scripts/README.md)：[训练](scripts/training/README.md)、[输入准备](scripts/preparation/README.md)、[推理调度](scripts/inference/README.md)、[结果分析](scripts/analysis/README.md)；复用数据读取在 [data_io](data_io/README.md)。从仓库根使用模块命令，不再保留根目录同名入口。模型调用根 [models](models/README.md)，保留实现单独见 [261023_Leizheng_resshift](261023_Leizheng_resshift/README.md)，不强制同步两套实现。
+
 - [当前汇报文案](docs/report_materials_20261114/汇报文案.md)：最多3页正文，集中回答观测到的恢复退化及边界缺口。
 - [整合记录与覆盖清单](docs/integration_20261115/README.md)：备份、冲突、分支/目录及路径验证。
 - 正式数据：`DAS_Semisynthetic_Test/DAS_Semisynthetic_Test/dataset/`；checkpoint：`runs/das_4gpu/checkpoints/last.pt`。
@@ -54,7 +58,7 @@ python -c "import torch; print(torch.__version__, torch.cuda.is_available(), tor
 所有命令中的数据路径可替换；新训练的输出目录必须不存在。先试跑2次更新检查环境：
 
 ```bash
-python train_das.py --config configs/das_swin.json --data-dir /data/das \
+python -m scripts.training.train_das --config configs/das_swin.json --data-dir /data/das \
   --output-dir runs/check_cuda --device cuda --smoke-test 2
 ```
 
@@ -62,11 +66,11 @@ python train_das.py --config configs/das_swin.json --data-dir /data/das \
 
 ```bash
 # 单卡，完整配置预算
-python train_das.py --config configs/das_swin.json --data-dir /data/das \
+python -m scripts.training.train_das --config configs/das_swin.json --data-dir /data/das \
   --output-dir runs/das_single --device cuda --smoke-test 18000
 
 # 双卡，完整配置预算；先将9000改为2做服务器联通试跑，再换新输出目录正式运行
-CUDA_VISIBLE_DEVICES=0,1 torchrun --standalone --nproc-per-node=2 train_das.py \
+CUDA_VISIBLE_DEVICES=0,1 torchrun --standalone --nproc-per-node=2 --module scripts.training.train_das \
   --config configs/das_swin.json --data-dir /data/das \
   --output-dir runs/das_dual --device cuda --smoke-test 9000
 ```
@@ -79,14 +83,14 @@ CUDA_VISIBLE_DEVICES=0,1 torchrun --standalone --nproc-per-node=2 train_das.py \
 
 ```bash
 # 恢复单卡运行；双卡需沿用原torchrun启动方式和9000的累计目标
-python train_das.py --config configs/das_swin.json --data-dir /data/das \
+python -m scripts.training.train_das --config configs/das_swin.json --data-dir /data/das \
   --output-dir runs/das_single --device cuda --smoke-test 18000 \
   --resume runs/das_single/checkpoints/last.pt
 ```
 
 输出包括：`resolved_config.json`（配置/预算）、`training_log.jsonl`（loss/LR/梯度范数）、`checkpoints/last.pt`（模型/AdamW/进度/RNG）、`smoke_result.json`（本次执行结果）。恢复在原日志追加resume分段，进度以last为准。只加载自己生成且可信的last；当前不自动验证、早停或选best。
 
-主要文件：`train_das.py` 为训练/恢复入口，`das_dataset.py` 为只读配对NPY读取，`configs/das_swin.json` 为默认配置，`models/` 为模型与扩散实现。
+主要文件：`scripts/training/train_das.py` 为训练/恢复入口，`data_io/das_dataset.py` 为只读配对NPY读取，`configs/das_swin.json` 为默认配置，`models/` 为模型与扩散实现。详细参数和文件职责由各功能 README 维护；本页保留主要用法及既有实验背景。
 
 ## 测试集评估与可视化
 
@@ -96,7 +100,7 @@ python train_das.py --config configs/das_swin.json --data-dir /data/das \
 python -m pip install -r requirements-eval.txt
 
 # 单进程、逐样本、完整原始15步采样；数据目录必须包含 test_x.npy 和 test_y.npy。
-python evaluate_das.py \
+python -m scripts.inference.evaluate_das \
   --checkpoint runs/das_4gpu/checkpoints/last.pt \
   --data-dir /data2/user/zyq/datasets/das-v1/dataset \
   --output outputs/das_4gpu_test/evaluation_results.json \

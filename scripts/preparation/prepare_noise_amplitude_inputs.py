@@ -5,7 +5,7 @@ from pathlib import Path
 
 import numpy as np
 
-from prepare_control_inputs import digest
+from scripts.preparation.prepare_control_inputs import digest
 
 
 def prepare(data_dir, output_dir):

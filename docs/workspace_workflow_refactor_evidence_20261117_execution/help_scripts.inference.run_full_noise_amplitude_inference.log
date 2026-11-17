@@ -1,0 +1,13 @@
+usage: run_full_noise_amplitude_inference.py [-h] [--data-dir DATA_DIR]
+                                             [--prepared-dir PREPARED_DIR]
+                                             [--output-dir OUTPUT_DIR]
+                                             [--checkpoint CHECKPOINT]
+
+Complete the four intermediate noise amplitudes for the original 36 samples.
+
+options:
+  -h, --help            show this help message and exit
+  --data-dir DATA_DIR
+  --prepared-dir PREPARED_DIR
+  --output-dir OUTPUT_DIR
+  --checkpoint CHECKPOINT

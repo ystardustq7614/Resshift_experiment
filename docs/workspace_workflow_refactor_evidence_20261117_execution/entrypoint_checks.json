@@ -1,0 +1,46 @@
+[
+  {
+    "module": "scripts.training.train_das",
+    "exit_code": 0
+  },
+  {
+    "module": "scripts.inference.evaluate_das",
+    "exit_code": 0
+  },
+  {
+    "module": "scripts.preparation.prepare_control_inputs",
+    "exit_code": 0
+  },
+  {
+    "module": "scripts.preparation.prepare_noise_amplitude_inputs",
+    "exit_code": 0
+  },
+  {
+    "module": "scripts.inference.run_noise_amplitude_inference",
+    "exit_code": 0
+  },
+  {
+    "module": "scripts.inference.run_full_noise_amplitude_inference",
+    "exit_code": 0
+  },
+  {
+    "module": "scripts.analysis.analyze_control_results",
+    "exit_code": 0
+  },
+  {
+    "module": "scripts.analysis.analyze_noise_amplitude_sweep",
+    "exit_code": 0
+  },
+  {
+    "module": "scripts.analysis.analyze_full_noise_amplitude_sweep",
+    "exit_code": 0
+  },
+  {
+    "module": "data_io.das_dataset",
+    "exit_code": 0
+  },
+  {
+    "module": "torch.distributed.run --help",
+    "exit_code": 0
+  }
+]

@@ -2,7 +2,26 @@
 
 # DAS 数据集样例可视化
 
-这里集中保存绘图脚本和六档 SNR（-3、0、3、6、10、15 dB）的图像结果。
+这里集中保存绘图脚本和六档 SNR（-3、0、3、6、10、15 dB）的数据集样例图，以及后文列出的预测、噪声扫描和纯噪声对照图。数据集样例 SNR 与预测扫描的 α 是两套不同条件。
+
+## 当前导航与目录覆盖
+
+[脚本职责及写出边界](scripts/README.md)、[绘图测试](tests/README.md)维护详细用法；本页保留既有图表说明。当前任务见[根 TASK](../TASK.md)，研究结论只以[研究定义](../docs/RESEARCH_MAINLINE.md)及其来源为准。绘图读取保存数组，通常只用 CPU、NumPy、Matplotlib；批量 PDF/PNG 输出仍有时间和磁盘成本，不需要重跑模型。
+
+| 目录或明确模式 | 角色及说明位置 |
+| --- | --- |
+| `scripts/`、`tests/` | 分别由其本目录 README 说明维护源码及验证 |
+| `noise_only_global_and_tail_20261112/`、`noise_only_local_comparisons_20261112/`、`noise_only_wavefields_1s_128ch_20261112/`、`noise_only_wavefields_after6s_20261112/` | 各有独立脚本和 README；生成图、图库及元数据由对应说明覆盖 |
+| `das_examples_*/` | 六档数据集样例的热图/波形结果，具体布局见下文；本页覆盖这些纯结果目录 |
+| `das_4gpu_test*_denoising_comparison/`、`das_4gpu_test_gpu7_waveforms_channel64/` 及其两个窗口子目录、`das_4gpu_test_gpu7_selected_waveforms_6cases/`、`das_4gpu_test_gpu7_signal_decomposition_and_neighbors_7cases/` | 保存评估的历史绘图结果，按下文文件职责覆盖，不代表新推理 |
+| `noise_sweep_test0005_*/` | test[5] 六档扫描图及配色变体；PNG/PDF、`index.html`、`plot_metadata.json` 由本页统一覆盖 |
+| `fk_train0000_preview/` | 训练样本0的 F-K 预览资源，见下文 |
+| `noise_only_sample0_1-2s_simplified_20261115/`（含 `no_title/`）、`noise_only_sample6_7-8s_simplified_20261115/`（含 `error_title/`） | 原有简化波场/波形图及来源元数据；没有独立维护脚本，由本页覆盖，保留既有未提交材料 |
+| `paper_figure_references/` 及 `waveforms/` | 论文参考资源，复用各自 README |
+
+纯结果目录中的 PNG/PDF 是展示产物，HTML 是图库，JSON 是生成时的来源、窗口、色阶或校验记录；不能把历史校验当成本次通过。根 `index.html` 与 `reorganization.json` 保留历史图库/整理记录。缓存不属于功能目录。历史元数据中的服务器或旧 worktree 路径保留原样，当前扫描读取通过 `scripts/result_paths.py` 定位主工作区；新命令优先传本工作区 `outputs/` 路径。
+
+以下已有命令按其所述批次保留；重绘必须换成新输出位置。2026-11-17 的目录说明改动没有运行这些命令，也没有重画已有图片。
 
 | 路径 | 内容 |
 | --- | --- |
@@ -51,7 +70,7 @@ P99.5 之外的值仅在颜色显示上饱和，数量记录在 `plot_metadata.j
 输出 PNG、PDF 和来源元数据，输出目录必须不存在。
 
 ```powershell
-& 'E:/CondaData/envs_dirs/pytorch/python.exe' visualization/scripts/plot_noise_sweep_triptychs.py --results-dir 'E:/VS project/261023_Yuqing_Resshift_weak_signal/outputs/noise_amplitude_sweep_all36_20261113' --output-dir visualization/noise_sweep_test0005_2-3s_128channels
+& 'E:/CondaData/envs_dirs/pytorch/python.exe' visualization/scripts/plot_noise_sweep_triptychs.py --results-dir outputs/noise_amplitude_sweep_all36_20261113 --output-dir visualization/noise_sweep_test0005_2-3s_128channels
 ```
 
 通过 `--sample-index 5 --time-seconds 2 3 --channels 0 128` 更换区域，
@@ -71,7 +90,7 @@ python -m unittest discover -s visualization/tests -p 'test_plot_noise_sweep_tri
 不能解释为纯噪声去除率或信号恢复准确度。
 
 ```powershell
-& 'E:/CondaData/envs_dirs/pytorch/python.exe' visualization/scripts/plot_noise_sweep_denoising.py --results-dir 'E:/VS project/261023_Yuqing_Resshift_weak_signal/outputs/noise_amplitude_sweep_all36_20261113' --output-dir visualization/noise_sweep_test0005_denoising_full_0-10.24s_128channels
+& 'E:/CondaData/envs_dirs/pytorch/python.exe' visualization/scripts/plot_noise_sweep_denoising.py --results-dir outputs/noise_amplitude_sweep_all36_20261113 --output-dir visualization/noise_sweep_test0005_denoising_full_0-10.24s_128channels
 ```
 
 通过`--sample-index`更换测试样本；输出PNG、PDF及来源/色阶/ΔSNR元数据，输出目录必须不存在。

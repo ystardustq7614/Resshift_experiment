@@ -2,7 +2,7 @@ import unittest
 
 import numpy as np
 
-from analyze_noise_amplitude_sweep import measure, snr_improvement
+from scripts.analysis.analyze_noise_amplitude_sweep import measure, snr_improvement
 
 
 class SweepMetricTests(unittest.TestCase):

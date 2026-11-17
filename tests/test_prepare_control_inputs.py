@@ -4,7 +4,7 @@ from pathlib import Path
 
 import numpy as np
 
-from prepare_control_inputs import prepare
+from scripts.preparation.prepare_control_inputs import prepare
 
 
 class ControlInputTests(unittest.TestCase):

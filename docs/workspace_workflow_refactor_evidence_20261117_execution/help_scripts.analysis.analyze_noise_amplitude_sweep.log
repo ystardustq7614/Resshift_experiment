@@ -1,0 +1,12 @@
+E:\CondaData\envs_dirs\pytorch\Lib\site-packages\timm\models\layers\__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+usage: analyze_noise_amplitude_sweep.py [-h] [--results RESULTS]
+                                        [--output-dir OUTPUT_DIR]
+
+Evaluate existing sample-0 inference; write tables, figures and a Chinese
+report.
+
+options:
+  -h, --help            show this help message and exit
+  --results RESULTS
+  --output-dir OUTPUT_DIR

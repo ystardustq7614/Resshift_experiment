@@ -1,0 +1,9 @@
+usage: prepare_control_inputs.py [-h] [--data-dir DATA_DIR]
+                                 [--output-dir OUTPUT_DIR]
+
+Build clean-only and noise-only test inputs without changing source arrays.
+
+options:
+  -h, --help            show this help message and exit
+  --data-dir DATA_DIR
+  --output-dir OUTPUT_DIR

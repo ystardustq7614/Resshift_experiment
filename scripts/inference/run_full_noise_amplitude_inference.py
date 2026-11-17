@@ -9,11 +9,11 @@ import time
 
 import numpy as np
 
-from prepare_control_inputs import digest
-from run_noise_amplitude_inference import SEED
+from scripts.preparation.prepare_control_inputs import digest
+from scripts.inference.run_noise_amplitude_inference import SEED
 from visualization.scripts.result_paths import saved_path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[2]
 MIDDLE_ALPHAS = (0.125, 0.25, 0.5, 0.75)
 
 
@@ -136,7 +136,7 @@ def run(data_dir, output_dir, checkpoint):
     source_hashes = {str(p): digest(p) for p in endpoint_paths}
     source_hashes.update(prep['source_sha256'])
     source_hashes[str(prep_path)] = digest(prep_path)
-    evaluator = ROOT / 'evaluate_das.py'
+    evaluator = ROOT / 'scripts/inference/evaluate_das.py'
     source_hashes[str(evaluator)] = digest(evaluator)
     source_hashes[str(Path(__file__).resolve())] = digest(Path(__file__))
     output_dir.mkdir(parents=True)
@@ -156,7 +156,8 @@ def run(data_dir, output_dir, checkpoint):
             folder = output_dir / name
             folder.mkdir()
             result = folder / 'evaluation_results.json'
-            command = [sys.executable, '-X', 'utf8', '-B', '-u', str(evaluator),
+            command = [sys.executable, '-X', 'utf8', '-B', '-u',
+                       '-m', 'scripts.inference.evaluate_das',
                        '--checkpoint', str(checkpoint), '--data-dir', str(data_dir / name),
                        '--output', str(result), '--device', 'cuda', '--precision', 'bf16',
                        '--seed', str(SEED), '--ssim-data-range', str(prep['ssim_data_range'])]

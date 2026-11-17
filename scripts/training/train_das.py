@@ -15,12 +15,7 @@ from torch.nn.parallel import DistributedDataParallel as DDP
 from torch.utils.data import DataLoader
 from torch.utils.data.distributed import DistributedSampler
 
-# 保证进程内可以正确导入 261023_Leizheng_resshift 内的模块
-CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
-if CURRENT_DIR not in sys.path:
-    sys.path.insert(0, CURRENT_DIR)
-
-from das_dataset import PairDataset
+from data_io.das_dataset import PairDataset
 from models.script_util import create_gaussian_diffusion
 from models.unet import UNetModelSwin
 

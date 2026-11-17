@@ -1,0 +1,49 @@
+E:\CondaData\envs_dirs\pytorch\Lib\site-packages\timm\models\layers\__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+test_sample_mean_sd_and_infinite_snr (test_analyze_full_noise_amplitude_sweep.AggregationTests.test_sample_mean_sd_and_infinite_snr) ... ok
+test_scaled_and_orthogonal_waveforms_and_zero_cases (test_analyze_noise_amplitude_sweep.SweepMetricTests.test_scaled_and_orthogonal_waveforms_and_zero_cases) ... ok
+test_color_limit_headroom_reduces_saturation_and_preserves_manual_limits (test_evaluate_das.EvaluationTests.test_color_limit_headroom_reduces_saturation_and_preserves_manual_limits) ... ok
+test_full_and_zoom_plots_use_the_same_saved_sample (test_evaluate_das.EvaluationTests.test_full_and_zoom_plots_use_the_same_saved_sample) ... ok
+test_global_metrics_are_not_mean_sample_metrics (test_evaluate_das.EvaluationTests.test_global_metrics_are_not_mean_sample_metrics) ... ok
+test_group_percentiles_pool_arrays_and_reject_outlier_dominance (test_evaluate_das.EvaluationTests.test_group_percentiles_pool_arrays_and_reject_outlier_dominance) ... ok
+test_identity_low_amplitude_and_zero_energy_targets (test_evaluate_das.EvaluationTests.test_identity_low_amplitude_and_zero_energy_targets) ... ok
+test_metrics_match_independent_formulas_on_signed_wavefields (test_evaluate_das.EvaluationTests.test_metrics_match_independent_formulas_on_signed_wavefields) ... ok
+test_nonfinite_and_invalid_ssim_range_fail (test_evaluate_das.EvaluationTests.test_nonfinite_and_invalid_ssim_range_fail) ... ok
+test_orphan_export_file_is_not_overwritten (test_evaluate_das.EvaluationTests.test_orphan_export_file_is_not_overwritten) ... ok
+test_plot_orientation_scale_and_window_do_not_change_arrays (test_evaluate_das.EvaluationTests.test_plot_orientation_scale_and_window_do_not_change_arrays) ... ok
+test_rdbu_preview_keeps_all_channels_exact_samples_and_shared_colorbars (test_evaluate_das.EvaluationTests.test_rdbu_preview_keeps_all_channels_exact_samples_and_shared_colorbars) ... ok
+test_real_15_step_sampling_metrics_saved_predictions_and_plot_cli (test_evaluate_das.EvaluationTests.test_real_15_step_sampling_metrics_saved_predictions_and_plot_cli) ... E:\CondaData\envs_dirs\pytorch\Lib\site-packages\torch\functional.py:505: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\native\TensorShape.cpp:4383.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+ok
+test_training_data_preview_cli_needs_no_model_or_evaluation_json (test_evaluate_das.EvaluationTests.test_training_data_preview_cli_needs_no_model_or_evaluation_json) ... ok
+test_zero_preview_has_finite_scales_and_no_prediction_panel (test_evaluate_das.EvaluationTests.test_zero_preview_has_finite_scales_and_no_prediction_panel) ... ok
+test_common_db_reference_preserves_amplitude_ratio_and_zero_is_finite (test_fk_spectrum.FKSpectrumTests.test_common_db_reference_preserves_amplitude_ratio_and_zero_is_finite) ... ok
+test_invalid_inputs_are_rejected (test_fk_spectrum.FKSpectrumTests.test_invalid_inputs_are_rejected) ... ok
+test_traveling_wave_has_correct_frequency_signed_wavenumber_and_scale (test_fk_spectrum.FKSpectrumTests.test_traveling_wave_has_correct_frequency_signed_wavenumber_and_scale) ... ok
+Prepared alpha=0.125: 2 samples
+Prepared alpha=0.25: 2 samples
+Prepared alpha=0.5: 2 samples
+Prepared alpha=0.75: 2 samples
+test_all_samples_preserve_order_scale_source_and_existing_output (test_full_noise_amplitude_inference.FullPreparationTests.test_all_samples_preserve_order_scale_source_and_existing_output) ... ok
+Starting alpha=0.125; 36 samples; log=C:\Users\Zyq\AppData\Local\Temp\tmpbzyal9ss\result\alpha_0p125\inference.log
+test_run_uses_module_and_repository_cwd_and_stops_without_overwriting (test_full_noise_amplitude_inference.FullPreparationTests.test_run_uses_module_and_repository_cwd_and_stops_without_overwriting) ... ok
+test_exact_traces_absolute_error_and_original_time_in_both_windows (test_prediction_waveforms.PredictionWaveformTests.test_exact_traces_absolute_error_and_original_time_in_both_windows) ... ok
+test_invalid_trace_and_window_are_rejected (test_prediction_waveforms.PredictionWaveformTests.test_invalid_trace_and_window_are_rejected) ... ok
+test_selected_channel_is_labeled_correctly (test_prediction_waveforms.PredictionWaveformTests.test_selected_channel_is_labeled_correctly) ... ok
+test_controls_preserve_scale_precision_and_source (test_prepare_control_inputs.ControlInputTests.test_controls_preserve_scale_precision_and_source) ... ok
+test_archived_copy_cannot_hide_changed_input_data (test_result_paths.SavedPathTests.test_archived_copy_cannot_hide_changed_input_data) ... ok
+test_both_worktrees_use_current_root_without_fallback (test_result_paths.SavedPathTests.test_both_worktrees_use_current_root_without_fallback) ... ok
+test_historical_hash_selects_preserved_code_and_current_hash_selects_current_code (test_result_paths.SavedPathTests.test_historical_hash_selects_preserved_code_and_current_hash_selects_current_code) ... ok
+test_migrated_implementation_and_original_bytes_are_selected_by_hash (test_result_paths.SavedPathTests.test_migrated_implementation_and_original_bytes_are_selected_by_hash) ... ok
+test_missing_or_changed_provenance_fails_instead_of_accepting_new_code (test_result_paths.SavedPathTests.test_missing_or_changed_provenance_fails_instead_of_accepting_new_code) ... ok
+test_setup_manifest_evaluator_version_uses_matching_preserved_bytes (test_result_paths.SavedPathTests.test_setup_manifest_evaluator_version_uses_matching_preserved_bytes) ... ok
+test_unrelated_and_relative_paths_keep_their_meaning (test_result_paths.SavedPathTests.test_unrelated_and_relative_paths_keep_their_meaning) ... ok
+Starting alpha=0; log: C:\Users\Zyq\AppData\Local\Temp\tmp6j8i58aj\output\alpha_0\inference.log
+test_corrupt_input_is_rejected_before_launch_and_failed_run_stops (test_run_noise_amplitude_inference.SweepInferenceTests.test_corrupt_input_is_rejected_before_launch_and_failed_run_stops) ... ok
+test_decomposition_uses_signed_residual_and_exact_source_samples (test_signal_decomposition.SignalDecompositionTests.test_decomposition_uses_signed_residual_and_exact_source_samples) ... ok
+test_neighbors_have_correct_channel_order_and_column_shared_limits (test_signal_decomposition.SignalDecompositionTests.test_neighbors_have_correct_channel_order_and_column_shared_limits) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 10.807s
+
+OK

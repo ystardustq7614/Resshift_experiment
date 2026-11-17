@@ -1,0 +1,9 @@
+usage: prepare_noise_amplitude_inputs.py [-h] [--data-dir DATA_DIR]
+                                         [--output-dir OUTPUT_DIR]
+
+Prepare the six agreed noise amplitudes for original test sample 0.
+
+options:
+  -h, --help            show this help message and exit
+  --data-dir DATA_DIR
+  --output-dir OUTPUT_DIR

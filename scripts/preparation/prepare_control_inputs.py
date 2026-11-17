@@ -60,7 +60,7 @@ def prepare(data_dir, output_dir):
                 "clean_only": "input=Y, target=Y", "noise_only": "input=float32(X)-float32(Y), target=0",
                 "normalization": "original paired scale; no rescaling or clipping",
                 "ssim_data_range": data_range,
-                "inference": "evaluate_das.py --data-dir <mode folder> --checkpoint <trusted checkpoint> --ssim-data-range <ssim_data_range>; reset the same seed for each mode"}
+                "inference": "python -m scripts.inference.evaluate_das --data-dir <mode folder> --checkpoint <trusted checkpoint> --ssim-data-range <ssim_data_range>; reset the same seed for each mode"}
     (output_dir / "preparation.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
     return metadata
 

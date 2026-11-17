@@ -1,0 +1,22 @@
+E:\CondaData\envs_dirs\pytorch\Lib\site-packages\timm\models\layers\__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+usage: evaluate_das.py [-h] [--checkpoint CHECKPOINT] [--config CONFIG]
+                       [--data-dir DATA_DIR] [--output OUTPUT]
+                       [--device {cuda,cpu}]
+                       [--ssim-data-range SSIM_DATA_RANGE] [--seed SEED]
+                       [--precision {fp32,bf16}] [--clip-denoised]
+
+Evaluate DAS-ResShift using RMSE, relative L2, and SSIM.
+
+options:
+  -h, --help            show this help message and exit
+  --checkpoint CHECKPOINT
+  --config CONFIG       可选的训练配置或 resolved_config.json；默认使用 checkpoint 内配置。
+  --data-dir DATA_DIR
+  --output OUTPUT
+  --device {cuda,cpu}
+  --ssim-data-range SSIM_DATA_RANGE
+                        SSIM 的固定动态范围；默认使用整个测试集目标的 max-min。
+  --seed SEED           默认沿用训练 seed。
+  --precision {fp32,bf16}
+  --clip-denoised       显式将采样中预测的 x0 截到 [-1,1]；DAS 默认不截幅。

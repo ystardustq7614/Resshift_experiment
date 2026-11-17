@@ -11,13 +11,13 @@ import matplotlib.pyplot as plt
 import numpy as np
 import torch
 
-from analyze_control_results import signal_metrics
-from evaluate_das import calculate_ssim, make_gaussian_window
-from prepare_control_inputs import digest
-from run_noise_amplitude_inference import ALPHAS, SEED
-from visualization.scripts.result_paths import saved_path
+from scripts.analysis.analyze_control_results import signal_metrics
+from scripts.inference.evaluate_das import calculate_ssim, make_gaussian_window
+from scripts.preparation.prepare_control_inputs import digest
+from scripts.inference.run_noise_amplitude_inference import ALPHAS, SEED
+from visualization.scripts.result_paths import saved_path, saved_source_path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[2]
 REGIONS = {"full": (0, 128, 0, 4096), "tail_6_10p24s": (0, 128, 2400, 4096),
            "weak_ch64_8_9s": (64, 65, 3200, 3600)}
 LABELS = {"full": "全场", "tail_6_10p24s": "尾段 6–10.24 s", "weak_ch64_8_9s": "通道索引64，8–9 s"}
@@ -169,8 +169,10 @@ def analyze(results, output):
     assert run["status"] == "completed" and run["original_sample_indices"] == [0]
     assert [c["alpha"] for c in run["cases"]] == ALPHAS
     assert run["seed"] == SEED and run["precision"] == "bf16" and run["diffusion_steps"] == 15
-    paths = [run_path, Path(__file__), ROOT / "analyze_control_results.py", ROOT / "evaluate_das.py"]
-    assert digest(ROOT / "evaluate_das.py") == run["evaluator_sha256"]
+    evaluator_source = saved_source_path(ROOT / "evaluate_das.py", run["evaluator_sha256"])
+    paths = [run_path, Path(__file__), ROOT / "scripts/analysis/analyze_control_results.py",
+             ROOT / "scripts/inference/evaluate_das.py", evaluator_source]
+    assert digest(evaluator_source) == run["evaluator_sha256"]
     preparation_path = saved_path(run["preparation"])
     assert digest(preparation_path) == run["preparation_sha256"]
     preparation = json.loads(preparation_path.read_text(encoding="utf-8"))

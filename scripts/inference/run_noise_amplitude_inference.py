@@ -9,10 +9,10 @@ import time
 
 import numpy as np
 
-from prepare_control_inputs import digest
+from scripts.preparation.prepare_control_inputs import digest
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[2]
 ALPHAS = [0, 0.125, 0.25, 0.5, 0.75, 1]
 SEED = 20261027
 
@@ -53,7 +53,7 @@ def run(data_dir, output_dir, checkpoint):
             np.testing.assert_array_equal(target, reference)
         reference = target
 
-    evaluator = ROOT / "evaluate_das.py"
+    evaluator = ROOT / "scripts/inference/evaluate_das.py"
     state = {"status": "running", "original_sample_indices": [0], "seed": SEED,
              "precision": "bf16", "diffusion_steps": 15, "clip_denoised": False,
              "checkpoint": str(checkpoint), "checkpoint_sha256": digest(checkpoint),
@@ -70,7 +70,8 @@ def run(data_dir, output_dir, checkpoint):
             folder = output_dir / name
             folder.mkdir()
             result_path = folder / "evaluation_results.json"
-            command = [sys.executable, "-X", "utf8", "-B", "-u", str(evaluator),
+            command = [sys.executable, "-X", "utf8", "-B", "-u",
+                       "-m", "scripts.inference.evaluate_das",
                        "--checkpoint", str(checkpoint), "--data-dir", str(data_dir / name),
                        "--output", str(result_path), "--device", "cuda", "--precision", "bf16",
                        "--seed", str(SEED), "--ssim-data-range", str(data_range)]

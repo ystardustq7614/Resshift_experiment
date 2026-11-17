@@ -1,0 +1,19 @@
+E:\CondaData\envs_dirs\pytorch\Lib\site-packages\timm\models\layers\__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+usage: train_das.py [-h] --config CONFIG --data-dir DATA_DIR
+                    --output-dir OUTPUT_DIR [--device {cpu,cuda}]
+                    --smoke-test SMOKE_TEST [--resume RESUME]
+
+ResShift 半合成 DAS 去噪有限步训练入口
+
+options:
+  -h, --help            show this help message and exit
+  --config CONFIG       JSON 配置文件路径
+  --data-dir DATA_DIR   DAS 配对数据集根目录
+  --output-dir OUTPUT_DIR
+                        训练输出目录（必须为新目录）
+  --device {cpu,cuda}   运行设备（cpu 或 cuda）
+  --smoke-test SMOKE_TEST
+                        显式有限步更新数（正整数），达到后安全退出
+  --resume RESUME       显式指定恢复使用的 checkpoint 路径（必须为当前 output_dir 下的
+                        checkpoints/last.pt）

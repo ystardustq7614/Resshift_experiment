@@ -9,12 +9,12 @@ import subprocess
 import numpy as np
 import torch
 
-from analyze_noise_amplitude_sweep import measure, snr_improvement, write_csv, plt
-from evaluate_das import calculate_ssim, make_gaussian_window
-from prepare_control_inputs import digest
+from scripts.analysis.analyze_noise_amplitude_sweep import measure, snr_improvement, write_csv, plt
+from scripts.inference.evaluate_das import calculate_ssim, make_gaussian_window
+from scripts.preparation.prepare_control_inputs import digest
 from visualization.scripts.result_paths import saved_path, saved_source_path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[2]
 ALPHAS = [0, .125, .25, .5, .75, 1]
 REGIONS = {'full': (0, 4096), 'tail': (2400, 4096)}
 LABELS = {'full': '全场', 'tail': '尾段6至10.24 s'}
@@ -187,7 +187,8 @@ def analyze(results, output):
     for path, checksum in run['source_sha256'].items():
         assert digest(saved_source_path(path, checksum)) == checksum
     assert digest(saved_path(run['checkpoint'])) == run['checkpoint_sha256']
-    paths = [run_path, Path(__file__), ROOT / 'analyze_noise_amplitude_sweep.py', ROOT / 'analyze_control_results.py']
+    paths = [run_path, Path(__file__), ROOT / 'scripts/analysis/analyze_noise_amplitude_sweep.py',
+             ROOT / 'scripts/analysis/analyze_control_results.py']
     review_path = results / 'review_20261113.json'
     review = json.loads(review_path.read_text(encoding='utf-8'))
     assert review['inference_run_sha256'] == digest(run_path)

@@ -1,0 +1,126 @@
+{
+  "files": [
+    {
+      "path": "train_das.py",
+      "sha256": "a4c934f7b2c091feeeb21cbc629bf5dcef9f7d2d057a52633f075ef94f22ef4e",
+      "bytes": 55159,
+      "target": "scripts/training/train_das.py",
+      "original": "backups/workspace_refactor_20261117_execution/train_das.py",
+      "new_sha256": "261b8952ac41e466321b7335069843fdc8fcdcad4a75e4a003847858ebaf9c8c",
+      "original_verified": true
+    },
+    {
+      "path": "evaluate_das.py",
+      "sha256": "385974fb6f32671fe41d1694863c6be6e5db0c508cbcc2eb9ed4b18c8e555c33",
+      "bytes": 18559,
+      "target": "scripts/inference/evaluate_das.py",
+      "original": "backups/workspace_refactor_20261117_execution/evaluate_das.py",
+      "new_sha256": "385974fb6f32671fe41d1694863c6be6e5db0c508cbcc2eb9ed4b18c8e555c33",
+      "original_verified": true
+    },
+    {
+      "path": "prepare_control_inputs.py",
+      "sha256": "8bc23929e4bdc9dd6c75fd103f5d1f72a48c8ea01c7ba0bab52095c1f25811f4",
+      "bytes": 3873,
+      "target": "scripts/preparation/prepare_control_inputs.py",
+      "original": "backups/workspace_refactor_20261117_execution/prepare_control_inputs.py",
+      "new_sha256": "2a3a773431b1b10f477a0330e4ac7fad8bc368c6f6608a55a7bc522cc0e2b62a",
+      "original_verified": true
+    },
+    {
+      "path": "prepare_noise_amplitude_inputs.py",
+      "sha256": "ea00cec15ea8f942779255ca51731f2305b35cdb6fb330f314cc0fdcbf183dcc",
+      "bytes": 5239,
+      "target": "scripts/preparation/prepare_noise_amplitude_inputs.py",
+      "original": "backups/workspace_refactor_20261117_execution/prepare_noise_amplitude_inputs.py",
+      "new_sha256": "680d1b4c3f84fda80878d358b5cfcd70ef010916c31f54869f556946faa3be5e",
+      "original_verified": true
+    },
+    {
+      "path": "run_noise_amplitude_inference.py",
+      "sha256": "4fa90bfbd5770cba02e311b9e1810010ae47c9f169bb5e82ea616c75011cb000",
+      "bytes": 6775,
+      "target": "scripts/inference/run_noise_amplitude_inference.py",
+      "original": "backups/workspace_refactor_20261117_execution/run_noise_amplitude_inference.py",
+      "new_sha256": "652bdf8ed4e7cf7fa9932f765940bb54eedc2732b64cef170461b00b70f94055",
+      "original_verified": true
+    },
+    {
+      "path": "run_full_noise_amplitude_inference.py",
+      "sha256": "1120ae678d63a3c6ef13e37a8cc2fc09c30f19198e1d8caf4a9d128c92eea46d",
+      "bytes": 13392,
+      "target": "scripts/inference/run_full_noise_amplitude_inference.py",
+      "original": "backups/workspace_refactor_20261117_execution/run_full_noise_amplitude_inference.py",
+      "new_sha256": "cd8f013d65c7543cbfc11f98fd61a844c59867b74daed9f5be909e3fdd7ffdcf",
+      "original_verified": true
+    },
+    {
+      "path": "analyze_control_results.py",
+      "sha256": "621219913a9a2f4fe60f8d787c33fdc35757c682ea44a0ca778d05767aad5811",
+      "bytes": 6901,
+      "target": "scripts/analysis/analyze_control_results.py",
+      "original": "backups/workspace_refactor_20261117_execution/analyze_control_results.py",
+      "new_sha256": "621219913a9a2f4fe60f8d787c33fdc35757c682ea44a0ca778d05767aad5811",
+      "original_verified": true
+    },
+    {
+      "path": "analyze_noise_amplitude_sweep.py",
+      "sha256": "e72666968260fc7d22e0429b1b9e2071c1cfd299b85216d95099160395b04211",
+      "bytes": 20407,
+      "target": "scripts/analysis/analyze_noise_amplitude_sweep.py",
+      "original": "backups/workspace_refactor_20261117_execution/analyze_noise_amplitude_sweep.py",
+      "new_sha256": "f59934107df6e419d1e017c9fa02e3af256c330492345485b6ebf7add2c03f74",
+      "original_verified": true
+    },
+    {
+      "path": "analyze_full_noise_amplitude_sweep.py",
+      "sha256": "857877fa30c9146c3c49d0a017b32f64b0ae1b0b862f5f6b4bba542ccaf4bf52",
+      "bytes": 23608,
+      "target": "scripts/analysis/analyze_full_noise_amplitude_sweep.py",
+      "original": "backups/workspace_refactor_20261117_execution/analyze_full_noise_amplitude_sweep.py",
+      "new_sha256": "2a658d8d69db0606ab0078873c399fe7f8862c346e326fc9f0abf20107238ce2",
+      "original_verified": true
+    },
+    {
+      "path": "das_dataset.py",
+      "sha256": "5a697b70a99ce173c9d0c05ecfaf5267922781f6d32964899227da2f6970329b",
+      "bytes": 4392,
+      "target": "data_io/das_dataset.py",
+      "original": "backups/workspace_refactor_20261117_execution/das_dataset.py",
+      "new_sha256": "5a697b70a99ce173c9d0c05ecfaf5267922781f6d32964899227da2f6970329b",
+      "original_verified": true
+    },
+    {
+      "path": "__init__.py",
+      "sha256": "b6cec7e87b92d88279df8043d77104d035ea15d329b3b64a7133f3e093b4d519",
+      "bytes": 27,
+      "target": "scripts/__init__.py",
+      "original": "backups/workspace_refactor_20261117_execution/__init__.py",
+      "new_sha256": "b6cec7e87b92d88279df8043d77104d035ea15d329b3b64a7133f3e093b4d519",
+      "original_verified": true
+    }
+  ],
+  "function_changes": {
+    "train_das.py": [],
+    "evaluate_das.py": [],
+    "prepare_control_inputs.py": [
+      "prepare"
+    ],
+    "prepare_noise_amplitude_inputs.py": [],
+    "run_noise_amplitude_inference.py": [
+      "run"
+    ],
+    "run_full_noise_amplitude_inference.py": [
+      "run"
+    ],
+    "analyze_control_results.py": [],
+    "analyze_noise_amplitude_sweep.py": [
+      "analyze"
+    ],
+    "analyze_full_noise_amplitude_sweep.py": [
+      "analyze"
+    ],
+    "das_dataset.py": [],
+    "__init__.py": []
+  }
+}

@@ -100,8 +100,8 @@ def main():
                         default=ROOT / "docs/report_materials_20261114/figures_recovery_20261115")
     args = parser.parse_args()
     results, output = args.results_dir.resolve(), args.output_dir.resolve()
-    sys.path.insert(0, str(results.parents[1]))
-    from analyze_control_results import digest, signal_metrics
+    sys.path.insert(0, str(ROOT))
+    from scripts.analysis.analyze_control_results import digest, signal_metrics
 
     self_check(signal_metrics)
     analysis = results / "analysis_20261113"

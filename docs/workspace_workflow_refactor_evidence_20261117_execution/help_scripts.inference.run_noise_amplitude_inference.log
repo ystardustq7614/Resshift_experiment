@@ -1,0 +1,11 @@
+usage: run_noise_amplitude_inference.py [-h] [--data-dir DATA_DIR]
+                                        [--output-dir OUTPUT_DIR]
+                                        [--checkpoint CHECKPOINT]
+
+Run the six sample-0 conditions through the existing 15-step evaluator.
+
+options:
+  -h, --help            show this help message and exit
+  --data-dir DATA_DIR
+  --output-dir OUTPUT_DIR
+  --checkpoint CHECKPOINT

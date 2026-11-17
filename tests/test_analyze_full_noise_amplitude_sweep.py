@@ -1,6 +1,6 @@
 import unittest
 import numpy as np
-from analyze_full_noise_amplitude_sweep import aggregate, METRICS
+from scripts.analysis.analyze_full_noise_amplitude_sweep import aggregate, METRICS
 
 
 class AggregationTests(unittest.TestCase):

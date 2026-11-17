@@ -135,8 +135,8 @@ def spatial_plot(block_values, output):
 
 
 def main():
-    sys.path.insert(0, str(RESULTS.parents[1]))
-    from analyze_control_results import digest, signal_metrics
+    sys.path.insert(0, str(ROOT))
+    from scripts.analysis.analyze_control_results import digest, signal_metrics
 
     truth_test = np.array([[1., -2., 3., 1.], [-1., 2., -3., -1.]])
     check = signal_metrics(truth_test * .5, truth_test)

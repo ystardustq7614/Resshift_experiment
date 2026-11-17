@@ -2,10 +2,16 @@
 
 本目录用于开展半合成数据的读取、模型训练、验证、测试和代码复现。它不包含完整真实 MAT、真实代理验证集或最终真实留出数据。
 
+当前工作区入口见[根 README](../../README.md)，本轮范围见 [TASK](../../TASK.md)，研究定义见 [RESEARCH_MAINLINE](../../docs/RESEARCH_MAINLINE.md)。以下轻量基线和原始生成参考保留其自身职责，不是当前 ResShift 的正式训练/推理入口；本轮不运行训练或全量审计。
+
+局部说明：[scripts](scripts/README.md)、[tests](tests/README.md)、[examples](examples/README.md)、[environment](environment/README.md)。正式 `dataset/` 保持只读，由本文覆盖，不在数组目录新增说明。`outputs/` 中的 `dataset_audit/`、`dataset_audit_revised/`、`smoke_test/`、`snr_baseline_20261111/`、`local_snr_sources_20261112/`、`noise_characteristics_20261114/` 是各自历史产物，由本文及脚本说明解释，不因目录存在而重跑或覆盖。
+
+[DATASET_AUDIT_TASK.md](DATASET_AUDIT_TASK.md) 为历史返修任务，已有 [integrity.json](outputs/dataset_audit_revised/integrity.json) 的 PASSED 与 [validation.md](outputs/dataset_audit_revised/validation.md) 的历史测试记录；本次未逐项重验。噪声分析计划现为条件解释材料，状态见[文档导航](../../docs/README.md)。
+
 ## 目录结构
 
 ```text
-E:\DAS_Semisynthetic_Test\
+DAS_Semisynthetic_Test/DAS_Semisynthetic_Test/
 ├─ dataset\
 │  ├─ train_x.npy
 │  ├─ train_y.npy
@@ -22,11 +28,18 @@ E:\DAS_Semisynthetic_Test\
 ├─ scripts\
 │  ├─ train_semisup_stage2.py
 │  ├─ prepare_semisup_stage1.py
-│  └─ audit_semisup_realism.py
+│  ├─ audit_semisup_realism.py
+│  ├─ audit_dataset.py
+│  ├─ check_snr_baseline.py
+│  ├─ check_local_snr.py
+│  ├─ analyze_noise_characteristics.py
+│  ├─ verify_noise_characteristics.py
+│  └─ noise_{spectral,spatial,report}.py
 ├─ environment\
 │  ├─ conda_stage2_explicit.txt
 │  └─ conda_stage2_pip_freeze.txt
 ├─ outputs\
+├─ tests\
 └─ README.md
 ```
 
@@ -40,7 +53,7 @@ x = y + n
 
 - `x`：模型输入的含噪 DAS 波场；
 - `y`：精确已知的合成地震真值；
-- `n=x-y`：归一化尺度下的真实事件前背景噪声分量。
+- `n=x-y`：存储尺度下的差值，包含存储量化影响；正式 NPY 没有独立 n，不能用此定义反证原混合链路正确。
 
 数组布局：
 
@@ -61,7 +74,7 @@ x = y + n
 | `manifest.csv` | 312 行 | SNR、震相、moveout、P-S 间隔、归一化和噪声来源 |
 | `config.json` | 配置 | 数据规模、随机种子、划分和六档 SNR |
 
-每个样本的 x 和 y 使用相同的：
+交付声明中每个样本的 x 和 y 使用相同的归一化因子：
 
 ```text
 normalization = q99.5(|x_original|)
@@ -81,11 +94,13 @@ fs_hz
 metadata_json
 ```
 
-这些样例覆盖 `-3/0/3/6/10/15 dB`，用于快速检查字段、数组方向、尺度以及：
+这些样例覆盖 `-3/0/3/6/10/15 dB`，用于快速检查字段、数组方向、尺度和混合关系。历史报告中的 float32 计算曾得到：
 
 ```text
 max|x-(y+n)| = 0
 ```
+
+这只描述该浮点计算精度下的结果；实际验证应报告 dtype 与容差，不能称为实数精确恒等。本次未重新读取或核验 NPZ。
 
 样例保持生成时的原始混合尺度，与 `dataset/` 中已经归一化的 float16 NPY 用途不同。
 
@@ -105,7 +120,7 @@ python visualization/scripts/visualize_examples.py --time-seconds 1 2 --output-d
 clean/noisy 共用显示窗口内合并绝对振幅的 P99.5 对称色阶，噪声独立计算。
 使用 NPZ 自带采样率，保留原始混合幅值，不做重新归一化或滤波。
 
-## 3. `scripts/train_semisup_stage2.py`：可直接运行的训练脚本
+## 3. `scripts/train_semisup_stage2.py`：独立轻量基线
 
 这是交付适配版，只读取本包 `dataset/` 中现成的 x/y 数据：
 
@@ -116,16 +131,18 @@ clean/noisy 共用显示窗口内合并绝对振幅的 P99.5 对称色阶，噪�
 - 支持 CPU 或 CUDA；
 - 保存最佳 checkpoint、训练历史和测试指标。
 
-先运行 smoke test：
+以下为原基线用法，工作目录为本内层项目；本轮未运行。脚本自动选择可用 CUDA，smoke test 也会进行前向并写出，因此当前目录改造不以运行它验收。后续另行指派训练时，显式选用不存在的新输出目录，不能写回历史 baseline。
+
+smoke test 用法：
 
 ```powershell
-python scripts\train_semisup_stage2.py --smoke-test
+python scripts\train_semisup_stage2.py --smoke-test --output-dir outputs\smoke_test_new
 ```
 
 正常训练：
 
 ```powershell
-python scripts\train_semisup_stage2.py --epochs 12 --batch-size 2
+python scripts\train_semisup_stage2.py --epochs 12 --batch-size 2 --output-dir outputs\baseline_new
 ```
 
 指定输出目录：
@@ -144,12 +161,14 @@ MSE
 + 0.01 × log-spectrum L1 (1–40 Hz)
 ```
 
-至少检查：
+原基线说明中的诊断建议为：
 
 ```text
 RMSE_denoised / RMSE_noisy < 1
 |corr(prediction-y, y)| < 0.05
 ```
+
+这些建议不是当前用户确认的恢复失败阈值，不能替代当前主线的窗口、CC、投影增益、相对 L2 和同窗 SNR 证据。
 
 ## 4. 两个参考脚本
 
@@ -187,7 +206,7 @@ SciPy
 from pathlib import Path
 import numpy as np
 
-root = Path(r"E:\DAS_Semisynthetic_Test")
+root = Path("DAS_Semisynthetic_Test/DAS_Semisynthetic_Test")  # 从仓库根目录读取
 data_dir = root / "dataset"
 
 train_x = np.load(data_dir / "train_x.npy", mmap_mode="r")
@@ -237,9 +256,12 @@ PyTorch 输入需要增加特征通道维：
 ```text
 dataset：8 个文件
 examples：6 个 NPZ
-scripts：3 个 Python 脚本
+scripts：11 个 Python 脚本，职责见 scripts/README.md
+tests：1 个审计回归测试源码
 environment：2 个依赖清单
 README.md
 ```
 
 `outputs/smoke_test/smoke_test.json` 是交付前执行的前向验证结果；后续训练实验应写入新的独立子目录。
+
+本轮说明更新依据实际文件及源码静态核查；未重算正式数组、未重跑历史审计或测试、未验证训练成本及当前环境对原清单的完全复现。修改数据工具时同步检查 scripts/tests 说明及相应测试，不改旧结果和来源记录。

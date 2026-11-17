@@ -9,7 +9,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / 'visualization/scripts'))
-from analyze_control_results import digest, signal_metrics
+from scripts.analysis.analyze_control_results import digest, signal_metrics
 from plot_noise_sweep_triptychs import ALPHAS, load_region
 from result_paths import saved_path, saved_source_path
 

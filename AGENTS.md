@@ -20,3 +20,11 @@
 - 本机Python为 `E:/CondaData/envs_dirs/pytorch/python.exe`。本任务不启动大规模训练，不改原始数组。输出写入新目录，保留旧元数据和来源哈希。
 - 主集成工作区为 `E:/VS project/261023_Yuqing_Resshift_expertiment`；weak_signal原目录作为保留的兼容工作区。分支保留其原代码职责，不把历史分支强制改成同一代码。
 - 使用简体中文；保留用户修改。此次合并已获必要本地提交与合并授权；后续提交仍按具体授权执行，不自动推送、发布、删除原目录或硬重置。
+
+## 当前任务与协作入口
+
+- 先读 [TASK.md](TASK.md) 确认本次范围、文件负责人和验收，再按需读涉及目录 README；详细派单、返回和交接规则见 [EXPERIMENT_WORKFLOW.md](docs/EXPERIMENT_WORKFLOW.md)。旧任务书、计划和模板只有被当前任务或用户指派后才执行。
+- 同一文件同一时间只有一个写入负责人；主 agent 独占公共 TASK、CHANGELOG 和交接索引。执行 agent 返回摘要与证据，不共同追加公共日志。
+- 连续两轮同类失败且没有新证据时停止重复尝试，返回证据，由主 agent 检查任务、假设和问题分类；不得为通过测试放松真实完整性约束。
+- 范围内的常规选择自主处理；新增研究条件、计算预算或操作权限才澄清。阶段完成后交接，不自行启动其他实验。
+- 实际改动见 [CHANGELOG.md](CHANGELOG.md)；相关已核实问题见 [WORKFLOW_LESSONS.md](docs/WORKFLOW_LESSONS.md)。完整证据只保存一份并链接，旧元数据与源码原件不重写。

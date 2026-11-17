@@ -12,7 +12,7 @@ import numpy as np
 import torch
 import matplotlib.pyplot as plt
 
-import evaluate_das as evaluation
+from scripts.inference import evaluate_das as evaluation
 from visualization.scripts import visualize_das as visualization
 from models.script_util import create_gaussian_diffusion
 from models.unet import UNetModelSwin
@@ -277,7 +277,7 @@ class EvaluationTests(unittest.TestCase):
                          "--device", "cpu", "--ssim-data-range", "4"]
             diffusion = create_gaussian_diffusion(**cfg["diffusion"])
             with patch.object(diffusion, "p_sample", wraps=diffusion.p_sample) as reverse_step:
-                with patch("evaluate_das.create_gaussian_diffusion", return_value=diffusion), \
+                with patch("scripts.inference.evaluate_das.create_gaussian_diffusion", return_value=diffusion), \
                      patch.object(sys, "argv", base_args + ["--output", str(output)]), \
                      contextlib.redirect_stdout(io.StringIO()):
                     evaluation.main()
@@ -376,7 +376,7 @@ class EvaluationTests(unittest.TestCase):
             with patch.object(sys, "argv", ["evaluate_das.py", "--checkpoint", str(checkpoint),
                                            "--data-dir", str(temp / "data"), "--device", "cpu",
                                            "--output", str(temp / "result.json")]), \
-                 patch("evaluate_das.torch.load") as load:
+                 patch("scripts.inference.evaluate_das.torch.load") as load:
                 with self.assertRaises(FileExistsError):
                     evaluation.main()
                 load.assert_not_called()

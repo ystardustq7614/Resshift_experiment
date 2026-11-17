@@ -1,0 +1,14 @@
+test_fields_shared_scale_coordinates_and_snr_gains (test_plot_noise_sweep_denoising.DenoisingFigureTests.test_fields_shared_scale_coordinates_and_snr_gains) ... ok
+test_invalid_pairs_are_rejected (test_plot_noise_sweep_denoising.DenoisingFigureTests.test_invalid_pairs_are_rejected) ... ok
+test_zero_error_and_zero_noise_policies (test_plot_noise_sweep_denoising.DenoisingFigureTests.test_zero_error_and_zero_noise_policies) ... ok
+test_all_zero_region_has_valid_symmetric_scales (test_plot_noise_sweep_triptychs.NoiseSweepFigureTests.test_all_zero_region_has_valid_symmetric_scales) ... ok
+test_invalid_fields_are_rejected (test_plot_noise_sweep_triptychs.NoiseSweepFigureTests.test_invalid_fields_are_rejected) ... ok
+test_rows_signed_error_and_shared_scales (test_plot_noise_sweep_triptychs.NoiseSweepFigureTests.test_rows_signed_error_and_shared_scales) ... ok
+test_one_to_two_seconds_keeps_all_128_channels_and_original_time (test_visualize_examples.ExampleFigureTests.test_one_to_two_seconds_keeps_all_128_channels_and_original_time) ... ok
+test_preview_keeps_arrays_colorbars_and_dev_scales (test_visualize_examples.ExampleFigureTests.test_preview_keeps_arrays_colorbars_and_dev_scales) ... ok
+test_waveform_uses_center_channel_exact_amplitude_and_original_time (test_visualize_examples.ExampleFigureTests.test_waveform_uses_center_channel_exact_amplitude_and_original_time) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.857s
+
+OK

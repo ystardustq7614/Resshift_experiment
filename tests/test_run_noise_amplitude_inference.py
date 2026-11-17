@@ -1,14 +1,15 @@
 import json
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
 
 import numpy as np
 
-from prepare_noise_amplitude_inputs import prepare
-from run_noise_amplitude_inference import run
+from scripts.preparation.prepare_noise_amplitude_inputs import prepare
+from scripts.inference.run_noise_amplitude_inference import run, ROOT, SEED
 
 
 class SweepInferenceTests(unittest.TestCase):
@@ -29,20 +30,30 @@ class SweepInferenceTests(unittest.TestCase):
             original = damaged.read_bytes()
             damaged.write_bytes(original + b"corruption")
             output = root / "output"
-            with patch("run_noise_amplitude_inference.subprocess.run") as launch:
+            with patch("scripts.inference.run_noise_amplitude_inference.subprocess.run") as launch:
                 with self.assertRaisesRegex(ValueError, "hash mismatch"):
                     run(data, output, checkpoint)
                 launch.assert_not_called()
             self.assertFalse(output.exists())
             damaged.write_bytes(original)
-            with patch("run_noise_amplitude_inference.subprocess.run",
+            with patch("scripts.inference.run_noise_amplitude_inference.subprocess.run",
                        side_effect=subprocess.CalledProcessError(1, "test")) as launch:
                 with self.assertRaises(subprocess.CalledProcessError):
                     run(data, output, checkpoint)
                 self.assertEqual(launch.call_count, 1)
+            self.assertEqual(launch.call_args.args[0], [
+                sys.executable, "-X", "utf8", "-B", "-u", "-m", "scripts.inference.evaluate_das",
+                "--checkpoint", str(checkpoint), "--data-dir", str(data / "alpha_0"),
+                "--output", str(output / "alpha_0/evaluation_results.json"),
+                "--device", "cuda", "--precision", "bf16", "--seed", str(SEED),
+                "--ssim-data-range", str(float(json.loads((data / "preparation.json").read_text())["ssim_data_range"])),
+            ])
+            self.assertEqual(launch.call_args.kwargs["cwd"], ROOT)
+            self.assertTrue(launch.call_args.kwargs["check"])
             state = json.loads((output / "run.json").read_text(encoding="utf-8"))
             self.assertEqual(state["status"], "failed")
             self.assertEqual(state["cases"][0]["status"], "failed")
+            self.assertEqual(len(state["cases"]), 1)
             self.assertFalse((output / "alpha_0p125").exists())
             previous = (output / "run.json").read_bytes()
             with self.assertRaises(FileExistsError):

@@ -4,6 +4,8 @@
 
 主入口：`E:/VS project/261023_Yuqing_Resshift_expertiment`，集成分支：`codex/recovery-boundary-integration`。原`261023_Yuqing_Resshift_weak_signal`目录和原研究分支保留。必要本地提交与合并已获用户授权；不推送、不发布、不删除原目录，不启动正式训练或重跑正式权重推理。
 
+本文主体是 2026-11-15 整合时的历史记录。2026-11-17 的脚本归位与本次验证另见[当前任务](../../TASK.md)及[改造证据](../workspace_workflow_refactor_evidence_20261117_execution/)；旧 JSON/CSV、源码 hash 和下列历史验收记录保留原样，不作为新版本已验证的替代。
+
 ## 整合了什么
 
 - dataset工作区：正式数据、数据审计与噪声条件分析、绘图脚本、现有图和汇报材料。
@@ -36,7 +38,7 @@
 
 正式数据、checkpoint、扫描准备数据与六档评估数组均在主目录。主线复核的实际文件读取全部落在主目录，不依赖旧weak_signal目录提供数组。[旧对照复用预检](inference_reuse_preflight.json)已通过，子进程在启动前拦截，没有开展新推理。服务器绝对路径与旧命令仍作为历史记录保留；重新运行历史训练/推理命令时需使用当前目录的明确参数和新的输出目录。
 
-在主目录运行，只读数组并重建两个小型证据表：
+以下为历史复核命令，会读取保存数组并重算 648 组指标，**写回本目录两份 CSV 和 recovery_verification.json**。目录迁移验收不直接执行此入口；需要复核时另行指定新输出位置和范围。
 
 ```powershell
 & 'E:/CondaData/envs_dirs/pytorch/python.exe' -X utf8 docs/integration_20261115/verify_integration.py

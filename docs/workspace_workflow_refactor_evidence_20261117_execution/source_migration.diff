@@ -1,0 +1,173 @@
+--- train_das.py
++++ scripts/training/train_das.py
+@@ -15,12 +15,7 @@
+ from torch.utils.data import DataLoader
+ from torch.utils.data.distributed import DistributedSampler
+ 
+-# 保证进程内可以正确导入 261023_Leizheng_resshift 内的模块
+-CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
+-if CURRENT_DIR not in sys.path:
+-    sys.path.insert(0, CURRENT_DIR)
+-
+-from das_dataset import PairDataset
++from data_io.das_dataset import PairDataset
+ from models.script_util import create_gaussian_diffusion
+ from models.unet import UNetModelSwin
+ 
+--- prepare_control_inputs.py
++++ scripts/preparation/prepare_control_inputs.py
+@@ -60,7 +60,7 @@
+                 "clean_only": "input=Y, target=Y", "noise_only": "input=float32(X)-float32(Y), target=0",
+                 "normalization": "original paired scale; no rescaling or clipping",
+                 "ssim_data_range": data_range,
+-                "inference": "evaluate_das.py --data-dir <mode folder> --checkpoint <trusted checkpoint> --ssim-data-range <ssim_data_range>; reset the same seed for each mode"}
++                "inference": "python -m scripts.inference.evaluate_das --data-dir <mode folder> --checkpoint <trusted checkpoint> --ssim-data-range <ssim_data_range>; reset the same seed for each mode"}
+     (output_dir / "preparation.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
+     return metadata
+ 
+--- prepare_noise_amplitude_inputs.py
++++ scripts/preparation/prepare_noise_amplitude_inputs.py
+@@ -5,7 +5,7 @@
+ 
+ import numpy as np
+ 
+-from prepare_control_inputs import digest
++from scripts.preparation.prepare_control_inputs import digest
+ 
+ 
+ def prepare(data_dir, output_dir):
+--- run_noise_amplitude_inference.py
++++ scripts/inference/run_noise_amplitude_inference.py
+@@ -9,10 +9,10 @@
+ 
+ import numpy as np
+ 
+-from prepare_control_inputs import digest
++from scripts.preparation.prepare_control_inputs import digest
+ 
+ 
+-ROOT = Path(__file__).resolve().parent
++ROOT = Path(__file__).resolve().parents[2]
+ ALPHAS = [0, 0.125, 0.25, 0.5, 0.75, 1]
+ SEED = 20261027
+ 
+@@ -53,7 +53,7 @@
+             np.testing.assert_array_equal(target, reference)
+         reference = target
+ 
+-    evaluator = ROOT / "evaluate_das.py"
++    evaluator = ROOT / "scripts/inference/evaluate_das.py"
+     state = {"status": "running", "original_sample_indices": [0], "seed": SEED,
+              "precision": "bf16", "diffusion_steps": 15, "clip_denoised": False,
+              "checkpoint": str(checkpoint), "checkpoint_sha256": digest(checkpoint),
+@@ -70,7 +70,8 @@
+             folder = output_dir / name
+             folder.mkdir()
+             result_path = folder / "evaluation_results.json"
+-            command = [sys.executable, "-X", "utf8", "-B", "-u", str(evaluator),
++            command = [sys.executable, "-X", "utf8", "-B", "-u",
++                       "-m", "scripts.inference.evaluate_das",
+                        "--checkpoint", str(checkpoint), "--data-dir", str(data_dir / name),
+                        "--output", str(result_path), "--device", "cuda", "--precision", "bf16",
+                        "--seed", str(SEED), "--ssim-data-range", str(data_range)]
+--- run_full_noise_amplitude_inference.py
++++ scripts/inference/run_full_noise_amplitude_inference.py
+@@ -9,11 +9,11 @@
+ 
+ import numpy as np
+ 
+-from prepare_control_inputs import digest
+-from run_noise_amplitude_inference import SEED
++from scripts.preparation.prepare_control_inputs import digest
++from scripts.inference.run_noise_amplitude_inference import SEED
+ from visualization.scripts.result_paths import saved_path
+ 
+-ROOT = Path(__file__).resolve().parent
++ROOT = Path(__file__).resolve().parents[2]
+ MIDDLE_ALPHAS = (0.125, 0.25, 0.5, 0.75)
+ 
+ 
+@@ -136,7 +136,7 @@
+     source_hashes = {str(p): digest(p) for p in endpoint_paths}
+     source_hashes.update(prep['source_sha256'])
+     source_hashes[str(prep_path)] = digest(prep_path)
+-    evaluator = ROOT / 'evaluate_das.py'
++    evaluator = ROOT / 'scripts/inference/evaluate_das.py'
+     source_hashes[str(evaluator)] = digest(evaluator)
+     source_hashes[str(Path(__file__).resolve())] = digest(Path(__file__))
+     output_dir.mkdir(parents=True)
+@@ -156,7 +156,8 @@
+             folder = output_dir / name
+             folder.mkdir()
+             result = folder / 'evaluation_results.json'
+-            command = [sys.executable, '-X', 'utf8', '-B', '-u', str(evaluator),
++            command = [sys.executable, '-X', 'utf8', '-B', '-u',
++                       '-m', 'scripts.inference.evaluate_das',
+                        '--checkpoint', str(checkpoint), '--data-dir', str(data_dir / name),
+                        '--output', str(result), '--device', 'cuda', '--precision', 'bf16',
+                        '--seed', str(SEED), '--ssim-data-range', str(prep['ssim_data_range'])]
+--- analyze_noise_amplitude_sweep.py
++++ scripts/analysis/analyze_noise_amplitude_sweep.py
+@@ -11,13 +11,13 @@
+ import numpy as np
+ import torch
+ 
+-from analyze_control_results import signal_metrics
+-from evaluate_das import calculate_ssim, make_gaussian_window
+-from prepare_control_inputs import digest
+-from run_noise_amplitude_inference import ALPHAS, SEED
+-from visualization.scripts.result_paths import saved_path
+-
+-ROOT = Path(__file__).resolve().parent
++from scripts.analysis.analyze_control_results import signal_metrics
++from scripts.inference.evaluate_das import calculate_ssim, make_gaussian_window
++from scripts.preparation.prepare_control_inputs import digest
++from scripts.inference.run_noise_amplitude_inference import ALPHAS, SEED
++from visualization.scripts.result_paths import saved_path, saved_source_path
++
++ROOT = Path(__file__).resolve().parents[2]
+ REGIONS = {"full": (0, 128, 0, 4096), "tail_6_10p24s": (0, 128, 2400, 4096),
+            "weak_ch64_8_9s": (64, 65, 3200, 3600)}
+ LABELS = {"full": "全场", "tail_6_10p24s": "尾段 6–10.24 s", "weak_ch64_8_9s": "通道索引64，8–9 s"}
+@@ -169,8 +169,10 @@
+     assert run["status"] == "completed" and run["original_sample_indices"] == [0]
+     assert [c["alpha"] for c in run["cases"]] == ALPHAS
+     assert run["seed"] == SEED and run["precision"] == "bf16" and run["diffusion_steps"] == 15
+-    paths = [run_path, Path(__file__), ROOT / "analyze_control_results.py", ROOT / "evaluate_das.py"]
+-    assert digest(ROOT / "evaluate_das.py") == run["evaluator_sha256"]
++    evaluator_source = saved_source_path(ROOT / "evaluate_das.py", run["evaluator_sha256"])
++    paths = [run_path, Path(__file__), ROOT / "scripts/analysis/analyze_control_results.py",
++             ROOT / "scripts/inference/evaluate_das.py", evaluator_source]
++    assert digest(evaluator_source) == run["evaluator_sha256"]
+     preparation_path = saved_path(run["preparation"])
+     assert digest(preparation_path) == run["preparation_sha256"]
+     preparation = json.loads(preparation_path.read_text(encoding="utf-8"))
+--- analyze_full_noise_amplitude_sweep.py
++++ scripts/analysis/analyze_full_noise_amplitude_sweep.py
+@@ -9,12 +9,12 @@
+ import numpy as np
+ import torch
+ 
+-from analyze_noise_amplitude_sweep import measure, snr_improvement, write_csv, plt
+-from evaluate_das import calculate_ssim, make_gaussian_window
+-from prepare_control_inputs import digest
++from scripts.analysis.analyze_noise_amplitude_sweep import measure, snr_improvement, write_csv, plt
++from scripts.inference.evaluate_das import calculate_ssim, make_gaussian_window
++from scripts.preparation.prepare_control_inputs import digest
+ from visualization.scripts.result_paths import saved_path, saved_source_path
+ 
+-ROOT = Path(__file__).resolve().parent
++ROOT = Path(__file__).resolve().parents[2]
+ ALPHAS = [0, .125, .25, .5, .75, 1]
+ REGIONS = {'full': (0, 4096), 'tail': (2400, 4096)}
+ LABELS = {'full': '全场', 'tail': '尾段6至10.24 s'}
+@@ -187,7 +187,8 @@
+     for path, checksum in run['source_sha256'].items():
+         assert digest(saved_source_path(path, checksum)) == checksum
+     assert digest(saved_path(run['checkpoint'])) == run['checkpoint_sha256']
+-    paths = [run_path, Path(__file__), ROOT / 'analyze_noise_amplitude_sweep.py', ROOT / 'analyze_control_results.py']
++    paths = [run_path, Path(__file__), ROOT / 'scripts/analysis/analyze_noise_amplitude_sweep.py',
++             ROOT / 'scripts/analysis/analyze_control_results.py']
+     review_path = results / 'review_20261113.json'
+     review = json.loads(review_path.read_text(encoding='utf-8'))
+     assert review['inference_run_sha256'] == digest(run_path)

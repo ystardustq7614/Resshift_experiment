@@ -2,6 +2,10 @@
 
 # 绘图草稿
 
+本目录是图形样式和原理示意的保留工作区，既有图不代表当前确认实验。脚本清单、输入批次、字体依赖及命令见 [scripts/README.md](scripts/README.md)；运行前按根 TASK 确认本次是否指派重绘。2026-11-17 本轮只补说明，未重绘或复算。
+
+目录覆盖：`sample_01*.png` 与对应 `*_caption.md` 为数据集样例草稿；`test_0000*.png`、`test_0005*.png` 与 `*_caption*.md` 为保存评估的样式/局部对照；`das_resshift*.png`、`das_resshift*.md` 为原理示意、设计文案和布局变体。各图与文案保留原批次，不把未找到独立生成入口的图推断为可由某脚本精确再现。`fonts/` 的字体资源由本说明及 scripts README 覆盖；没有独立执行入口。历史命令中的 `_reprint` 也可能已存在，使用时再选新的输出名。
+
 | 图 | 脚本 |
 | --- | --- |
 | [样本 01 全时段三联图](sample_01_full_seismic.png) | [plot_sample_01_full_seismic.py](scripts/plot_sample_01_full_seismic.py) |

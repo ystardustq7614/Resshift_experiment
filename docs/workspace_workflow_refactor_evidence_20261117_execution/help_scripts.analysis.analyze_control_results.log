@@ -1,0 +1,8 @@
+usage: analyze_control_results.py [-h] [--results RESULTS] [--output OUTPUT]
+
+Compare completed clean/noise/noisy controls without rerunning inference.
+
+options:
+  -h, --help         show this help message and exit
+  --results RESULTS
+  --output OUTPUT
