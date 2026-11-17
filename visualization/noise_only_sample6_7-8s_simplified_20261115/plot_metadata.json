@@ -1,0 +1,75 @@
+{
+  "source": "E:\\VS project\\261023_Yuqing_Resshift_expertiment\\outputs\\weak_signal_controls_20261112\\noise_only\\evaluation_results.json",
+  "original_wavefield": "E:\\VS project\\261023_Yuqing_Resshift_expertiment\\visualization\\noise_only_wavefields_after6s_20261112\\T02_test0006_channels000-127_samples2800-3200.png",
+  "sample_index": 6,
+  "sample_rate_hz": 400,
+  "time_samples": [
+    2800,
+    3200
+  ],
+  "time_seconds": [
+    7,
+    8
+  ],
+  "channel_range_inclusive": [
+    0,
+    127
+  ],
+  "overall_titles": null,
+  "wavefield": {
+    "png": "sample6_7-8s_wavefield.png",
+    "pdf": "sample6_7-8s_wavefield.pdf",
+    "panel_titles": [
+      "(a) Input",
+      "(b) Prediction",
+      "(c) |Prediction|"
+    ],
+    "color_limits": {
+      "main": 0.8841174101829545,
+      "error": 0.48636718749997954
+    },
+    "color_limits_match_original": true,
+    "zero_truth_panel_removed": true
+  },
+  "waveform": {
+    "png": "sample6_ch64_7-8s_waveform.png",
+    "pdf": "sample6_ch64_7-8s_waveform.pdf",
+    "channel_index": 64,
+    "channel_selection": "same channel 64 used in preceding waveform figures; not selected by output quality",
+    "panel_titles": [
+      "(a) Input",
+      "(b) Prediction"
+    ],
+    "panel_ylim": [
+      [
+        -2.2735272216796876,
+        2.2735272216796876
+      ],
+      [
+        -0.16664062500000001,
+        0.16664062500000001
+      ]
+    ],
+    "amplitude_axes": "independent; original amplitudes retained",
+    "zero_truth_curve_removed": true,
+    "zero_axis_baseline_retained": true
+  },
+  "processing": "saved original arrays; no filtering, smoothing or normalization",
+  "checks": {
+    "wavefield_and_waveform_data_match_saved_arrays": true,
+    "original_wavefield_color_limits_retained": true,
+    "same_sample_and_time_window": true,
+    "overall_titles_absent": true,
+    "source_hashes_unchanged": true
+  },
+  "source_sha256": {
+    "E:\\VS project\\261023_Yuqing_Resshift_expertiment\\outputs\\weak_signal_controls_20261112\\noise_only\\evaluation_results.json": "9114229583170f9c1501466dda113dcaea9d1f56d5ff852015f7ad5aab7277f6",
+    "E:\\VS project\\261023_Yuqing_Resshift_expertiment\\outputs\\weak_signal_controls_20261112\\noise_only\\evaluation_results_inputs.npy": "f1253118bdf445299588686d47f88f7cc99df7472b3bef2020db37d5d4efc849",
+    "E:\\VS project\\261023_Yuqing_Resshift_expertiment\\outputs\\weak_signal_controls_20261112\\noise_only\\evaluation_results_targets.npy": "12c9e6ef61b4967fcf8157d2cb098af355185f42a173443430ac34b194752157",
+    "E:\\VS project\\261023_Yuqing_Resshift_expertiment\\outputs\\weak_signal_controls_20261112\\noise_only\\evaluation_results_predictions.npy": "0deb42e1153296de8b58ee6a9345a496e7b252ad1bc7313a2be133e5443c79ec"
+  },
+  "plot_scripts_sha256": {
+    "E:\\VS project\\261023_Yuqing_Resshift_expertiment\\visualization\\noise_only_wavefields_1s_128ch_20261112\\plot_noise_only_wavefields.py": "666e6b1f0bc160c0d74d9913285ab8b39786c7d9b0cb1316a72fa4012f849984",
+    "E:\\VS project\\261023_Yuqing_Resshift_expertiment\\visualization\\noise_only_local_comparisons_20261112\\plot_noise_only_local.py": "013cb761f9d5c3c66e93ae31a225feba65968d610f96a8aa508e23f97e9c2c5f"
+  }
+}

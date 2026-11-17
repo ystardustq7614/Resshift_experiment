@@ -6,7 +6,7 @@
 
 先读[协作说明](AGENTS.md)和[研究定义与证据边界](docs/RESEARCH_MAINLINE.md)。有效证据按信号窗口、噪声条件及判据报告；相对L2≥1是数学诊断参照，应用阈值仍待确认。ΔSNR增长不作为恢复能力提高的证据。
 
-- [当前汇报文案](docs/report_materials_20261114/汇报文案.md)：最多5页正文，集中回答观测到的恢复退化及边界缺口。
+- [当前汇报文案](docs/report_materials_20261114/汇报文案.md)：最多3页正文，集中回答观测到的恢复退化及边界缺口。
 - [整合记录与覆盖清单](docs/integration_20261115/README.md)：备份、冲突、分支/目录及路径验证。
 - 正式数据：`DAS_Semisynthetic_Test/DAS_Semisynthetic_Test/dataset/`；checkpoint：`runs/das_4gpu/checkpoints/last.pt`。
 - 全36样本扫描：`outputs/noise_amplitude_sweep_all36_20261113/`。历史JSON保持原样，读取旧worktree路径时由`visualization/scripts/result_paths.py`映射到本目录。

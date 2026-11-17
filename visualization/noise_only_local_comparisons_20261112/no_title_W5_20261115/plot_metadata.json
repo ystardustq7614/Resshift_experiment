@@ -1,0 +1,44 @@
+{
+  "source": "E:\\VS project\\261023_Yuqing_Resshift_expertiment\\outputs\\weak_signal_controls_20261112\\noise_only\\evaluation_results.json",
+  "original_figure": "E:\\VS project\\261023_Yuqing_Resshift_expertiment\\visualization\\noise_only_local_comparisons_20261112\\W5_test0000_ch064_samples3200-3600.png",
+  "sample_index": 0,
+  "channel_index": 64,
+  "time_samples": [
+    3200,
+    3600
+  ],
+  "time_seconds": [
+    8,
+    9
+  ],
+  "sample_rate_hz": 400,
+  "title": null,
+  "panel_titles": [
+    "Noise input",
+    "Model prediction"
+  ],
+  "panel_ylim": [
+    [
+      -0.4538328552246094,
+      0.4538328552246094
+    ],
+    [
+      -0.0253125,
+      0.0253125
+    ]
+  ],
+  "checks": {
+    "overall_title_removed": true,
+    "waveforms_match_saved_data": true,
+    "axis_limits_match_original": true,
+    "source_hashes_unchanged": true
+  },
+  "source_sha256": {
+    "E:\\VS project\\261023_Yuqing_Resshift_expertiment\\outputs\\weak_signal_controls_20261112\\noise_only\\evaluation_results.json": "9114229583170f9c1501466dda113dcaea9d1f56d5ff852015f7ad5aab7277f6",
+    "E:\\VS project\\261023_Yuqing_Resshift_expertiment\\outputs\\weak_signal_controls_20261112\\noise_only\\evaluation_results_inputs.npy": "f1253118bdf445299588686d47f88f7cc99df7472b3bef2020db37d5d4efc849",
+    "E:\\VS project\\261023_Yuqing_Resshift_expertiment\\outputs\\weak_signal_controls_20261112\\noise_only\\evaluation_results_targets.npy": "12c9e6ef61b4967fcf8157d2cb098af355185f42a173443430ac34b194752157",
+    "E:\\VS project\\261023_Yuqing_Resshift_expertiment\\outputs\\weak_signal_controls_20261112\\noise_only\\evaluation_results_predictions.npy": "0deb42e1153296de8b58ee6a9345a496e7b252ad1bc7313a2be133e5443c79ec"
+  },
+  "script": "E:\\VS project\\261023_Yuqing_Resshift_expertiment\\visualization\\noise_only_local_comparisons_20261112\\plot_noise_only_local.py",
+  "script_sha256": "013cb761f9d5c3c66e93ae31a225feba65968d610f96a8aa508e23f97e9c2c5f"
+}

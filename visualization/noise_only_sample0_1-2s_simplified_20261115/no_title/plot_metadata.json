@@ -1,0 +1,40 @@
+{
+  "source": "E:\\VS project\\261023_Yuqing_Resshift_expertiment\\outputs\\weak_signal_controls_20261112\\noise_only\\evaluation_results.json",
+  "original_figure": "E:\\VS project\\261023_Yuqing_Resshift_expertiment\\visualization\\noise_only_wavefields_1s_128ch_20261112\\W1_test0000_channels000-127_samples400-800.png",
+  "sample_index": 0,
+  "channel_range_inclusive": [
+    0,
+    127
+  ],
+  "time_samples": [
+    400,
+    800
+  ],
+  "sample_rate_hz": 400,
+  "title": null,
+  "panel_titles": [
+    "(a) Input",
+    "(b) Prediction",
+    "(c) |Prediction|"
+  ],
+  "layout": "input / prediction / absolute prediction",
+  "color_limits": {
+    "main": 0.6699218893051148,
+    "error": 0.294921875
+  },
+  "color_limits_match_original": true,
+  "displayed_arrays_match_saved_data": true,
+  "zero_truth_panel_removed": true,
+  "source_sha256": {
+    "E:\\VS project\\261023_Yuqing_Resshift_expertiment\\outputs\\weak_signal_controls_20261112\\noise_only\\evaluation_results.json": "9114229583170f9c1501466dda113dcaea9d1f56d5ff852015f7ad5aab7277f6",
+    "E:\\VS project\\261023_Yuqing_Resshift_expertiment\\outputs\\weak_signal_controls_20261112\\noise_only\\evaluation_results_inputs.npy": "f1253118bdf445299588686d47f88f7cc99df7472b3bef2020db37d5d4efc849",
+    "E:\\VS project\\261023_Yuqing_Resshift_expertiment\\outputs\\weak_signal_controls_20261112\\noise_only\\evaluation_results_targets.npy": "12c9e6ef61b4967fcf8157d2cb098af355185f42a173443430ac34b194752157",
+    "E:\\VS project\\261023_Yuqing_Resshift_expertiment\\outputs\\weak_signal_controls_20261112\\noise_only\\evaluation_results_predictions.npy": "0deb42e1153296de8b58ee6a9345a496e7b252ad1bc7313a2be133e5443c79ec"
+  },
+  "script": "E:\\VS project\\261023_Yuqing_Resshift_expertiment\\visualization\\noise_only_wavefields_1s_128ch_20261112\\plot_noise_only_wavefields.py",
+  "script_sha256": "666e6b1f0bc160c0d74d9913285ab8b39786c7d9b0cb1316a72fa4012f849984",
+  "source_hashes_unchanged": true,
+  "title_removed": true,
+  "previous_figure": "E:\\VS project\\261023_Yuqing_Resshift_expertiment\\visualization\\noise_only_sample0_1-2s_simplified_20261115\\sample0_1-2s.png",
+  "caption_zh": "图示样本0在1–2 s内的128道纯噪声输入、模型输出及输出绝对值。模型明显压低了整体噪声幅值，但部分通道仍存在局部残余响应。输入与输出共用色阶，右图采用独立色阶展示残余分布。"
+}

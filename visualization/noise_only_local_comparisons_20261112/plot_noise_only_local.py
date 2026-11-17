@@ -108,7 +108,6 @@ def main():
     records, cards = [], []
     for case, sample, channel, start, stop, stem in jobs:
         fig, traces = comparison(x[sample], truth[sample], prediction[sample], channel, start, stop)
-        fig.suptitle(f"Noise-only | Test sample {sample} | Channel {channel} | {start / FS:g}-{stop / FS:g} s", fontsize=13)
         try:
             fig.savefig(output / (stem + ".png"), dpi=320)
             fig.savefig(output / (stem + ".pdf"))

@@ -73,7 +73,7 @@ def time_profile_plot(values, rms, output):
 
 def noise_level_plot(time_values, old, output):
     scopes = (("full", "全场 0至10.24 s", "#2878a8"),
-              ("tail", "原尾段 6至10.24 s", "#35a076"),
+              ("tail", "后段 6至10.24 s", "#35a076"),
               ("last", "末段 8.96至10.24 s", "#dd6b20"))
     records = []
     with plt.rc_context({"font.family": "SimHei", "font.size": 11, "axes.titlesize": 14,

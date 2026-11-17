@@ -1,0 +1,15 @@
+{
+  "change": "Rename display label 原尾段 to 后段; retain the 6-10.24 s interval.",
+  "source_sha256": {
+    "docs\\report_materials_20261114\\recovery_locations_20261115\\window_metrics.npz": "7c428429b99f6542e0e48d60ab3e13399c37aa8a9a9d7eef4bb3d0b1cb856d0f",
+    "docs\\report_materials_20261114\\recovery_locations_20261115\\analysis.json": "153cb3865a1b95926e3ab0d805c187f1f322560a41a0ef3f537517f0c0c971ca",
+    "docs\\report_materials_20261114\\recovery_locations_20261115\\noise_level_recovery_summary.csv": "3b4c3cac5a679510fdab1461c6327ed1dfa874b45bccffc94750cd16a4cc0f6c",
+    "outputs\\noise_amplitude_sweep_all36_20261113\\analysis_20261113\\per_sample.csv": "dc625979d8767dc4cdb761036bd545d8f0a5d54b9824766bedb45980e1fa09b8"
+  },
+  "plot_script_sha256": "bdaf95b3af7174af1e9a29bcd5a008448570a2d75119e8b5da3a56962a8cdb38",
+  "checks": {
+    "all_four_legends": "passed",
+    "all_18_summary_rows_exactly_unchanged": "passed",
+    "saved_statistics_and_metadata_unchanged": "passed"
+  }
+}
