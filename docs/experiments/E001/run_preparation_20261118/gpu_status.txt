@@ -1,0 +1,33 @@
+name, memory.total [MiB], memory.used [MiB], memory.free [MiB], utilization.gpu [%]
+NVIDIA GeForce RTX 5050, 8151 MiB, 493 MiB, 7419 MiB, 0 %
+
+pid, process_name
+53372, C:\Windows\explorer.exe
+65352, C:\Windows\SystemApps\Microsoft.Windows.Search_cw5n1h2txyewy\SearchApp.exe
+83788, C:\Windows\SystemApps\Microsoft.Windows.Search_cw5n1h2txyewy\SearchApp.exe
+81660, C:\Program Files\NVIDIA Corporation\NVIDIA App\CEF\NVIDIA Overlay.exe
+88820, C:\Windows\SystemApps\Microsoft.LockApp_cw5n1h2txyewy\LockApp.exe
+18392, C:\Program Files\WindowsApps\Microsoft.YourPhone_1.25072.81.0_x64__8wekyb3d8bbwe\PhoneExperienceHost.exe
+61092, C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\TextInputHost.exe
+74764, D:\steam\bin\cef\cef.win64\steamwebhelper.exe
+76944, E:\SteamLibrary\steamapps\common\wallpaper_engine\wallpaper64.exe
+66320, C:\Windows\SystemApps\ShellExperienceHost_cw5n1h2txyewy\ShellExperienceHost.exe
+60500, C:\Program Files\WindowsApps\OpenAI.Codex_26.1111.2228.0_x64__2p2nqsd0c76g0\app\ChatGPT.exe
+79172, D:\steam\steam.exe
+86892, C:\Users\Zyq\AppData\Local\OpenAI\Codex\runtimes\cua_node\bfa21d187eb00b05\bin\node_modules\@oai\sky\bin\windows\swift\x64\codex-computer-use-swift.exe
+67324, C:\Program Files (x86)\Microsoft\EdgeWebView\Application\157.0.4341.46\msedgewebview2.exe
+47684, C:\Program Files (x86)\Microsoft\EdgeWebView\Application\157.0.4341.46\msedgewebview2.exe
+68952, E:\ikuuu_vpn\app\iKuuuVPN.exe
+89720, E:\Microsoft VS Code\Code.exe
+42928, C:\Program Files\Google\Chrome\Application\chrome.exe
+9296, C:\Program Files\Google\Chrome\Application\chrome.exe
+79452, C:\Program Files\Microsoft Office\root\Office16\WINWORD.EXE
+59764, E:\wx\Weixin\Weixin.exe
+63448, C:\Users\Zyq\AppData\Roaming\Tencent\xwechat\XPlugin\Plugins\RadiumWMPF\WeChatAppEx.exe
+60704, E:\wx\Weixin\Weixin.exe
+29808, C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe
+4080, C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe
+13528, C:\Windows\ImmersiveControlPanel\SystemSettings.exe
+87724, C:\Program Files\NVIDIA Corporation\NVIDIA App\CEF\NVIDIA Overlay.exe
+85564, C:\Users\Zyq\AppData\Local\Programs\antigravity\Antigravity.exe
+70164, C:\Users\Zyq\AppData\Local\Programs\antigravity\Antigravity.exe

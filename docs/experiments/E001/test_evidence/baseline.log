@@ -1,0 +1,70 @@
+$ E:\CondaData\envs_dirs\pytorch\python.exe -B -X utf8 -m scripts.inference.run_recovery_boundary --help
+usage: run_recovery_boundary.py [-h] {prepare,run} ...
+
+E001 recovery boundary input preparation and scheduler runner. Subcommands: 1.
+prepare: Prepares all 8 input alphas in float32 without modifying source
+arrays. 2. run: Executes evaluate_das per alpha, monitors time budget,
+computes metrics, dynamically adds candidate alphas, and triggers final
+analysis upon completion.
+
+positional arguments:
+  {prepare,run}
+    prepare      Prepare 8 alpha input sets
+    run          Run scheduled inference
+
+options:
+  -h, --help     show this help message and exit
+
+Exit code: 0
+
+$ E:\CondaData\envs_dirs\pytorch\python.exe -B -X utf8 -m scripts.analysis.analyze_recovery_boundary --help
+usage: analyze_recovery_boundary.py [-h] --results RESULTS
+                                    --output-dir OUTPUT_DIR [--config CONFIG]
+
+E001 recovery boundary metrics, interval detection, and final analysis. This
+module provides: 1. Fast per-alpha window metric computation and metrics.csv
+generation. 2. Historical 6-alpha merging and per_sample / summary /
+crossing_interval export. 3. Candidate scoring and selection logic based on
+relative_l2 boundary crossing. 4. Independent CLI to generate analysis reports
+and curve figures.
+
+options:
+  -h, --help            show this help message and exit
+  --results RESULTS     Directory containing completed run.json and cases
+  --output-dir OUTPUT_DIR
+                        Output directory for analysis artifacts
+  --config CONFIG       Optional configuration path
+
+Exit code: 0
+
+$ E:\CondaData\envs_dirs\pytorch\python.exe -B -X utf8 -m unittest discover -s tests -p test_*recovery_boundary.py -v
+test_v2_candidate_scoring_tiebreaking_and_probe_trigger (test_analyze_recovery_boundary.TestAnalyzeRecoveryBoundary.test_v2_candidate_scoring_tiebreaking_and_probe_trigger)
+V2: Check candidate score calculation, tie-breaking, alpha=8 probe, and exclusion of baseline/fallback. ... ok
+test_v5_metrics_merge_intervals_and_artifacts_closure (test_analyze_recovery_boundary.TestAnalyzeRecoveryBoundary.test_v5_metrics_merge_intervals_and_artifacts_closure)
+V5: End-to-end test on small known waveforms: metric slices, merge, summary, crossing intervals, figures. ... ok
+test_v1_input_preparation_and_safety (test_run_recovery_boundary.TestRunRecoveryBoundary.test_v1_input_preparation_and_safety)
+V1: Prepare inputs for 0.375 and 2.0; verify float32 formula, immutability, refusal to overwrite. ... ok
+test_v3_scheduler_contract_order_and_budget (test_run_recovery_boundary.TestRunRecoveryBoundary.test_v3_scheduler_contract_order_and_budget)
+V3: Verify module, cwd, JSON output path, mandatory order, and budget exhaustion with fake clock. ... ok
+test_v4_timeout_and_error_handling (test_run_recovery_boundary.TestRunRecoveryBoundary.test_v4_timeout_and_error_handling)
+V4: Simulate both subprocess timeout and CalledProcessError; verify stopping at fault alpha, recording state. ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.677s
+
+OK
+
+Exit code: 0
+
+$ E:\CondaData\envs_dirs\pytorch\python.exe -B -X utf8 -m unittest discover -s tests -p test_analyze_noise_amplitude_sweep.py -v
+E:\CondaData\envs_dirs\pytorch\Lib\site-packages\timm\models\layers\__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+test_scaled_and_orthogonal_waveforms_and_zero_cases (test_analyze_noise_amplitude_sweep.SweepMetricTests.test_scaled_and_orthogonal_waveforms_and_zero_cases) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.010s
+
+OK
+
+Exit code: 0
+

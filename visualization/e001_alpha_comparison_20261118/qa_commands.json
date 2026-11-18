@@ -1,0 +1,50 @@
+[
+  {
+    "args": [
+      "C:\\Users\\Zyq\\.codex\\skills\\nature-figure\\scripts\\validate_figure.py",
+      "E:\\VS project\\261023_Yuqing_Resshift_expertiment\\visualization\\e001_alpha_comparison_20261118\\plot_comparison.py",
+      "--backend",
+      "python",
+      "--json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "args": [
+      "C:\\Users\\Zyq\\.codex\\skills\\nature-figure\\scripts\\audit_pdf_text.py",
+      "E:\\VS project\\261023_Yuqing_Resshift_expertiment\\visualization\\e001_alpha_comparison_20261118\\recovery_comparison_14alphas.pdf",
+      "--json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "args": [
+      "C:\\Users\\Zyq\\.codex\\skills\\nature-figure\\scripts\\audit_figure_collisions.py",
+      "E:\\VS project\\261023_Yuqing_Resshift_expertiment\\visualization\\e001_alpha_comparison_20261118\\recovery_comparison_14alphas.pdf",
+      "--json-out",
+      "E:\\VS project\\261023_Yuqing_Resshift_expertiment\\visualization\\e001_alpha_comparison_20261118\\recovery_comparison_14alphas.collision.json",
+      "--overlay-pdf",
+      "E:\\VS project\\261023_Yuqing_Resshift_expertiment\\visualization\\e001_alpha_comparison_20261118\\recovery_comparison_14alphas.collision.pdf"
+    ],
+    "exit_code": 0
+  },
+  {
+    "args": [
+      "C:\\Users\\Zyq\\.codex\\skills\\nature-figure\\scripts\\audit_pdf_text.py",
+      "E:\\VS project\\261023_Yuqing_Resshift_expertiment\\visualization\\e001_alpha_comparison_20261118\\reference_crossing_counts_14alphas.pdf",
+      "--json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "args": [
+      "C:\\Users\\Zyq\\.codex\\skills\\nature-figure\\scripts\\audit_figure_collisions.py",
+      "E:\\VS project\\261023_Yuqing_Resshift_expertiment\\visualization\\e001_alpha_comparison_20261118\\reference_crossing_counts_14alphas.pdf",
+      "--json-out",
+      "E:\\VS project\\261023_Yuqing_Resshift_expertiment\\visualization\\e001_alpha_comparison_20261118\\reference_crossing_counts_14alphas.collision.json",
+      "--overlay-pdf",
+      "E:\\VS project\\261023_Yuqing_Resshift_expertiment\\visualization\\e001_alpha_comparison_20261118\\reference_crossing_counts_14alphas.collision.pdf"
+    ],
+    "exit_code": 0
+  }
+]

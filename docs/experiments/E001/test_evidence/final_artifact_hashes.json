@@ -1,0 +1,7 @@
+{
+  "tests/test_e001_acceptance.py": "f693f7ad1df9437cde0dbd66f80a3126c27ad94ed41752513fa3b6c63548589e",
+  "docs/experiments/E001/test_handoff.md": "7c8db0bb30865416ef67d78ee46b99bf2c5f554d2baf4266469d7fcb3019ae47",
+  "docs/experiments/E001/test_evidence/baseline.log": "1dfba83463d0b743415ee267f7bcddeb924c683030a33d0542095ab4bc533591",
+  "docs/experiments/E001/test_evidence/format_check.log": "6511d7f36eb62981029b3570d3b036a337f66476a729fbe22e46ece8de1e5913",
+  "docs/experiments/E001/test_evidence/independent.log": "ee91904daabcef72786c081897d98bc5f4d4ae85a168d9c056aea72ae9fab065"
+}

@@ -1,0 +1,29 @@
+$ E:\CondaData\envs_dirs\pytorch\python.exe -B -X utf8 -m unittest discover -s tests -p test_e001_recheck.py -v
+test_analysis_rejects_changed_historical_metrics (test_e001_recheck.E001Recheck.test_analysis_rejects_changed_historical_metrics) ... FAIL
+test_analysis_requires_complete_unique_sample_keys (test_e001_recheck.E001Recheck.test_analysis_requires_complete_unique_sample_keys) ... FAIL
+test_real_scheduler_analysis_handoff (test_e001_recheck.E001Recheck.test_real_scheduler_analysis_handoff) ... ok
+
+======================================================================
+FAIL: test_analysis_rejects_changed_historical_metrics (test_e001_recheck.E001Recheck.test_analysis_rejects_changed_historical_metrics)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\VS project\261023_Yuqing_Resshift_expertiment\tests\test_e001_recheck.py", line 44, in test_analysis_rejects_changed_historical_metrics
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_analysis_requires_complete_unique_sample_keys (test_e001_recheck.E001Recheck.test_analysis_requires_complete_unique_sample_keys)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\VS project\261023_Yuqing_Resshift_expertiment\tests\test_e001_recheck.py", line 57, in test_analysis_requires_complete_unique_sample_keys
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.964s
+
+FAILED (failures=2)
+
+Exit code: 1

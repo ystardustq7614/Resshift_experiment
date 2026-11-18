@@ -2,9 +2,9 @@
 
 **唯一研究主线：模型在什么噪声程度上恢复不了真实信号？**
 
-本目录为主集成工作区，当前分支`codex/recovery-boundary-integration`。已整合dataset工作区的生成/审计/绘图材料，以及weak_signal工作区的模型代码、对照扫描、checkpoint和保存的预测；原weak_signal目录保留。
+本目录为主集成工作区，集成分支为`codex/recovery-boundary-integration`；当前工作分支与阶段见 [TASK](TASK.md)。已整合dataset工作区的生成/审计/绘图材料，以及weak_signal工作区的模型代码、对照扫描、checkpoint和保存的预测；原weak_signal目录保留。
 
-先读[协作说明](AGENTS.md)和[研究定义与证据边界](docs/RESEARCH_MAINLINE.md)。有效证据按信号窗口、噪声条件及判据报告；相对L2≥1是数学诊断参照，应用阈值仍待确认。ΔSNR增长不作为恢复能力提高的证据。
+先读[协作说明](AGENTS.md)和[研究定义与证据边界](docs/RESEARCH_MAINLINE.md)。当前按全零输出判定恢复失败，报告每个窗口的噪声条件和失败比例。ΔSNR用于描述相对含噪输入的误差变化。
 
 当前工作见 [TASK](TASK.md)，协作步骤见 [WORKFLOW](docs/EXPERIMENT_WORKFLOW.md)，实际改动见 [CHANGELOG](CHANGELOG.md)，相关问题复盘见 [LESSONS](docs/WORKFLOW_LESSONS.md)。文档状态及目录覆盖统一在 [docs 导航](docs/README.md)维护。
 

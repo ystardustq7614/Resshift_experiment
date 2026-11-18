@@ -1,0 +1,12 @@
+Nature Figure Rendered Collision Audit
+pdf: E:\VS project\261023_Yuqing_Resshift_expertiment\visualization\e001_alpha_comparison_20261118\recovery_comparison_14alphas.pdf
+pages: 1
+visible text boxes: 56
+stroke paths: 288
+
+
+summary: 0 fail, 0 warn, 0 contained fill overlays, 0 contained image overlays
+verdict: PASS
+note: contained overlays can be intentional; WARN findings need final-size visual review
+
+Exit code: 0

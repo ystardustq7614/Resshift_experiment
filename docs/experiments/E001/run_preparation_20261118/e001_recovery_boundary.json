@@ -1,0 +1,74 @@
+{
+  "experiment_id": "E001",
+  "title": "alpha > 1 expansion and boundary crossing refinement",
+  "dataset": {
+    "data_dir": "DAS_Semisynthetic_Test/DAS_Semisynthetic_Test/dataset",
+    "test_x": "DAS_Semisynthetic_Test/DAS_Semisynthetic_Test/dataset/test_x.npy",
+    "test_y": "DAS_Semisynthetic_Test/DAS_Semisynthetic_Test/dataset/test_y.npy",
+    "num_samples": 36,
+    "shape": [36, 128, 4096],
+    "sampling_rate_hz": 400
+  },
+  "checkpoint": {
+    "path": "runs/das_4gpu/checkpoints/last.pt",
+    "sha256": "222c72bbd7d5fe8b4d687e3e252f3e4fbc58f0c1f8ceeb89e8bd284cd79ee39d",
+    "validation_record": "outputs/checkpoint_validation_20261112.json",
+    "epoch": 107,
+    "global_step": 1620
+  },
+  "inference": {
+    "module": "scripts.inference.evaluate_das",
+    "device": "cuda",
+    "precision": "bf16",
+    "steps": 15,
+    "seed": 20261027,
+    "clip_denoised": false
+  },
+  "historical_results": {
+    "run_json": "outputs/noise_amplitude_sweep_all36_20261113/run.json",
+    "analysis_json": "outputs/noise_amplitude_sweep_all36_20261113/analysis_20261113/analysis.json",
+    "conditions_csv": "docs/integration_20261115/recovery_window_conditions.csv",
+    "historical_alphas": [0.0, 0.125, 0.25, 0.5, 0.75, 1.0]
+  },
+  "windows": {
+    "full": {
+      "start": 0,
+      "end": 4096,
+      "time_start_s": 0.0,
+      "time_stop_s": 10.24
+    },
+    "tail": {
+      "start": 2400,
+      "end": 4096,
+      "time_start_s": 6.0,
+      "time_stop_s": 10.24
+    },
+    "last": {
+      "start": 3584,
+      "end": 4096,
+      "time_start_s": 8.96,
+      "time_stop_s": 10.24
+    }
+  },
+  "queue": {
+    "mandatory_alphas": [2.0, 0.625, 4.0, 0.375],
+    "candidate_pool": [1.5, 3.0, 6.0, 8.0],
+    "candidate_intervals": {
+      "1.5": [1.0, 2.0],
+      "3.0": [2.0, 4.0],
+      "6.0": [4.0, 8.0]
+    },
+    "probe_alpha": 8.0,
+    "probe_trigger_alpha": 4.0,
+    "max_additional_alphas": 4,
+    "max_total_new_alphas": 8,
+    "alpha_upper_bound": 8.0
+  },
+  "budget": {
+    "total_budget_minutes": 240.0,
+    "precheck_minutes": 15.0,
+    "analysis_reserve_minutes": 45.0,
+    "first_alpha_estimate_minutes": 22.0,
+    "cycle_safety_multiplier": 1.25
+  }
+}

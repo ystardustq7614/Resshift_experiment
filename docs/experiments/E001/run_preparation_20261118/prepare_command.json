@@ -1,0 +1,16 @@
+{
+  "command": [
+    "E:/CondaData/envs_dirs/pytorch/python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "-m",
+    "scripts.inference.run_recovery_boundary",
+    "prepare",
+    "--config",
+    "E:\\VS project\\261023_Yuqing_Resshift_expertiment\\docs\\experiments\\E001\\run_preparation_20261118\\e001_recovery_boundary.json",
+    "--output-dir",
+    "E:\\VS project\\261023_Yuqing_Resshift_expertiment\\data\\experiments\\E001\\20261118_run01"
+  ],
+  "exit_code": 0
+}

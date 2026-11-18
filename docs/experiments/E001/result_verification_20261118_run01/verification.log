@@ -1,0 +1,12 @@
+$ E:\CondaData\envs_dirs\pytorch\python.exe -B -X utf8 -c "import runpy; runpy.run_path('docs/experiments/E001/result_verification_20261118_run01/verify.py', run_name='__main__')"
+alpha=2.0: 7 hashes, 36 complete arrays/formulas, 108 independently recomputed metric rows passed
+alpha=0.625: 7 hashes, 36 complete arrays/formulas, 108 independently recomputed metric rows passed
+alpha=4.0: 7 hashes, 36 complete arrays/formulas, 108 independently recomputed metric rows passed
+alpha=0.375: 7 hashes, 36 complete arrays/formulas, 108 independently recomputed metric rows passed
+alpha=3.0: 7 hashes, 36 complete arrays/formulas, 108 independently recomputed metric rows passed
+alpha=1.5: 7 hashes, 36 complete arrays/formulas, 108 independently recomputed metric rows passed
+alpha=8.0: 7 hashes, 36 complete arrays/formulas, 108 independently recomputed metric rows passed
+alpha=6.0: 7 hashes, 36 complete arrays/formulas, 108 independently recomputed metric rows passed
+PASS: all output arrays, independent window metrics, summary and crossing tables are consistent.
+
+Exit code: 0

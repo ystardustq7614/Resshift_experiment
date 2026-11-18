@@ -1,0 +1,14 @@
+{
+  "decision": "passed_CPU_mock_acceptance",
+  "tests": 16,
+  "passed": 16,
+  "failed": 0,
+  "cli_help_checks_passed": 2,
+  "historical_csv_rows": 648,
+  "test_files_unchanged_since_previous_round": [
+    "tests/test_e001_acceptance.py",
+    "tests/test_e001_recheck.py"
+  ],
+  "tested_fingerprints_stable": true,
+  "git_diff_check_exit_code": 0
+}

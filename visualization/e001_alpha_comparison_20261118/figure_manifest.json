@@ -1,0 +1,34 @@
+{
+  "status": "completed",
+  "n_samples": 36,
+  "n_alphas": 14,
+  "old_alphas": [
+    0,
+    0.125,
+    0.25,
+    0.5,
+    0.75,
+    1
+  ],
+  "new_alphas": [
+    0.375,
+    0.625,
+    1.5,
+    2.0,
+    3.0,
+    4.0,
+    6.0,
+    8.0
+  ],
+  "source_sha256": {
+    "outputs\\experiments\\E001\\20261118_run01\\analysis\\analysis.json": "40b1b6810c2101b00581a6db0ecaf0f632a40c1825b52ebef15d00c030a98af3",
+    "outputs\\experiments\\E001\\20261118_run01\\analysis\\per_sample.csv": "b43b114212539170833f96b3a9bb691cfa52884a1fcc629d885f7ba3458690a6",
+    "outputs\\experiments\\E001\\20261118_run01\\analysis\\summary.csv": "dfe42c22a4a47881692afcc68be99ed350fb9cb31eb785329a4b4c8ccc6010fd"
+  },
+  "aggregation": "median and sample 25th/75th percentiles; no CI",
+  "script_sha256": "8c1292d9a81c22baf6d39b0b3341bd55a5388f3a97e028b739c0e9224c6e28db",
+  "excluded_observations": 0,
+  "snr_baseline": "alpha=0 has infinite input SNR; omitted only from finite SNR plot",
+  "checked_cells": 42,
+  "scope": "all 1512 sample-window-alpha rows"
+}

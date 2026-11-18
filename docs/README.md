@@ -5,6 +5,7 @@
 | 材料 | 状态与用途 |
 |---|---|
 | [EXPERIMENT_WORKFLOW](EXPERIMENT_WORKFLOW.md) | 当前协作步骤、派单/返回模板、失败处理及未来实验阶段 |
+| [E001 实验定义](experiments/E001/README.md)、[结果复核](experiments/E001/result_verification_20261118_run01/README.md)、[14档直观对比](../visualization/e001_alpha_comparison_20261118/README.md) | 八档推理及结果核验通过；当前analysis阶段已合并旧六档、新八档制作对比图 |
 | [WORKFLOW_LESSONS](WORKFLOW_LESSONS.md)、[CHANGELOG](../CHANGELOG.md) | 有证据的问题与改进；实际改动及验证状态，分别维护 |
 | [改造计划](workspace_workflow_refactor_plan_20261117.md)、[准备报告](workspace_workflow_execution_preparation_20261117.md) | 保留讨论/准备阶段快照；当前实施授权与进度由 TASK 维护 |
 | [执行证据](workspace_workflow_refactor_evidence_20261117_execution/) | 本次唯一保护、迁移、测试与交接证据目录 |
@@ -17,7 +18,7 @@
 
 ## 功能目录覆盖
 
-本表由主 agent 统一维护。每个维护源码目录有自身 README；无维护源码的资源/结果目录可按下表明确覆盖。当前 rg 可见树为 34 份 README（含 offline 的 README.txt），不声称遍历了全部 ignored 资产。
+本表由主 agent 统一维护。每个维护源码目录有自身 README；无维护源码的资源/结果目录可按下表明确覆盖。当前 rg 可见树为 35 份 README（含 offline 的 README.txt），不声称遍历了全部 ignored 资产。
 
 | 目录 | 说明位置与角色 | 覆盖方式 |
 |---|---|---|
@@ -34,6 +35,7 @@
 | 四个独立noise_only脚本目录 | [global_and_tail](../visualization/noise_only_global_and_tail_20261112/README.md)、[local_comparisons](../visualization/noise_only_local_comparisons_20261112/README.md)、[wavefields_1s](../visualization/noise_only_wavefields_1s_128ch_20261112/README.md)、[wavefields_after6s](../visualization/noise_only_wavefields_after6s_20261112/README.md) | 各有自身说明；内部生成资源由对应说明覆盖 |
 | visualization/paper_figure_references/、waveforms/ | [参考图](../visualization/paper_figure_references/README.md)、[波形](../visualization/paper_figure_references/waveforms/README.md) | 复用两份现有说明 |
 | docs/ | [本文](README.md)，文档状态和覆盖索引 | 自身；docs/figures/ 仅图像资源，由本表覆盖 |
+| docs/experiments/、E001/ | [E001](experiments/E001/README.md)，当前实验定义及阶段交接入口 | E001自身；experiments为实验记录容器 |
 | docs/das_prediction_analysis_20261031/ | [README](das_prediction_analysis_20261031/README.md)，历史统计源码及结果 | 自身 |
 | docs/integration_20261115/ | [README](integration_20261115/README.md)，历史整合与写出边界 | 自身，不改旧验证JSON/CSV |
 | docs/report_materials_20261114/ | [README](report_materials_20261114/README.md)，当前汇报材料 | 自身；recovery_locations、figures_recovery 及 region_labels 纯结果由其覆盖 |

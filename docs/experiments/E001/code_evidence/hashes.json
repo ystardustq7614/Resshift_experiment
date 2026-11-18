@@ -1,0 +1,11 @@
+{
+  "commit": "2a2e6bdeaeded645295bbe182c3e4cfec19fe71d",
+  "branch": "codex/exp/e001/code",
+  "evaluated_files_sha256": {
+    "configs/e001_recovery_boundary.json": "b8789cd714c85015e515281e826cf0a485e11f0aebfb0318a53f62371b64e710",
+    "scripts/inference/run_recovery_boundary.py": "4f391feb109e63c183746d01ddebddc0ffab9381f7ebf91dde3680ed02b2e444",
+    "scripts/analysis/analyze_recovery_boundary.py": "1709224cabed7911e99250c34d821d9490b40c8655fbe7038cad5b2a11b66d15",
+    "tests/test_run_recovery_boundary.py": "18b808d0146f1378c8ecdedf4e73c8e63e433e9d5b33822434e906da29cdba7f",
+    "tests/test_analyze_recovery_boundary.py": "593cd2378cc3bcd8dae84a7a13fb432b3137adeb17a8447b8b97d09819b2a2ee"
+  }
+}

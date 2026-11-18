@@ -1,0 +1,26 @@
+{
+  "head": "2a2e6bdeaeded645295bbe182c3e4cfec19fe71d",
+  "branch": "codex/exp/e001/test",
+  "inherited_files_unchanged": {
+    "configs/e001_recovery_boundary.json": true,
+    "scripts/inference/run_recovery_boundary.py": true,
+    "scripts/analysis/analyze_recovery_boundary.py": true,
+    "scripts/inference/evaluate_das.py": true,
+    "tests/test_run_recovery_boundary.py": true,
+    "tests/test_analyze_recovery_boundary.py": true,
+    "tests/test_analyze_noise_amplitude_sweep.py": true
+  },
+  "independent_test_sha256": "f693f7ad1df9437cde0dbd66f80a3126c27ad94ed41752513fa3b6c63548589e",
+  "baseline_tests": {
+    "tests": 6,
+    "passed": 6
+  },
+  "independent_tests": {
+    "tests": 7,
+    "passed": 3,
+    "failures": 3,
+    "errors": 1,
+    "exit_code": 1
+  },
+  "decision": "not_accepted_return_to_code"
+}

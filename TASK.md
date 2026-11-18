@@ -1,36 +1,43 @@
 # 当前任务
 
-任务编号：WF-20261117；阶段：已完成，改造及相关记录纳入本地提交。用户于 2026-11-17 授权开始执行工作区目录与协作流程改造，于 2026-11-18 追加本地提交授权。
+任务编号 E001，当前阶段为 analysis。[恢复边界初步报告](docs/experiments/E001/preliminary_report_20261118.md)已交付。正式运行 `20261118_run01` 于 2026-11-18 12:41 启动，14:52 完成全部 8 档推理及自动分析（退出码 0），结果已独立核验。
 
-工作区 E:/VS project/261023_Yuqing_Resshift_expertiment；分支 codex/recovery-boundary-integration；起始 HEAD b6c906c61d2179f33b6f48bd81e552bd0f3ff72a。原 6 份修改和 4 个未跟踪目录已独立提交为 18fe7ce，本轮改造、讨论计划及准备报告另行提交。实施阶段未暂存或提交；后续按追加授权整理本地提交，不切分支、创建 worktree、推送或执行服务器任务。
+工作区：`E:/VS project/261023_Yuqing_Resshift_expertiment`；分支：`codex/exp/e001/analysis`；共同冻结基线与 HEAD：`2a2e6bdeaeded645295bbe182c3e4cfec19fe71d`（未提交、未推送）。
 
-目标：完成文档职责分工、指定 11 个根文件归位、必要导入/路径/测试适配及功能目录说明。研究条件遵循 [研究定义](docs/RESEARCH_MAINLINE.md)；不改模型、指标公式、seed 顺序或数据归一化，不加载正式 checkpoint、运行训练或 GPU 推理。
+## 范围与负责人
 
-必读：[AGENTS](AGENTS.md)、[计划](docs/workspace_workflow_refactor_plan_20261117.md)、[准备报告](docs/workspace_workflow_execution_preparation_20261117.md)、[协作流程](docs/EXPERIMENT_WORKFLOW.md)及涉及目录的 AGENTS/README。计划和准备报告保留阶段性原文，当前实施范围以本任务及最新用户指令为准。
+唯一写入负责人：主 agent（运行期间另派只读监控 subagent 全程巡检并已正常下线）。
 
-## 分工与写入责任
+- 正式输出：`outputs/experiments/E001/20261118_run01/`（含 `run.json`、8 档预测与 `metrics.csv`、以及自动生成的 `analysis/`）
+- 唯一运行核验证据：[run_evidence_20261118_run01/](docs/experiments/E001/run_evidence_20261118_run01/)
+- 运行交接报告：[run_handoff_20261118_run01.md](docs/experiments/E001/run_handoff_20261118_run01.md)
 
-| 包 | 负责人 | 允许写入及状态 |
-|---|---|---|
-| M0 保护 | 主 agent | 新 backups/workspace_refactor_20261117_execution/ 及唯一新证据目录；原字节保护、基线测试完成 |
-| M1/M5 公共入口与复核 | 主 agent | 根 AGENTS/README/TASK/CHANGELOG，docs/README、EXPERIMENT_WORKFLOW、WORKFLOW_LESSONS，integration README 必要入口说明；完成，不改研究材料 |
-| M2 源码迁移 | script_migration_preparation | 准备报告第 3 节 11 文件的旧/新路径、必要包标记及列明 4 个辅助脚本；完成，不写 tests 或公共文档 |
-| M3 测试 | 主 agent | 准备报告第 3 节列明 7 个 tests 文件；导入/mock及最小来源解析/模块调度用例完成，根34项与绘图9项通过 |
-| M4A/B 核心、数据和保留实现说明 | docs_workflow_preparation | 准备报告第 5.2 节 M4A 的 9 份及 M4B 的 8 份 README 完成；已按稳定接口复核 |
-| M4C 图与历史说明 | validation_provenance_preparation | 准备报告第 5.2 节 M4C 的 11 份 README 完成；不写 integration README，不改图/CSV/JSON/研究文案 |
+本次未修改任何生产源码、配置、测试、原始数组、checkpoint 或历史产物，未提交或推送。
 
-公共日志和索引只有主 agent 写。执行者按文件交接，不以共享目录为由改别人的文件。以上实际角色可串行接手，身份变化先更新本表。
+## 本轮结果
 
-## 验收、预算与停止
+- 全部 8 档新增 α（执行顺序 `2.0 → 0.625 → 4.0 → 0.375 → 3.0 → 1.5 → 8.0 → 6.0`）均退出码 0，`run.json` 为 `status: "completed"`、`stop_reason: "max_total_alphas_reached"`、`unexecuted_alphas: []`，总耗时 `7867.33 s`（131.1 分钟，早于 195 分钟推理硬截止）。
+- 8 档 × 7 文件共 56 份输出文件重算 SHA-256 与 `run.json` 零失配；`analysis/analysis.json` 为 `status: "completed"`、`conclusions_valid: true`，与 `run.json` 回写 SHA-256 一致；`per_sample.csv` 精确 1512 行且主键唯一完备；`crossing_intervals.csv` 完整覆盖 108 个样本窗口。
+- 9 份受测代码/配置/测试文件零漂移；原始数组、权重与历史结果字节不变；GPU 已完全释放。
 
-验收：模块导入和九入口 --help，根/绘图相关单元测试及现有玩具 CPU 15 步回归，mock 两 runner 的模块/cwd/失败停止/拒覆盖，严格源码解析，原材料和 61 份历史元数据保护核对，README 覆盖/链接及流程场景走查。命令见准备报告第 7 节。
+以上为run阶段历史交接。用户随后指派合并旧新α对比，已进入analysis，见下方当前追加任务；不提交或启动其他实验。
 
-计算仅限相关 CPU/toy 检查，不重算全量正式数组。每包完成即返回命令、退出码、实际受测文件指纹及未验证项。连续两轮同类失败无新证据停止重复并交主 agent；发现需改模型、正式资产、研究判据或外部权限时停止扩大。
+## 用户追加的结果独立复核
 
-证据唯一位置：[执行证据目录](docs/workspace_workflow_refactor_evidence_20261117_execution/)。其中 protection_snapshot.json 是本次保护清单；后续迁移、验证及验收报告放在同目录。独立历史 metric 源码 hash 未定位，保留准备报告第 4 节的缺口，不篡改旧 JSON 或据此自动重跑。
+2026-11-18 按用户“推理跑完了，检查核实推理结果”完成全量复核：56份输出hash匹配，八档保存数组的全量公式/目标/误差对应关系通过；独立公式复算864条新增窗口指标与288条evaluator逐样本RMSE/L2一致；1512行合并表、42行summary及108个样本窗口跨越记录一致。当前无需因核验重跑。新证据与限制见 [结果独立复核](docs/experiments/E001/result_verification_20261118_run01/README.md)，保留旧运行核验证据，不改正式产物。当前仍停留run分支，未自行进入analysis或重跑推理。
 
-## 验收与交接
+## 14 档 α 直观对比
 
-唯一完整结果：[acceptance.md](docs/workspace_workflow_refactor_evidence_20261117_execution/acceptance.md)。九模块 help、data_io 导入和 torchrun 模块选项检查通过；21个可见源码目录都有 README，维护文档314个本地引用有效。61份历史元数据及25份无需适配的原有材料 hash 不变；另两份原文件只做约定增量修改，原字节副本已保护。
+2026-11-18 用户授权把新增八档与旧六档放在一起对比。阶段：analysis；已从 run 无损创建 `codex/exp/e001/analysis`，基线不变。主 agent 为唯一写入负责人。
 
-剩余限制：独立历史 metric hash 未定位；未执行正式训练/推理、真实多卡、服务器命令或全量数组复核。后续研究需另立实际任务，不自动建立消融分支或重启旧审计。当前无实施阻塞，不需要继续本轮改造。
+复用已核验的1512行逐样本指标和42行汇总，新增 `visualization/e001_alpha_comparison_20261118/` 的绘图脚本、来源数据、PNG/PDF、QA和说明，维护TASK、CHANGELOG、实验/可视化/文档导航。主要图回答全场、后段、末段如何随噪声幅值退化；区分旧六档和新八档，保留中位数、四分位范围、36样本分母和干净基线，不把数学参照称为应用失败阈值。
+
+不修改推理/分析生产实现或正式产物，不重跑模型，不提交或推送。新图通过来源、聚合自检、渲染对齐和PDF/视觉检查后交付。
+
+### 14档对比交付
+
+两张对比图（四指标中位数/IQR总览、每档数学参照计数）及PNG/PDF/SVG、42组来源数据和QA已交付，见 [对比图交接](visualization/e001_alpha_comparison_20261118/README.md)。1512行全样本保留；聚合自检、四面板对齐、PDF文字与碰撞检查通过。明确旧/新档、36样本分母、无限SNR与末段2个基线失真。未修改生产源码、正式数组/结果或旧报告，未重跑推理、提交或推送；当前范围交付即停。
+
+## 恢复边界初步报告
+
+按用户确定的全零基线更新研究定义及报告。真值能量为正的样本窗口在相对 L₂≥1 时记为恢复失败。已复核 14 档共 1,512 行结果，报告分窗口列出失败数、最早观测到的新增失败区间和同窗输入 SNR。[报告正文](docs/experiments/E001/preliminary_report_20261118.md)

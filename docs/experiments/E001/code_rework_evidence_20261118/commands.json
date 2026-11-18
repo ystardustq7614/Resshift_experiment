@@ -1,0 +1,95 @@
+{
+  "timestamp": "2026-11-18T10:48:20.073349",
+  "all_passed": true,
+  "commands": [
+    {
+      "name": "run_help",
+      "cmd": [
+        "E:/CondaData/envs_dirs/pytorch/python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "scripts.inference.run_recovery_boundary",
+        "--help"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "analyze_help",
+      "cmd": [
+        "E:/CondaData/envs_dirs/pytorch/python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "scripts.analysis.analyze_recovery_boundary",
+        "--help"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "e001_code_tests",
+      "cmd": [
+        "E:/CondaData/envs_dirs/pytorch/python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*recovery_boundary.py",
+        "-v"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "metric_regression",
+      "cmd": [
+        "E:/CondaData/envs_dirs/pytorch/python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_analyze_noise_amplitude_sweep.py",
+        "-v"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "e001_independent_acceptance",
+      "cmd": [
+        "E:/CondaData/envs_dirs/pytorch/python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_e001_acceptance.py",
+        "-v"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "git_diff_check",
+      "cmd": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "returncode": 0
+    }
+  ]
+}

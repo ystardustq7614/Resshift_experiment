@@ -4,6 +4,10 @@
 
 | 文件 | 覆盖职责 |
 |---|---|
+| [test_e001_recheck.py](test_e001_recheck.py) | E001 V5 真实 runner→analysis 闭环、历史来源固定指纹和完整唯一主键；修复后全部通过，见[最新验收](../docs/experiments/E001/test_r01_r02_handoff.md) |
+| [test_e001_acceptance.py](test_e001_acceptance.py) | E001 独立契约验收：八档去重、完整周期预算、预算快照、输出对应、异常收尾、历史有效性和差异化切窗；当前全部通过，见[最新验收](../docs/experiments/E001/test_r01_r02_handoff.md) |
+| [test_run_recovery_boundary.py](test_run_recovery_boundary.py) | E001 输入准备（V1）、调度契约/参数/队列与时间预算（V3）、子进程超时与异常停机（V4） |
+| [test_analyze_recovery_boundary.py](test_analyze_recovery_boundary.py) | E001 候选打分与排序/探查8（V2）、小型已知波形切窗指标/合并/区间表与全分析闭环（V5） |
 | [test_evaluate_das.py](test_evaluate_das.py) | 独立指标公式、零能量与非法输入、全局/逐样本聚合、可视化尺度/方向、临时 toy checkpoint 的 CPU 完整15步及保存数组/CLI、拒覆盖和全局/局部样本一致性 |
 | [test_prepare_control_inputs.py](test_prepare_control_inputs.py) | 对照输入的尺度、精度、源文件保护及拒覆盖/拒写源目录 |
 | [test_run_noise_amplitude_inference.py](test_run_noise_amplitude_inference.py) | 使用 sample0 扫描准备构造夹具；检查损坏输入拒绝、模块调度/cwd、失败停止与拒覆盖 |

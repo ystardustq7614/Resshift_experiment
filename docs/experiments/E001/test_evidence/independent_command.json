@@ -1,0 +1,17 @@
+{
+  "command": [
+    "E:\\CondaData\\envs_dirs\\pytorch\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_e001_acceptance.py",
+    "-v"
+  ],
+  "exit_code": 1
+}

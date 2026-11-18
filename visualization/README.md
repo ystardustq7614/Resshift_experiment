@@ -10,6 +10,7 @@
 
 | 目录或明确模式 | 角色及说明位置 |
 | --- | --- |
+| [e001_alpha_comparison_20261118/](e001_alpha_comparison_20261118/README.md) | 旧六档与新增八档共14档恢复对比；四指标中位数/IQR与逐档数学参照计数，含源码和QA |
 | `scripts/`、`tests/` | 分别由其本目录 README 说明维护源码及验证 |
 | `noise_only_global_and_tail_20261112/`、`noise_only_local_comparisons_20261112/`、`noise_only_wavefields_1s_128ch_20261112/`、`noise_only_wavefields_after6s_20261112/` | 各有独立脚本和 README；生成图、图库及元数据由对应说明覆盖 |
 | `das_examples_*/` | 六档数据集样例的热图/波形结果，具体布局见下文；本页覆盖这些纯结果目录 |

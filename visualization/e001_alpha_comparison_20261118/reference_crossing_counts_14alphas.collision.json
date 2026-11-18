@@ -1,0 +1,23 @@
+{
+  "pdf": "E:\\VS project\\261023_Yuqing_Resshift_expertiment\\visualization\\e001_alpha_comparison_20261118\\reference_crossing_counts_14alphas.pdf",
+  "auditable": true,
+  "verdict": "PASS",
+  "page_count": 1,
+  "visible_text_box_count": 78,
+  "text_trace_count": 78,
+  "stroke_path_count": 19,
+  "filled_region_count": 2,
+  "image_region_count": 1,
+  "summary": {
+    "fail": 0,
+    "warn": 0,
+    "contained_fill_overlays": 0,
+    "contained_image_overlays": 0
+  },
+  "thresholds": {
+    "text_inset_pt": 0.6,
+    "min_overlap_ratio": 0.05,
+    "clipping_tolerance_pt": 0.5
+  },
+  "findings": []
+}

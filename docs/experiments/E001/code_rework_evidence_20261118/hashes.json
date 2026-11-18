@@ -1,0 +1,24 @@
+{
+  "timestamp": "2026-11-18T10:48:20.137480",
+  "branch": "codex/exp/e001/test",
+  "head": "2a2e6bdeaeded645295bbe182c3e4cfec19fe71d",
+  "committed": false,
+  "sha256": {
+    "configs/e001_recovery_boundary.json": "b8789cd714c85015e515281e826cf0a485e11f0aebfb0318a53f62371b64e710",
+    "scripts/inference/run_recovery_boundary.py": "754d914817505eaee025acb0f44d85fa133e7030861fb692ea45fdf9eaf0f4cd",
+    "scripts/analysis/analyze_recovery_boundary.py": "423ae5ef7347f080bb6f36f6437af2ac73ceafdee657a31526638415d66718da",
+    "tests/test_run_recovery_boundary.py": "5cd9cd8000843313d017cee92b39860dd544cacea3b633176fc6a83f943f791f",
+    "tests/test_analyze_recovery_boundary.py": "6231136993c5ef0e6e4f9cafcc9a4be2fcf25c736fb8f9c5b4711a363c37722e",
+    "tests/test_e001_acceptance.py": "f693f7ad1df9437cde0dbd66f80a3126c27ad94ed41752513fa3b6c63548589e",
+    "scripts/inference/evaluate_das.py": "385974fb6f32671fe41d1694863c6be6e5db0c508cbcc2eb9ed4b18c8e555c33",
+    "tests/test_analyze_noise_amplitude_sweep.py": "5b68f488ac13066aec1c362b6b79bd358440b4566a35470373ba61d22378f623",
+    "docs/experiments/E001/code_handoff.md": "e6f092c30ec9f706b0a4708ca03b603d23417d31bb5441ac06b7124e62d349f0",
+    "docs/experiments/E001/test_handoff.md": "7c8db0bb30865416ef67d78ee46b99bf2c5f554d2baf4266469d7fcb3019ae47"
+  },
+  "protected_checks": {
+    "configs/e001_recovery_boundary.json_unchanged": true,
+    "tests/test_e001_acceptance.py_unchanged": true,
+    "scripts/inference/evaluate_das.py_unchanged": true,
+    "tests/test_analyze_noise_amplitude_sweep.py_unchanged": true
+  }
+}

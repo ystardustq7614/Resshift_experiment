@@ -1,0 +1,11 @@
+{
+  "command": [
+    "E:\\CondaData\\envs_dirs\\pytorch\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "-c",
+    "import runpy; runpy.run_path('docs/experiments/E001/result_verification_20261118_run01/verify.py', run_name='__main__')"
+  ],
+  "exit_code": 0
+}

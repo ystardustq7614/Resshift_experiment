@@ -1,0 +1,28 @@
+{
+  "branch": "codex/exp/e001/test",
+  "head": "2a2e6bdeaeded645295bbe182c3e4cfec19fe71d",
+  "sha256": {
+    "configs/e001_recovery_boundary.json": "b8789cd714c85015e515281e826cf0a485e11f0aebfb0318a53f62371b64e710",
+    "scripts/inference/run_recovery_boundary.py": "195a5991cd6bddc4b863d747a5061353d4aefdb049d5a3aa914f693946bdb07a",
+    "scripts/analysis/analyze_recovery_boundary.py": "f8399a0ea1944780a9cc3c88076b14316d72bc6268ff4ce56d741a29af579bfd",
+    "tests/test_run_recovery_boundary.py": "5cd9cd8000843313d017cee92b39860dd544cacea3b633176fc6a83f943f791f",
+    "tests/test_analyze_recovery_boundary.py": "9647a50c7412651e6ea8c9f15ba5c52bf4e6a7ddea09ee4f718cee02f362a78a",
+    "tests/test_e001_acceptance.py": "f693f7ad1df9437cde0dbd66f80a3126c27ad94ed41752513fa3b6c63548589e",
+    "scripts/inference/evaluate_das.py": "385974fb6f32671fe41d1694863c6be6e5db0c508cbcc2eb9ed4b18c8e555c33",
+    "tests/test_analyze_noise_amplitude_sweep.py": "5b68f488ac13066aec1c362b6b79bd358440b4566a35470373ba61d22378f623",
+    "docs/experiments/E001/code_handoff.md": "e6f092c30ec9f706b0a4708ca03b603d23417d31bb5441ac06b7124e62d349f0",
+    "docs/experiments/E001/test_handoff.md": "7c8db0bb30865416ef67d78ee46b99bf2c5f554d2baf4266469d7fcb3019ae47"
+  },
+  "matches_rework": {
+    "configs/e001_recovery_boundary.json": true,
+    "scripts/inference/run_recovery_boundary.py": true,
+    "scripts/analysis/analyze_recovery_boundary.py": true,
+    "tests/test_run_recovery_boundary.py": true,
+    "tests/test_analyze_recovery_boundary.py": true,
+    "tests/test_e001_acceptance.py": true,
+    "scripts/inference/evaluate_das.py": true,
+    "tests/test_analyze_noise_amplitude_sweep.py": true,
+    "docs/experiments/E001/code_handoff.md": true,
+    "docs/experiments/E001/test_handoff.md": true
+  }
+}

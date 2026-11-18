@@ -5,6 +5,7 @@
 | [evaluate_das.py](evaluate_das.py) | 单进程按 test 原顺序逐样本评估；读可信 checkpoint 与 test_x/y，调用根 models；写评估 JSON 及同 stem 的 inputs/targets/predictions/absolute_errors NPY |
 | [run_noise_amplitude_inference.py](run_noise_amplitude_inference.py) | 读 sample0 `preparation.json`、六档数组和 checkpoint；校验后按固定顺序逐个启动 evaluator，写 `run.json`、各档结果与 inference.log；失败即停并登记状态 |
 | [run_full_noise_amplitude_inference.py](run_full_noise_amplitude_inference.py) | `prepare` 构造全36样本四个中间档输入；`run` 校验既有端点/历史来源和 sample0 对照，复用两端点并执行中间档，组成六档结果；写独立准备/结果目录，完成推理后仍等待新分析 |
+| [run_recovery_boundary.py](run_recovery_boundary.py) | E001 专用入口；`prepare` 一次性生成必跑与追加全部 8 档 float32 输入；`run` 受控调度 evaluate_das，监控上午时间预算，逐档切窗计算指标，动态打分追加候选并在结束时触发自动分析 |
 | [__init__.py](__init__.py) | 无副作用包标记 |
 
 从仓库根目录查看参数：
@@ -13,6 +14,7 @@
 & 'E:/CondaData/envs_dirs/pytorch/python.exe' -B -X utf8 -m scripts.inference.evaluate_das --help
 & 'E:/CondaData/envs_dirs/pytorch/python.exe' -B -X utf8 -m scripts.inference.run_noise_amplitude_inference --help
 & 'E:/CondaData/envs_dirs/pytorch/python.exe' -B -X utf8 -m scripts.inference.run_full_noise_amplitude_inference --help
+& 'E:/CondaData/envs_dirs/pytorch/python.exe' -B -X utf8 -m scripts.inference.run_recovery_boundary --help
 ```
 
 evaluator 参数为 `--checkpoint`、可选 `--config`、`--data-dir`、`--output`、`--device`、`--precision`、`--seed`、`--ssim-data-range`、`--clip-denoised`。数据默认指向用户目录 `~/datasets/das-v1/dataset`，不是本仓库正式数据位置；实际任务应明确给输入和新输出。默认 checkpoint/输出为相对 cwd 的历史 runs/outputs 路径，在约定的仓库根工作目录运行时才落在仓库下；用户传入的相对路径同样按 cwd 解释。只加载自己生成且可信的 checkpoint；配置的 model/diffusion 必须匹配权重，限定完整15步、sf=1、非latent。默认不截幅，BF16 需要支持它的 CUDA；CPU 用 fp32。WORLD_SIZE 必须为1，不用多进程 torchrun 评估。

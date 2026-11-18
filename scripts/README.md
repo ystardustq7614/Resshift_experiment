@@ -6,8 +6,8 @@
 |---|---|
 | [training/](training/README.md) | `train_das`：配对数据与配置 → 有限步训练、checkpoint 和运行记录 |
 | [preparation/](preparation/README.md) | `prepare_control_inputs`、`prepare_noise_amplitude_inputs`：正式只读测试数组 → 独立对照/扫描输入 |
-| [inference/](inference/README.md) | `evaluate_das` 及两个 runner：可信 checkpoint 与输入 → 预测数组、评估 JSON 和日志 |
-| [analysis/](analysis/README.md) | 三个 analyzer：已有预测与元数据 → 指标表、图和报告；不启动模型推理 |
+| [inference/](inference/README.md) | `evaluate_das`、历史 runner 及 E001 专用 `run_recovery_boundary`：可信 checkpoint 与输入 → 预测数组、评估 JSON 和日志 |
+| [analysis/](analysis/README.md) | 历史 analyzer 及 E001 专用 `analyze_recovery_boundary`：已有预测与元数据 → 窗口指标、跨越区间、图和报告；不启动模型推理 |
 
 [__init__.py](__init__.py) 和各子包 `__init__.py` 仅标记包，无初始化计算。复用数据模块位于 [data_io](../data_io/README.md)，网络实现位于 [models](../models/README.md)，配置和测试分别见 [configs](../configs/README.md)、[tests](../tests/README.md)。嵌套[数据项目脚本](../DAS_Semisynthetic_Test/DAS_Semisynthetic_Test/scripts/README.md)保留独立职责。
 

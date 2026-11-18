@@ -7,6 +7,7 @@
 | [analyze_control_results.py](analyze_control_results.py) | 读取 clean_only/noise_only/noisy_baseline 三组36样本结果；计算 `signal_metrics`、`noise_metrics` 与来源 hash，写 `--output` JSON；指标函数由扫描分析复用 |
 | [analyze_noise_amplitude_sweep.py](analyze_noise_amplitude_sweep.py) | sample0 六档结果的全场/局部指标、逐道表、图与报告；复用 evaluator SSIM、control 指标、prepare digest 和 result_paths；核对运行/准备及 evaluator 历史 hash |
 | [analyze_full_noise_amplitude_sweep.py](analyze_full_noise_amplitude_sweep.py) | 全36×六档的逐样本/区域指标、聚合、趋势、图和报告；复用 sample0 指标；读取旧 sample0 分析中的方法文案、`_math` 和 renderer，以 Node 渲染报告 |
+| [analyze_recovery_boundary.py](analyze_recovery_boundary.py) | E001 专用分析器；提供逐档指标切窗计算供 runner 调用；独立 CLI 合并旧六档与新档位，导出 `per_sample.csv`、`summary.csv`、`crossing_intervals.csv`、趋势图及 `report.md` |
 | [__init__.py](__init__.py) | 无副作用包标记 |
 
 从仓库根目录查看参数：
@@ -15,6 +16,7 @@
 & 'E:/CondaData/envs_dirs/pytorch/python.exe' -B -X utf8 -m scripts.analysis.analyze_control_results --help
 & 'E:/CondaData/envs_dirs/pytorch/python.exe' -B -X utf8 -m scripts.analysis.analyze_noise_amplitude_sweep --help
 & 'E:/CondaData/envs_dirs/pytorch/python.exe' -B -X utf8 -m scripts.analysis.analyze_full_noise_amplitude_sweep --help
+& 'E:/CondaData/envs_dirs/pytorch/python.exe' -B -X utf8 -m scripts.analysis.analyze_recovery_boundary --help
 ```
 
 control 使用 `--results`、`--output`；两个 sweep 使用 `--results`、`--output-dir`。默认均指向原 `outputs/...20261112/20261113` 历史位置，不能直接运行默认分析作为目录验收。显式选择新的输出文件/目录；已有目标会拒绝。control 默认路径、用户传入相对路径按当前工作目录解释，两个 sweep 的默认 ROOT 按仓库定位。

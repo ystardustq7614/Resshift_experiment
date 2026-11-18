@@ -1,0 +1,42 @@
+[
+  {
+    "panel": "a",
+    "role": "waveform consistency",
+    "center": "median",
+    "spread": "sample IQR",
+    "unit": "36 fixed pairs",
+    "visual_check": "pass"
+  },
+  {
+    "panel": "b",
+    "role": "amplitude projection",
+    "center": "median",
+    "spread": "sample IQR",
+    "unit": "36 fixed pairs",
+    "visual_check": "pass"
+  },
+  {
+    "panel": "c",
+    "role": "relative error reference",
+    "center": "median",
+    "spread": "sample IQR",
+    "unit": "36 fixed pairs",
+    "visual_check": "pass"
+  },
+  {
+    "panel": "d",
+    "role": "same-window input condition",
+    "center": "median",
+    "spread": "sample IQR; alpha0 infinite",
+    "unit": "36 fixed pairs",
+    "visual_check": "pass"
+  },
+  {
+    "panel": "counts",
+    "role": "sample counts with baseline distinction",
+    "center": "exact counts",
+    "spread": "not applicable",
+    "unit": "36 fixed pairs",
+    "visual_check": "pass"
+  }
+]

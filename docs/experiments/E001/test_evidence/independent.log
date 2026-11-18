@@ -1,0 +1,66 @@
+$ E:\CondaData\envs_dirs\pytorch\python.exe -B -X utf8 -m unittest discover -s tests -p test_e001_acceptance.py -v
+test_v3_budget_override_recorded (test_e001_acceptance.E001Acceptance.test_v3_budget_override_recorded) ... FAIL
+test_v3_eight_unique_alphas (test_e001_acceptance.E001Acceptance.test_v3_eight_unique_alphas) ... ok
+test_v3_full_cycle_budget (test_e001_acceptance.E001Acceptance.test_v3_full_cycle_budget) ... ok
+test_v3_saved_target_must_match_prepared (test_e001_acceptance.E001Acceptance.test_v3_saved_target_must_match_prepared) ... FAIL
+test_v4_invalid_prediction_records_failure_and_finalizes (test_e001_acceptance.E001Acceptance.test_v4_invalid_prediction_records_failure_and_finalizes) ... ERROR
+test_v5_distinct_windows_zero_energy_and_transitions (test_e001_acceptance.E001Acceptance.test_v5_distinct_windows_zero_energy_and_transitions) ... ok
+test_v5_independent_analysis_rejects_invalid_history (test_e001_acceptance.E001Acceptance.test_v5_independent_analysis_rejects_invalid_history) ... FAIL
+
+======================================================================
+ERROR: test_v4_invalid_prediction_records_failure_and_finalizes (test_e001_acceptance.E001Acceptance.test_v4_invalid_prediction_records_failure_and_finalizes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\VS project\261023_Yuqing_Resshift_expertiment\tests\test_e001_acceptance.py", line 153, in test_v4_invalid_prediction_records_failure_and_finalizes
+    result, final_analysis = self.run_fixture(evaluator)
+                             ~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "E:\VS project\261023_Yuqing_Resshift_expertiment\tests\test_e001_acceptance.py", line 113, in run_fixture
+    result = runner.run_scheduler(self.cfg, self.prepared, self.root / 'output', **kwargs)
+  File "E:\VS project\261023_Yuqing_Resshift_expertiment\scripts\inference\run_recovery_boundary.py", line 468, in run_scheduler
+    case_rows = compute_window_metrics_for_arrays(
+        inputs=inp_arr,
+    ...<3 lines>...
+        alpha=curr_alpha,
+    )
+  File "E:\VS project\261023_Yuqing_Resshift_expertiment\scripts\analysis\analyze_recovery_boundary.py", line 52, in compute_window_metrics_for_arrays
+    raise ValueError(
+        f"Shape mismatch: inputs={inputs.shape}, targets={targets.shape}, preds={predictions.shape}"
+    )
+ValueError: Shape mismatch: inputs=(3, 2, 8), targets=(3, 2, 8), preds=(3, 2, 7)
+
+======================================================================
+FAIL: test_v3_budget_override_recorded (test_e001_acceptance.E001Acceptance.test_v3_budget_override_recorded)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\VS project\261023_Yuqing_Resshift_expertiment\tests\test_e001_acceptance.py", line 145, in test_v3_budget_override_recorded
+    self.assertEqual(result['config']['budget']['total_budget_minutes'], 200)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 240 != 200
+
+======================================================================
+FAIL: test_v3_saved_target_must_match_prepared (test_e001_acceptance.E001Acceptance.test_v3_saved_target_must_match_prepared)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\VS project\261023_Yuqing_Resshift_expertiment\tests\test_e001_acceptance.py", line 167, in test_v3_saved_target_must_match_prepared
+    self.assertEqual(result['status'], 'failed')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'completed' != 'failed'
+- completed
++ failed
+
+
+======================================================================
+FAIL: test_v5_independent_analysis_rejects_invalid_history (test_e001_acceptance.E001Acceptance.test_v5_independent_analysis_rejects_invalid_history)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\VS project\261023_Yuqing_Resshift_expertiment\tests\test_e001_acceptance.py", line 175, in test_v5_independent_analysis_rejects_invalid_history
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.700s
+
+FAILED (failures=3, errors=1)
+
+Exit code: 1

@@ -1,0 +1,60 @@
+[
+  {
+    "command": [
+      "E:\\CondaData\\envs_dirs\\pytorch\\python.exe",
+      "-B",
+      "-X",
+      "utf8",
+      "-m",
+      "scripts.inference.run_recovery_boundary",
+      "--help"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "E:\\CondaData\\envs_dirs\\pytorch\\python.exe",
+      "-B",
+      "-X",
+      "utf8",
+      "-m",
+      "scripts.analysis.analyze_recovery_boundary",
+      "--help"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "E:\\CondaData\\envs_dirs\\pytorch\\python.exe",
+      "-B",
+      "-X",
+      "utf8",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_*recovery_boundary.py",
+      "-v"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "E:\\CondaData\\envs_dirs\\pytorch\\python.exe",
+      "-B",
+      "-X",
+      "utf8",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_analyze_noise_amplitude_sweep.py",
+      "-v"
+    ],
+    "exit_code": 0
+  }
+]

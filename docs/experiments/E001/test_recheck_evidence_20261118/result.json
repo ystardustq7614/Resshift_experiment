@@ -1,0 +1,16 @@
+{
+  "decision": "not_accepted_return_R01_R02_to_code",
+  "tests": 16,
+  "passed": 14,
+  "failed": 2,
+  "previous_T01_T04": "passed",
+  "production_and_original_test_hashes_unchanged": true,
+  "git_diff_check_exit_code": 0,
+  "artifact_sha256": {
+    "tests/test_e001_recheck.py": "1916c3d8744bda03cadd50a659b6651636dcefd6f6fcda8fcdb26fdba4f828c1",
+    "docs/experiments/E001/test_recheck_handoff.md": "b61278ecd0764264cf405b60ee5d6b77d12c49445fadf7704dcefe209cca4ece",
+    "docs/experiments/E001/test_recheck_evidence_20261118/format_check.log": "e4b7989b78d2a8a330b03b9996d2a4cde9c214cd3978d92530f07b180e59b27a",
+    "docs/experiments/E001/test_recheck_evidence_20261118/integration.log": "f7fc41af323a35f1b7d4189f309b770086bf6b81cd7e2b40c84b6983552e33a3",
+    "docs/experiments/E001/test_recheck_evidence_20261118/verification.log": "60dafd896842f37ca6b37962b63e7ccc127292c4f6efee5b3b8acd43e679942b"
+  }
+}
