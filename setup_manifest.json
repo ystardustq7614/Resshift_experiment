@@ -1,0 +1,213 @@
+{
+  "created_date": "2026-11-11",
+  "branch": "codex/weak-signal-diagnosis",
+  "base_commit": "9b12d496c1c58daff9ab27fdeea75aa6d0cf836a",
+  "source_workspace": "E:\\VS project\\261023_Yuqing_Resshift_expertiment",
+  "checkout": "sparse; code, configs, tests and visualization scripts only",
+  "code_files": [
+    {
+      "path": "das_dataset.py",
+      "sha256": "5a697b70a99ce173c9d0c05ecfaf5267922781f6d32964899227da2f6970329b"
+    },
+    {
+      "path": "environment.yml",
+      "sha256": "1b4ecd25f27d06ff8f0a315ddda66e39cedbbae0f5d56781f81a57dea78ec4a7"
+    },
+    {
+      "path": "evaluate_das.py",
+      "sha256": "e03abe5eeee935770c6e4535555dbd8318a24633034093f49be9c44c9ee2a2ad"
+    },
+    {
+      "path": "requirements-eval.txt",
+      "sha256": "d0f53bb62f53fefe7840629c053a94e56585b4944bc99af11842f31be6eb9680"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "1add0a4d90993ec66c696ffe937155b77be11c6a5a9cd91ff70b13e0e5e4cd00"
+    },
+    {
+      "path": "train_das.py",
+      "sha256": "a4c934f7b2c091feeeb21cbc629bf5dcef9f7d2d057a52633f075ef94f22ef4e"
+    },
+    {
+      "path": "__init__.py",
+      "sha256": "b6cec7e87b92d88279df8043d77104d035ea15d329b3b64a7133f3e093b4d519"
+    },
+    {
+      "path": "configs/das_swin.json",
+      "sha256": "fbc2c90c95290688b665444cd3d368a09a5f164c52b95c80e888ff035d7cb3e5"
+    },
+    {
+      "path": "models/basic_ops.py",
+      "sha256": "38257eb7516d5e37c59c1d98a2f7c2c462d6d3e32213634dc3800fbc24f9a66a"
+    },
+    {
+      "path": "models/fp16_util.py",
+      "sha256": "012a3711d6bdffb547ca7bdf3c0d01ba1e84c2f74ae28b8d94513d09caf82f7d"
+    },
+    {
+      "path": "models/gaussian_diffusion.py",
+      "sha256": "1c4f50b63f049fd77f65ca2d82e30e40314a79d359461bd2a5708737845861e5"
+    },
+    {
+      "path": "models/losses.py",
+      "sha256": "d68907bd868784d5fb9b0556337f6f3517d641626ecf57b2c8e7792c62eedca5"
+    },
+    {
+      "path": "models/resample.py",
+      "sha256": "791c12f1ad195dc02d0c970152f05b0e5ce053b35cb87b91d05e452158f3043e"
+    },
+    {
+      "path": "models/respace.py",
+      "sha256": "57b80aa74f39e922b69be2a047c6b53661866ca16070269301f1c71f8adacf6a"
+    },
+    {
+      "path": "models/script_util.py",
+      "sha256": "1e9afbfd4880e64e3da83894cc2d989d1cbd64c062554099a87eec9c18b937c1"
+    },
+    {
+      "path": "models/solvers.py",
+      "sha256": "a6e3ffad53d45ff7e2f4a68113f5969869177d9c8ee9f1a1b7acf38dc23a1f54"
+    },
+    {
+      "path": "models/swin_transformer.py",
+      "sha256": "928aa1e17a724a8776172b7fbccb869958cd1c7c7cb6eca887e0dab147545693"
+    },
+    {
+      "path": "models/unet.py",
+      "sha256": "5d7e1a3f8042bd67953e951c5f78a59cb3ce95851dbb130294564005d95e788a"
+    },
+    {
+      "path": "models/__init__.py",
+      "sha256": "87757d5f5083d36af9cb42374519b9d6aab73e5594fab98b05630a07c61a6b54"
+    },
+    {
+      "path": "tests/test_evaluate_das.py",
+      "sha256": "904a2059edc10e7c2307b639c0826ba91f31666cd311897ce60ef3ed155815d9"
+    },
+    {
+      "path": "tests/test_fk_spectrum.py",
+      "sha256": "a2ae9f9824599a4ab845b2c1caab8d2126be4152add1ef66ca5562627a72bb18"
+    },
+    {
+      "path": "tests/test_prediction_waveforms.py",
+      "sha256": "4a2d1bc3380df4f25f628aa3bcaccfedc173c25815a8439b189ccb7de75d9c9d"
+    },
+    {
+      "path": "tests/test_signal_decomposition.py",
+      "sha256": "af9c6aa330e9352f2c517295fd16e0b4d71228ce4be3fd352321e5410d7ad313"
+    },
+    {
+      "path": "visualization/scripts/plot_fk_spectrum.py",
+      "sha256": "ed0efa3f810e1aaf188d94dc26a10847819e100fb02bf7e7dada462a74c945a4"
+    },
+    {
+      "path": "visualization/scripts/plot_prediction_waveforms.py",
+      "sha256": "2cfeee3e7790877d44c05f960387339c06ffdbd8cd931a6ee430cfca3975a62b"
+    },
+    {
+      "path": "visualization/scripts/plot_selected_prediction_waveforms.py",
+      "sha256": "92d078953987a0c9c0cbff935ad83f376a26c5f2b714a02c4c4b294af1378fc1"
+    },
+    {
+      "path": "visualization/scripts/plot_signal_decomposition.py",
+      "sha256": "9b16705f36f15d7a11a13a0acc80e34960595f02688717eb06793601ec88e521"
+    },
+    {
+      "path": "visualization/scripts/visualize_das.py",
+      "sha256": "dea2b79d67fafe3199330c812687b1d9e7cd1d403135a7b1d94f2d2f0ef2f887"
+    }
+  ],
+  "dataset_files": [
+    {
+      "path": "DAS_Semisynthetic_Test/DAS_Semisynthetic_Test/dataset/train_x.npy",
+      "bytes": 251658368,
+      "sha256": "043d97bdf42c1173db26e72c85e78ddaa356ba3caee5279bf40fe131f36ea9c1",
+      "shape": [
+        240,
+        128,
+        4096
+      ],
+      "dtype": "float16"
+    },
+    {
+      "path": "DAS_Semisynthetic_Test/DAS_Semisynthetic_Test/dataset/train_y.npy",
+      "bytes": 251658368,
+      "sha256": "649d49bc86e61a85179858a6bb0b8faad8268853e77f75a41298d0f2ee6b041d",
+      "shape": [
+        240,
+        128,
+        4096
+      ],
+      "dtype": "float16"
+    },
+    {
+      "path": "DAS_Semisynthetic_Test/DAS_Semisynthetic_Test/dataset/val_x.npy",
+      "bytes": 37748864,
+      "sha256": "54e77d9c91ce464289b8cb0600d46c4ce3fa326c52b0cf1ca4c0889d5f95e917",
+      "shape": [
+        36,
+        128,
+        4096
+      ],
+      "dtype": "float16"
+    },
+    {
+      "path": "DAS_Semisynthetic_Test/DAS_Semisynthetic_Test/dataset/val_y.npy",
+      "bytes": 37748864,
+      "sha256": "8d6201fcbbe529ffeab4496807fc69b80469ff867388abbeec30d5ab17a127a6",
+      "shape": [
+        36,
+        128,
+        4096
+      ],
+      "dtype": "float16"
+    },
+    {
+      "path": "DAS_Semisynthetic_Test/DAS_Semisynthetic_Test/dataset/test_x.npy",
+      "bytes": 37748864,
+      "sha256": "a0a9711f709a527c95b1f4d02f64785bd4a5dd1ed2a45734ac1f1f95eca21121",
+      "shape": [
+        36,
+        128,
+        4096
+      ],
+      "dtype": "float16"
+    },
+    {
+      "path": "DAS_Semisynthetic_Test/DAS_Semisynthetic_Test/dataset/test_y.npy",
+      "bytes": 37748864,
+      "sha256": "26745a84e3ba72ed9ce608d2b421aea94ddd22782dbed2dd74e7185fd02f8913",
+      "shape": [
+        36,
+        128,
+        4096
+      ],
+      "dtype": "float16"
+    },
+    {
+      "path": "DAS_Semisynthetic_Test/DAS_Semisynthetic_Test/dataset/config.json",
+      "bytes": 1344,
+      "sha256": "c072bbebafdc5a59e93025650a7fc4bc216948ff14ba3d284e794bf252b9191a",
+      "source_branch": "test/dataset",
+      "line_endings": "CRLF restored to match original audit"
+    },
+    {
+      "path": "DAS_Semisynthetic_Test/DAS_Semisynthetic_Test/dataset/manifest.csv",
+      "bytes": 52896,
+      "sha256": "e611d2304c4645dc1cea25ee5cf2909eadae9da542b74157b167f81af76137db",
+      "source_branch": "test/dataset",
+      "line_endings": "CRLF restored to match original audit"
+    }
+  ],
+  "dataset_audit_branch": "test/dataset",
+  "checks": [
+    "source/destination SHA-256 equal",
+    "all 8 dataset files match original audit hashes",
+    "six finite float16 arrays and expected shapes",
+    "312 manifest rows and local indices",
+    "Python AST parse",
+    "no historical reports or plots"
+  ],
+  "model_checkpoint": "not present locally; required for inference"
+}
