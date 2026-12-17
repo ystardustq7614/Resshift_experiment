@@ -1,0 +1,38 @@
+/data2/user/zyq/miniconda3/envs/resshift-e004/lib/python3.10/site-packages/torch/functional.py:513: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3609.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+/data2/user/zyq/miniconda3/envs/resshift-e004/lib/python3.10/site-packages/torch/functional.py:513: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3609.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+/data2/user/zyq/miniconda3/envs/resshift-e004/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+/data2/user/zyq/miniconda3/envs/resshift-e004/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+Validation epoch 20: 288 observations, FP32, full 15-step sampling
+Validation epoch 20: {'num_samples': 288, 'relative_l2_mean_per_sample': 0.387739939747912, 'rmse_global': 0.07178685573063864, 'relative_l2_global': 0.3919696086769622} | best={'score': 0.387739939747912, 'epoch': 19, 'global_step': 600}
+Validation epoch 40: 288 observations, FP32, full 15-step sampling
+Validation epoch 40: {'num_samples': 288, 'relative_l2_mean_per_sample': 0.39448837703264955, 'rmse_global': 0.07357549281705224, 'relative_l2_global': 0.4017359004540711} | best={'score': 0.387739939747912, 'epoch': 19, 'global_step': 600}
+Validation epoch 60: 288 observations, FP32, full 15-step sampling
+Validation epoch 60: {'num_samples': 288, 'relative_l2_mean_per_sample': 0.3276401546550546, 'rmse_global': 0.0617137167650513, 'relative_l2_global': 0.3369683929487635} | best={'score': 0.3276401546550546, 'epoch': 59, 'global_step': 1800}
+Validation epoch 80: 288 observations, FP32, full 15-step sampling
+Validation epoch 80: {'num_samples': 288, 'relative_l2_mean_per_sample': 0.32415350208883426, 'rmse_global': 0.061515762888713015, 'relative_l2_global': 0.3358875278982653} | best={'score': 0.32415350208883426, 'epoch': 79, 'global_step': 2400}
+Validation epoch 100: 288 observations, FP32, full 15-step sampling
+Validation epoch 100: {'num_samples': 288, 'relative_l2_mean_per_sample': 0.32053220753379413, 'rmse_global': 0.06087299339424837, 'relative_l2_global': 0.33237788668817864} | best={'score': 0.32053220753379413, 'epoch': 99, 'global_step': 3000}
+Validation epoch 120: 288 observations, FP32, full 15-step sampling
+Validation epoch 120: {'num_samples': 288, 'relative_l2_mean_per_sample': 0.3169566462556335, 'rmse_global': 0.06052433545714572, 'relative_l2_global': 0.33047414938449965} | best={'score': 0.3169566462556335, 'epoch': 119, 'global_step': 3600}
+Validation epoch 140: 288 observations, FP32, full 15-step sampling
+Validation epoch 140: {'num_samples': 288, 'relative_l2_mean_per_sample': 0.30855670874805013, 'rmse_global': 0.05876976114897179, 'relative_l2_global': 0.32089384672365945} | best={'score': 0.30855670874805013, 'epoch': 139, 'global_step': 4200}
+Validation epoch 160: 288 observations, FP32, full 15-step sampling
+Validation epoch 160: {'num_samples': 288, 'relative_l2_mean_per_sample': 0.2880880320411288, 'rmse_global': 0.05519636627043424, 'relative_l2_global': 0.30138244483911053} | best={'score': 0.2880880320411288, 'epoch': 159, 'global_step': 4800}
+Validation epoch 180: 288 observations, FP32, full 15-step sampling
+Validation epoch 180: {'num_samples': 288, 'relative_l2_mean_per_sample': 0.2952550318955607, 'rmse_global': 0.056489283970001254, 'relative_l2_global': 0.3084420163942762} | best={'score': 0.2880880320411288, 'epoch': 159, 'global_step': 4800}
+Validation epoch 200: 288 observations, FP32, full 15-step sampling
+Validation epoch 200: {'num_samples': 288, 'relative_l2_mean_per_sample': 0.3019853588324868, 'rmse_global': 0.05774818691879365, 'relative_l2_global': 0.31531586107208154} | best={'score': 0.2880880320411288, 'epoch': 159, 'global_step': 4800}
+Validation epoch 220: 288 observations, FP32, full 15-step sampling
+Validation epoch 220: {'num_samples': 288, 'relative_l2_mean_per_sample': 0.2921318142804408, 'rmse_global': 0.05611613302599051, 'relative_l2_global': 0.30640454270898} | best={'score': 0.2880880320411288, 'epoch': 159, 'global_step': 4800}
+Validation epoch 240: 288 observations, FP32, full 15-step sampling
+Validation epoch 240: {'num_samples': 288, 'relative_l2_mean_per_sample': 0.2962135595714008, 'rmse_global': 0.05685935270219624, 'relative_l2_global': 0.3104626606287351} | best={'score': 0.2880880320411288, 'epoch': 159, 'global_step': 4800}
+Validation epoch 260: 288 observations, FP32, full 15-step sampling
+Validation epoch 260: {'num_samples': 288, 'relative_l2_mean_per_sample': 0.29386051537346314, 'rmse_global': 0.05649369359077735, 'relative_l2_global': 0.30846609374537937} | best={'score': 0.2880880320411288, 'epoch': 159, 'global_step': 4800}
+Validation epoch 280: 288 observations, FP32, full 15-step sampling
+Validation epoch 280: {'num_samples': 288, 'relative_l2_mean_per_sample': 0.2928689387953656, 'rmse_global': 0.05630193470809222, 'relative_l2_global': 0.3074190545145702} | best={'score': 0.2880880320411288, 'epoch': 159, 'global_step': 4800}
+Validation epoch 300: 288 observations, FP32, full 15-step sampling
+Validation epoch 300: {'num_samples': 288, 'relative_l2_mean_per_sample': 0.29051777077755214, 'rmse_global': 0.05585783449847029, 'relative_l2_global': 0.3049941846187214} | best={'score': 0.2880880320411288, 'epoch': 159, 'global_step': 4800}

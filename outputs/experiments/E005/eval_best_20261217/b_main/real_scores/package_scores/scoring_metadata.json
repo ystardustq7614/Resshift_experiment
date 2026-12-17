@@ -1,0 +1,11 @@
+{
+  "prediction_scale": "normalized",
+  "identity_and_context_validated": true,
+  "scientific_acceptance": "NOT_ASSESSED",
+  "definition": "Input-relative original-scale diagnostics, not clean truth. Frequency: channel demean, symmetric Tukey .10, unscaled rFFT inclusive bins on each continuous segment.",
+  "prediction_files_sha256": {
+    "event_predictions.npy": "957ed206b44a43713bffb6a00c85f89f6775adc376638574061e7c74b13fd680",
+    "background_predictions.npy": "c832128720d18867d47beedd7188d7c54410f1753bf9683ed56c2c5bae77620a",
+    "input_index.json": "76a12bfec0ad435d053e15e44bd12a8084df7f6e2bc1484268e47d50e55101ec"
+  }
+}

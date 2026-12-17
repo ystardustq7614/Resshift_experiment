@@ -1,0 +1,4632 @@
+{
+  "status": "completed",
+  "split": "test",
+  "num_samples": 576,
+  "checkpoint": "/data2/user/zyq/projects/Resshift-E005/outputs/experiments/E005/run_a_full/checkpoints/best.pt",
+  "checkpoint_sha256": "73a9af783d15cf9e9791d6205271c8404649198d7613254bc7bd856451952f32",
+  "evaluation_json": "/data2/user/zyq/projects/Resshift-E005/outputs/experiments/E005/eval_best_20261217/a_full/test/evaluation_results.json",
+  "evaluation_json_sha256": "b6d789af89c67f3dd4abf2183577425c2ab396dc67fdcfc3ab3276b37d044fab",
+  "inputs_sha256": "19b5978bfe91127b5a92e4d77cfef1f6bc0ee85ce063edf228e773abb1939bea",
+  "targets_sha256": "d737e48eb29039bca5e4f25632da39cbd4cab024d9a527c67ee1bc71ee04ba51",
+  "predictions_sha256": "b3c9424c76ef8c0d16c58cf100a810390f4c331392b52325b44d7159241a20fc",
+  "manifest_sha256": "db9cbf607724a0e646db78a7df1bff86a3faa76f33dcc0bf9065480161ab03b6",
+  "sha256sums_sha256": "d991e1663a1701055b37904124ea6c3c0f768a3b8f8249ec3393607a28db7561",
+  "scorer_sha256": "fa58b5619077658e871163fff0a05ccf172469f31b663e89e2525f27e08e30ba",
+  "metrics_py_sha256": "ebc5777798bad9ed8aac09f50e7c83384036f602cb8f5c003a9360ad533e6deb",
+  "family_metadata_sha256": "1ee114d49ae6c7321ba8596b23172a785ac9cb12e789f0bd3cdcc44312cc9234",
+  "manifest_verified": true,
+  "sha256sums_verified": true,
+  "package_scores_dir": "package_scores",
+  "verified_scores_jsonl": "verified_scores.jsonl",
+  "verified_scores_sha256": "cc71ac46ff56cf6707943382b06c216646074b9ce454a45e79354b563d1d3085",
+  "sample_mapping": [
+    {
+      "sample_index": 0,
+      "pair_id": "test_0000_snr-03",
+      "family_id": "test_0000",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": -3,
+      "normalization": 159.71670364379887
+    },
+    {
+      "sample_index": 1,
+      "pair_id": "test_0000_snr+00",
+      "family_id": "test_0000",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 0,
+      "normalization": 138.03667877197265
+    },
+    {
+      "sample_index": 2,
+      "pair_id": "test_0000_snr+03",
+      "family_id": "test_0000",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 3,
+      "normalization": 127.75545940399171
+    },
+    {
+      "sample_index": 3,
+      "pair_id": "test_0000_snr+06",
+      "family_id": "test_0000",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 6,
+      "normalization": 123.735799407959
+    },
+    {
+      "sample_index": 4,
+      "pair_id": "test_0000_snr+10",
+      "family_id": "test_0000",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 10,
+      "normalization": 120.73518676757816
+    },
+    {
+      "sample_index": 5,
+      "pair_id": "test_0000_snr+15",
+      "family_id": "test_0000",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 15,
+      "normalization": 119.72605815887464
+    },
+    {
+      "sample_index": 6,
+      "pair_id": "test_0001_snr-03",
+      "family_id": "test_0001",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": -3,
+      "normalization": 159.4491028594971
+    },
+    {
+      "sample_index": 7,
+      "pair_id": "test_0001_snr+00",
+      "family_id": "test_0001",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 0,
+      "normalization": 137.32815895080566
+    },
+    {
+      "sample_index": 8,
+      "pair_id": "test_0001_snr+03",
+      "family_id": "test_0001",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 3,
+      "normalization": 126.18181472778325
+    },
+    {
+      "sample_index": 9,
+      "pair_id": "test_0001_snr+06",
+      "family_id": "test_0001",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 6,
+      "normalization": 121.18156074523927
+    },
+    {
+      "sample_index": 10,
+      "pair_id": "test_0001_snr+10",
+      "family_id": "test_0001",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 10,
+      "normalization": 118.4844864273072
+    },
+    {
+      "sample_index": 11,
+      "pair_id": "test_0001_snr+15",
+      "family_id": "test_0001",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 15,
+      "normalization": 117.29175521850587
+    },
+    {
+      "sample_index": 12,
+      "pair_id": "test_0002_snr-03",
+      "family_id": "test_0002",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": -3,
+      "normalization": 159.0668938446045
+    },
+    {
+      "sample_index": 13,
+      "pair_id": "test_0002_snr+00",
+      "family_id": "test_0002",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 0,
+      "normalization": 137.0591925048829
+    },
+    {
+      "sample_index": 14,
+      "pair_id": "test_0002_snr+03",
+      "family_id": "test_0002",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 3,
+      "normalization": 126.02149326324464
+    },
+    {
+      "sample_index": 15,
+      "pair_id": "test_0002_snr+06",
+      "family_id": "test_0002",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 6,
+      "normalization": 121.53244312286378
+    },
+    {
+      "sample_index": 16,
+      "pair_id": "test_0002_snr+10",
+      "family_id": "test_0002",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 10,
+      "normalization": 118.84167415618899
+    },
+    {
+      "sample_index": 17,
+      "pair_id": "test_0002_snr+15",
+      "family_id": "test_0002",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 15,
+      "normalization": 117.9530262374878
+    },
+    {
+      "sample_index": 18,
+      "pair_id": "test_0003_snr-03",
+      "family_id": "test_0003",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": -3,
+      "normalization": 150.50973022460937
+    },
+    {
+      "sample_index": 19,
+      "pair_id": "test_0003_snr+00",
+      "family_id": "test_0003",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 0,
+      "normalization": 128.19777565002445
+    },
+    {
+      "sample_index": 20,
+      "pair_id": "test_0003_snr+03",
+      "family_id": "test_0003",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 3,
+      "normalization": 117.85195522308351
+    },
+    {
+      "sample_index": 21,
+      "pair_id": "test_0003_snr+06",
+      "family_id": "test_0003",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 6,
+      "normalization": 114.17437717437744
+    },
+    {
+      "sample_index": 22,
+      "pair_id": "test_0003_snr+10",
+      "family_id": "test_0003",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 10,
+      "normalization": 112.73129966735846
+    },
+    {
+      "sample_index": 23,
+      "pair_id": "test_0003_snr+15",
+      "family_id": "test_0003",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 15,
+      "normalization": 112.18817535400393
+    },
+    {
+      "sample_index": 24,
+      "pair_id": "test_0004_snr-03",
+      "family_id": "test_0004",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": -3,
+      "normalization": 156.42353706359864
+    },
+    {
+      "sample_index": 25,
+      "pair_id": "test_0004_snr+00",
+      "family_id": "test_0004",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 0,
+      "normalization": 130.30192031860355
+    },
+    {
+      "sample_index": 26,
+      "pair_id": "test_0004_snr+03",
+      "family_id": "test_0004",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 3,
+      "normalization": 117.40370178222659
+    },
+    {
+      "sample_index": 27,
+      "pair_id": "test_0004_snr+06",
+      "family_id": "test_0004",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 6,
+      "normalization": 112.02422832489015
+    },
+    {
+      "sample_index": 28,
+      "pair_id": "test_0004_snr+10",
+      "family_id": "test_0004",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 10,
+      "normalization": 108.75165874481203
+    },
+    {
+      "sample_index": 29,
+      "pair_id": "test_0004_snr+15",
+      "family_id": "test_0004",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 15,
+      "normalization": 107.22061267852784
+    },
+    {
+      "sample_index": 30,
+      "pair_id": "test_0005_snr-03",
+      "family_id": "test_0005",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": -3,
+      "normalization": 159.1923305511475
+    },
+    {
+      "sample_index": 31,
+      "pair_id": "test_0005_snr+00",
+      "family_id": "test_0005",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 0,
+      "normalization": 137.1622777557373
+    },
+    {
+      "sample_index": 32,
+      "pair_id": "test_0005_snr+03",
+      "family_id": "test_0005",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 3,
+      "normalization": 126.56972167968753
+    },
+    {
+      "sample_index": 33,
+      "pair_id": "test_0005_snr+06",
+      "family_id": "test_0005",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 6,
+      "normalization": 122.16075298309327
+    },
+    {
+      "sample_index": 34,
+      "pair_id": "test_0005_snr+10",
+      "family_id": "test_0005",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 10,
+      "normalization": 119.56236751556398
+    },
+    {
+      "sample_index": 35,
+      "pair_id": "test_0005_snr+15",
+      "family_id": "test_0005",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 15,
+      "normalization": 118.53347381591797
+    },
+    {
+      "sample_index": 36,
+      "pair_id": "test_0006_snr-03",
+      "family_id": "test_0006",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": -3,
+      "normalization": 157.75312629699715
+    },
+    {
+      "sample_index": 37,
+      "pair_id": "test_0006_snr+00",
+      "family_id": "test_0006",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 0,
+      "normalization": 136.0537873840332
+    },
+    {
+      "sample_index": 38,
+      "pair_id": "test_0006_snr+03",
+      "family_id": "test_0006",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 3,
+      "normalization": 125.19130565643313
+    },
+    {
+      "sample_index": 39,
+      "pair_id": "test_0006_snr+06",
+      "family_id": "test_0006",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 6,
+      "normalization": 120.5391035461426
+    },
+    {
+      "sample_index": 40,
+      "pair_id": "test_0006_snr+10",
+      "family_id": "test_0006",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 10,
+      "normalization": 117.78737186431887
+    },
+    {
+      "sample_index": 41,
+      "pair_id": "test_0006_snr+15",
+      "family_id": "test_0006",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 15,
+      "normalization": 116.86247406005859
+    },
+    {
+      "sample_index": 42,
+      "pair_id": "test_0007_snr-03",
+      "family_id": "test_0007",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": -3,
+      "normalization": 143.10320823669443
+    },
+    {
+      "sample_index": 43,
+      "pair_id": "test_0007_snr+00",
+      "family_id": "test_0007",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 0,
+      "normalization": 120.78154808044435
+    },
+    {
+      "sample_index": 44,
+      "pair_id": "test_0007_snr+03",
+      "family_id": "test_0007",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 3,
+      "normalization": 109.53614521026617
+    },
+    {
+      "sample_index": 45,
+      "pair_id": "test_0007_snr+06",
+      "family_id": "test_0007",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 6,
+      "normalization": 105.54819732666019
+    },
+    {
+      "sample_index": 46,
+      "pair_id": "test_0007_snr+10",
+      "family_id": "test_0007",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 10,
+      "normalization": 103.97730995178223
+    },
+    {
+      "sample_index": 47,
+      "pair_id": "test_0007_snr+15",
+      "family_id": "test_0007",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 15,
+      "normalization": 103.43338710784921
+    },
+    {
+      "sample_index": 48,
+      "pair_id": "test_0008_snr-03",
+      "family_id": "test_0008",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": -3,
+      "normalization": 151.8851969909668
+    },
+    {
+      "sample_index": 49,
+      "pair_id": "test_0008_snr+00",
+      "family_id": "test_0008",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 0,
+      "normalization": 127.8499510955811
+    },
+    {
+      "sample_index": 50,
+      "pair_id": "test_0008_snr+03",
+      "family_id": "test_0008",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 3,
+      "normalization": 116.75742088317871
+    },
+    {
+      "sample_index": 51,
+      "pair_id": "test_0008_snr+06",
+      "family_id": "test_0008",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 6,
+      "normalization": 112.02995746612552
+    },
+    {
+      "sample_index": 52,
+      "pair_id": "test_0008_snr+10",
+      "family_id": "test_0008",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 10,
+      "normalization": 109.41714717864998
+    },
+    {
+      "sample_index": 53,
+      "pair_id": "test_0008_snr+15",
+      "family_id": "test_0008",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 15,
+      "normalization": 108.63533523559575
+    },
+    {
+      "sample_index": 54,
+      "pair_id": "test_0009_snr-03",
+      "family_id": "test_0009",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": -3,
+      "normalization": 142.83980094909668
+    },
+    {
+      "sample_index": 55,
+      "pair_id": "test_0009_snr+00",
+      "family_id": "test_0009",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 0,
+      "normalization": 118.61657890319825
+    },
+    {
+      "sample_index": 56,
+      "pair_id": "test_0009_snr+03",
+      "family_id": "test_0009",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 3,
+      "normalization": 106.61586242675781
+    },
+    {
+      "sample_index": 57,
+      "pair_id": "test_0009_snr+06",
+      "family_id": "test_0009",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 6,
+      "normalization": 101.29841484069826
+    },
+    {
+      "sample_index": 58,
+      "pair_id": "test_0009_snr+10",
+      "family_id": "test_0009",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 10,
+      "normalization": 99.28549373626713
+    },
+    {
+      "sample_index": 59,
+      "pair_id": "test_0009_snr+15",
+      "family_id": "test_0009",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 15,
+      "normalization": 98.35010951995856
+    },
+    {
+      "sample_index": 60,
+      "pair_id": "test_0010_snr-03",
+      "family_id": "test_0010",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": -3,
+      "normalization": 147.37314659118653
+    },
+    {
+      "sample_index": 61,
+      "pair_id": "test_0010_snr+00",
+      "family_id": "test_0010",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 0,
+      "normalization": 124.83270156860354
+    },
+    {
+      "sample_index": 62,
+      "pair_id": "test_0010_snr+03",
+      "family_id": "test_0010",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 3,
+      "normalization": 113.70639209747316
+    },
+    {
+      "sample_index": 63,
+      "pair_id": "test_0010_snr+06",
+      "family_id": "test_0010",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 6,
+      "normalization": 108.96582378387455
+    },
+    {
+      "sample_index": 64,
+      "pair_id": "test_0010_snr+10",
+      "family_id": "test_0010",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 10,
+      "normalization": 107.0667322921753
+    },
+    {
+      "sample_index": 65,
+      "pair_id": "test_0010_snr+15",
+      "family_id": "test_0010",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 15,
+      "normalization": 106.16448196411135
+    },
+    {
+      "sample_index": 66,
+      "pair_id": "test_0011_snr-03",
+      "family_id": "test_0011",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": -3,
+      "normalization": 151.56846832275394
+    },
+    {
+      "sample_index": 67,
+      "pair_id": "test_0011_snr+00",
+      "family_id": "test_0011",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 0,
+      "normalization": 125.82179271697999
+    },
+    {
+      "sample_index": 68,
+      "pair_id": "test_0011_snr+03",
+      "family_id": "test_0011",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 3,
+      "normalization": 112.93560123443605
+    },
+    {
+      "sample_index": 69,
+      "pair_id": "test_0011_snr+06",
+      "family_id": "test_0011",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 6,
+      "normalization": 107.28523517608643
+    },
+    {
+      "sample_index": 70,
+      "pair_id": "test_0011_snr+10",
+      "family_id": "test_0011",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 10,
+      "normalization": 104.74637458801271
+    },
+    {
+      "sample_index": 71,
+      "pair_id": "test_0011_snr+15",
+      "family_id": "test_0011",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 15,
+      "normalization": 104.03418331146243
+    },
+    {
+      "sample_index": 72,
+      "pair_id": "test_0012_snr-03",
+      "family_id": "test_0012",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": -3,
+      "normalization": 159.81411682128908
+    },
+    {
+      "sample_index": 73,
+      "pair_id": "test_0012_snr+00",
+      "family_id": "test_0012",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 0,
+      "normalization": 134.2353035736084
+    },
+    {
+      "sample_index": 74,
+      "pair_id": "test_0012_snr+03",
+      "family_id": "test_0012",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 3,
+      "normalization": 122.17262233734131
+    },
+    {
+      "sample_index": 75,
+      "pair_id": "test_0012_snr+06",
+      "family_id": "test_0012",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 6,
+      "normalization": 116.00743293762208
+    },
+    {
+      "sample_index": 76,
+      "pair_id": "test_0012_snr+10",
+      "family_id": "test_0012",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 10,
+      "normalization": 112.72142852783205
+    },
+    {
+      "sample_index": 77,
+      "pair_id": "test_0012_snr+15",
+      "family_id": "test_0012",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 15,
+      "normalization": 111.47921150207522
+    },
+    {
+      "sample_index": 78,
+      "pair_id": "test_0013_snr-03",
+      "family_id": "test_0013",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": -3,
+      "normalization": 161.65960304260255
+    },
+    {
+      "sample_index": 79,
+      "pair_id": "test_0013_snr+00",
+      "family_id": "test_0013",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 0,
+      "normalization": 139.4810957336426
+    },
+    {
+      "sample_index": 80,
+      "pair_id": "test_0013_snr+03",
+      "family_id": "test_0013",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 3,
+      "normalization": 128.8350495147706
+    },
+    {
+      "sample_index": 81,
+      "pair_id": "test_0013_snr+06",
+      "family_id": "test_0013",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 6,
+      "normalization": 123.94370895385745
+    },
+    {
+      "sample_index": 82,
+      "pair_id": "test_0013_snr+10",
+      "family_id": "test_0013",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 10,
+      "normalization": 121.74097000122073
+    },
+    {
+      "sample_index": 83,
+      "pair_id": "test_0013_snr+15",
+      "family_id": "test_0013",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 15,
+      "normalization": 120.18643043518068
+    },
+    {
+      "sample_index": 84,
+      "pair_id": "test_0014_snr-03",
+      "family_id": "test_0014",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": -3,
+      "normalization": 146.80891975402832
+    },
+    {
+      "sample_index": 85,
+      "pair_id": "test_0014_snr+00",
+      "family_id": "test_0014",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 0,
+      "normalization": 124.52775646209717
+    },
+    {
+      "sample_index": 86,
+      "pair_id": "test_0014_snr+03",
+      "family_id": "test_0014",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 3,
+      "normalization": 113.47265731811531
+    },
+    {
+      "sample_index": 87,
+      "pair_id": "test_0014_snr+06",
+      "family_id": "test_0014",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 6,
+      "normalization": 108.89474025726324
+    },
+    {
+      "sample_index": 88,
+      "pair_id": "test_0014_snr+10",
+      "family_id": "test_0014",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 10,
+      "normalization": 106.92133174896244
+    },
+    {
+      "sample_index": 89,
+      "pair_id": "test_0014_snr+15",
+      "family_id": "test_0014",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 15,
+      "normalization": 106.22599185943608
+    },
+    {
+      "sample_index": 90,
+      "pair_id": "test_0015_snr-03",
+      "family_id": "test_0015",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": -3,
+      "normalization": 144.46888175964364
+    },
+    {
+      "sample_index": 91,
+      "pair_id": "test_0015_snr+00",
+      "family_id": "test_0015",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 0,
+      "normalization": 121.71963695526127
+    },
+    {
+      "sample_index": 92,
+      "pair_id": "test_0015_snr+03",
+      "family_id": "test_0015",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 3,
+      "normalization": 110.9061520767212
+    },
+    {
+      "sample_index": 93,
+      "pair_id": "test_0015_snr+06",
+      "family_id": "test_0015",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 6,
+      "normalization": 106.88968318939214
+    },
+    {
+      "sample_index": 94,
+      "pair_id": "test_0015_snr+10",
+      "family_id": "test_0015",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 10,
+      "normalization": 105.03605278015141
+    },
+    {
+      "sample_index": 95,
+      "pair_id": "test_0015_snr+15",
+      "family_id": "test_0015",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 15,
+      "normalization": 104.28517810821546
+    },
+    {
+      "sample_index": 96,
+      "pair_id": "test_0016_snr-03",
+      "family_id": "test_0016",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": -3,
+      "normalization": 158.9245618438721
+    },
+    {
+      "sample_index": 97,
+      "pair_id": "test_0016_snr+00",
+      "family_id": "test_0016",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 0,
+      "normalization": 136.85036766052247
+    },
+    {
+      "sample_index": 98,
+      "pair_id": "test_0016_snr+03",
+      "family_id": "test_0016",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 3,
+      "normalization": 126.72689296722423
+    },
+    {
+      "sample_index": 99,
+      "pair_id": "test_0016_snr+06",
+      "family_id": "test_0016",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 6,
+      "normalization": 121.70020381927493
+    },
+    {
+      "sample_index": 100,
+      "pair_id": "test_0016_snr+10",
+      "family_id": "test_0016",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 10,
+      "normalization": 118.76250804901125
+    },
+    {
+      "sample_index": 101,
+      "pair_id": "test_0016_snr+15",
+      "family_id": "test_0016",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 15,
+      "normalization": 117.7209415817261
+    },
+    {
+      "sample_index": 102,
+      "pair_id": "test_0017_snr-03",
+      "family_id": "test_0017",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": -3,
+      "normalization": 156.0807727050782
+    },
+    {
+      "sample_index": 103,
+      "pair_id": "test_0017_snr+00",
+      "family_id": "test_0017",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 0,
+      "normalization": 131.40173652648926
+    },
+    {
+      "sample_index": 104,
+      "pair_id": "test_0017_snr+03",
+      "family_id": "test_0017",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 3,
+      "normalization": 119.07344684600834
+    },
+    {
+      "sample_index": 105,
+      "pair_id": "test_0017_snr+06",
+      "family_id": "test_0017",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 6,
+      "normalization": 113.37722579956055
+    },
+    {
+      "sample_index": 106,
+      "pair_id": "test_0017_snr+10",
+      "family_id": "test_0017",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 10,
+      "normalization": 110.98239158630373
+    },
+    {
+      "sample_index": 107,
+      "pair_id": "test_0017_snr+15",
+      "family_id": "test_0017",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 15,
+      "normalization": 110.2390064239502
+    },
+    {
+      "sample_index": 108,
+      "pair_id": "test_0018_snr-03",
+      "family_id": "test_0018",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": -3,
+      "normalization": 152.79377922058106
+    },
+    {
+      "sample_index": 109,
+      "pair_id": "test_0018_snr+00",
+      "family_id": "test_0018",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 0,
+      "normalization": 128.47399131774904
+    },
+    {
+      "sample_index": 110,
+      "pair_id": "test_0018_snr+03",
+      "family_id": "test_0018",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 3,
+      "normalization": 116.79146480560303
+    },
+    {
+      "sample_index": 111,
+      "pair_id": "test_0018_snr+06",
+      "family_id": "test_0018",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 6,
+      "normalization": 111.25709941864015
+    },
+    {
+      "sample_index": 112,
+      "pair_id": "test_0018_snr+10",
+      "family_id": "test_0018",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 10,
+      "normalization": 108.58677364349369
+    },
+    {
+      "sample_index": 113,
+      "pair_id": "test_0018_snr+15",
+      "family_id": "test_0018",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 15,
+      "normalization": 107.4792430877686
+    },
+    {
+      "sample_index": 114,
+      "pair_id": "test_0019_snr-03",
+      "family_id": "test_0019",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": -3,
+      "normalization": 154.81582794189458
+    },
+    {
+      "sample_index": 115,
+      "pair_id": "test_0019_snr+00",
+      "family_id": "test_0019",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 0,
+      "normalization": 131.4204525756836
+    },
+    {
+      "sample_index": 116,
+      "pair_id": "test_0019_snr+03",
+      "family_id": "test_0019",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 3,
+      "normalization": 120.16608402252197
+    },
+    {
+      "sample_index": 117,
+      "pair_id": "test_0019_snr+06",
+      "family_id": "test_0019",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 6,
+      "normalization": 115.24126636505129
+    },
+    {
+      "sample_index": 118,
+      "pair_id": "test_0019_snr+10",
+      "family_id": "test_0019",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 10,
+      "normalization": 112.47945629119877
+    },
+    {
+      "sample_index": 119,
+      "pair_id": "test_0019_snr+15",
+      "family_id": "test_0019",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 15,
+      "normalization": 111.75241207122805
+    },
+    {
+      "sample_index": 120,
+      "pair_id": "test_0020_snr-03",
+      "family_id": "test_0020",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": -3,
+      "normalization": 146.35797592163087
+    },
+    {
+      "sample_index": 121,
+      "pair_id": "test_0020_snr+00",
+      "family_id": "test_0020",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 0,
+      "normalization": 124.2727436447144
+    },
+    {
+      "sample_index": 122,
+      "pair_id": "test_0020_snr+03",
+      "family_id": "test_0020",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 3,
+      "normalization": 113.6375801086426
+    },
+    {
+      "sample_index": 123,
+      "pair_id": "test_0020_snr+06",
+      "family_id": "test_0020",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 6,
+      "normalization": 109.31063838958747
+    },
+    {
+      "sample_index": 124,
+      "pair_id": "test_0020_snr+10",
+      "family_id": "test_0020",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 10,
+      "normalization": 107.6261823654175
+    },
+    {
+      "sample_index": 125,
+      "pair_id": "test_0020_snr+15",
+      "family_id": "test_0020",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 15,
+      "normalization": 107.00162467956542
+    },
+    {
+      "sample_index": 126,
+      "pair_id": "test_0021_snr-03",
+      "family_id": "test_0021",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": -3,
+      "normalization": 157.86226348876954
+    },
+    {
+      "sample_index": 127,
+      "pair_id": "test_0021_snr+00",
+      "family_id": "test_0021",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 0,
+      "normalization": 135.4522719573975
+    },
+    {
+      "sample_index": 128,
+      "pair_id": "test_0021_snr+03",
+      "family_id": "test_0021",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 3,
+      "normalization": 124.45354209899904
+    },
+    {
+      "sample_index": 129,
+      "pair_id": "test_0021_snr+06",
+      "family_id": "test_0021",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 6,
+      "normalization": 119.562610282898
+    },
+    {
+      "sample_index": 130,
+      "pair_id": "test_0021_snr+10",
+      "family_id": "test_0021",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 10,
+      "normalization": 116.77222667694099
+    },
+    {
+      "sample_index": 131,
+      "pair_id": "test_0021_snr+15",
+      "family_id": "test_0021",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 15,
+      "normalization": 115.56303634643557
+    },
+    {
+      "sample_index": 132,
+      "pair_id": "test_0022_snr-03",
+      "family_id": "test_0022",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": -3,
+      "normalization": 158.62230751037603
+    },
+    {
+      "sample_index": 133,
+      "pair_id": "test_0022_snr+00",
+      "family_id": "test_0022",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 0,
+      "normalization": 137.03777336120606
+    },
+    {
+      "sample_index": 134,
+      "pair_id": "test_0022_snr+03",
+      "family_id": "test_0022",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 3,
+      "normalization": 126.73096580505373
+    },
+    {
+      "sample_index": 135,
+      "pair_id": "test_0022_snr+06",
+      "family_id": "test_0022",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 6,
+      "normalization": 122.24457851409913
+    },
+    {
+      "sample_index": 136,
+      "pair_id": "test_0022_snr+10",
+      "family_id": "test_0022",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 10,
+      "normalization": 119.60225479125981
+    },
+    {
+      "sample_index": 137,
+      "pair_id": "test_0022_snr+15",
+      "family_id": "test_0022",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 15,
+      "normalization": 118.6380704116822
+    },
+    {
+      "sample_index": 138,
+      "pair_id": "test_0023_snr-03",
+      "family_id": "test_0023",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": -3,
+      "normalization": 165.02465583801273
+    },
+    {
+      "sample_index": 139,
+      "pair_id": "test_0023_snr+00",
+      "family_id": "test_0023",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 0,
+      "normalization": 143.83464363098145
+    },
+    {
+      "sample_index": 140,
+      "pair_id": "test_0023_snr+03",
+      "family_id": "test_0023",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 3,
+      "normalization": 134.20518501281742
+    },
+    {
+      "sample_index": 141,
+      "pair_id": "test_0023_snr+06",
+      "family_id": "test_0023",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 6,
+      "normalization": 129.47229629516605
+    },
+    {
+      "sample_index": 142,
+      "pair_id": "test_0023_snr+10",
+      "family_id": "test_0023",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 10,
+      "normalization": 126.83204128265386
+    },
+    {
+      "sample_index": 143,
+      "pair_id": "test_0023_snr+15",
+      "family_id": "test_0023",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 15,
+      "normalization": 125.84424285888672
+    },
+    {
+      "sample_index": 144,
+      "pair_id": "test_0024_snr-03",
+      "family_id": "test_0024",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": -3,
+      "normalization": 146.58903007507328
+    },
+    {
+      "sample_index": 145,
+      "pair_id": "test_0024_snr+00",
+      "family_id": "test_0024",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 0,
+      "normalization": 123.85118221282961
+    },
+    {
+      "sample_index": 146,
+      "pair_id": "test_0024_snr+03",
+      "family_id": "test_0024",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 3,
+      "normalization": 112.52018718719485
+    },
+    {
+      "sample_index": 147,
+      "pair_id": "test_0024_snr+06",
+      "family_id": "test_0024",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 6,
+      "normalization": 108.16429405212409
+    },
+    {
+      "sample_index": 148,
+      "pair_id": "test_0024_snr+10",
+      "family_id": "test_0024",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 10,
+      "normalization": 106.63267765045167
+    },
+    {
+      "sample_index": 149,
+      "pair_id": "test_0024_snr+15",
+      "family_id": "test_0024",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 15,
+      "normalization": 105.9268299484253
+    },
+    {
+      "sample_index": 150,
+      "pair_id": "test_0025_snr-03",
+      "family_id": "test_0025",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": -3,
+      "normalization": 153.30631462097168
+    },
+    {
+      "sample_index": 151,
+      "pair_id": "test_0025_snr+00",
+      "family_id": "test_0025",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 0,
+      "normalization": 129.047371673584
+    },
+    {
+      "sample_index": 152,
+      "pair_id": "test_0025_snr+03",
+      "family_id": "test_0025",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 3,
+      "normalization": 117.12678215026858
+    },
+    {
+      "sample_index": 153,
+      "pair_id": "test_0025_snr+06",
+      "family_id": "test_0025",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 6,
+      "normalization": 111.8307458114624
+    },
+    {
+      "sample_index": 154,
+      "pair_id": "test_0025_snr+10",
+      "family_id": "test_0025",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 10,
+      "normalization": 109.09730926513673
+    },
+    {
+      "sample_index": 155,
+      "pair_id": "test_0025_snr+15",
+      "family_id": "test_0025",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 15,
+      "normalization": 108.16732765197754
+    },
+    {
+      "sample_index": 156,
+      "pair_id": "test_0026_snr-03",
+      "family_id": "test_0026",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": -3,
+      "normalization": 155.07170478820805
+    },
+    {
+      "sample_index": 157,
+      "pair_id": "test_0026_snr+00",
+      "family_id": "test_0026",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 0,
+      "normalization": 131.897991256714
+    },
+    {
+      "sample_index": 158,
+      "pair_id": "test_0026_snr+03",
+      "family_id": "test_0026",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 3,
+      "normalization": 121.51639179229738
+    },
+    {
+      "sample_index": 159,
+      "pair_id": "test_0026_snr+06",
+      "family_id": "test_0026",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 6,
+      "normalization": 117.32784122467044
+    },
+    {
+      "sample_index": 160,
+      "pair_id": "test_0026_snr+10",
+      "family_id": "test_0026",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 10,
+      "normalization": 115.51898738861084
+    },
+    {
+      "sample_index": 161,
+      "pair_id": "test_0026_snr+15",
+      "family_id": "test_0026",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 15,
+      "normalization": 114.87009490966798
+    },
+    {
+      "sample_index": 162,
+      "pair_id": "test_0027_snr-03",
+      "family_id": "test_0027",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": -3,
+      "normalization": 154.1564804840088
+    },
+    {
+      "sample_index": 163,
+      "pair_id": "test_0027_snr+00",
+      "family_id": "test_0027",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 0,
+      "normalization": 128.65205703735353
+    },
+    {
+      "sample_index": 164,
+      "pair_id": "test_0027_snr+03",
+      "family_id": "test_0027",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 3,
+      "normalization": 116.0608807754517
+    },
+    {
+      "sample_index": 165,
+      "pair_id": "test_0027_snr+06",
+      "family_id": "test_0027",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 6,
+      "normalization": 110.65454288482667
+    },
+    {
+      "sample_index": 166,
+      "pair_id": "test_0027_snr+10",
+      "family_id": "test_0027",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 10,
+      "normalization": 107.885108833313
+    },
+    {
+      "sample_index": 167,
+      "pair_id": "test_0027_snr+15",
+      "family_id": "test_0027",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 15,
+      "normalization": 106.74081584930421
+    },
+    {
+      "sample_index": 168,
+      "pair_id": "test_0028_snr-03",
+      "family_id": "test_0028",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": -3,
+      "normalization": 151.1276715087891
+    },
+    {
+      "sample_index": 169,
+      "pair_id": "test_0028_snr+00",
+      "family_id": "test_0028",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 0,
+      "normalization": 127.1561674118042
+    },
+    {
+      "sample_index": 170,
+      "pair_id": "test_0028_snr+03",
+      "family_id": "test_0028",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 3,
+      "normalization": 114.7501039886475
+    },
+    {
+      "sample_index": 171,
+      "pair_id": "test_0028_snr+06",
+      "family_id": "test_0028",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 6,
+      "normalization": 109.3128511428833
+    },
+    {
+      "sample_index": 172,
+      "pair_id": "test_0028_snr+10",
+      "family_id": "test_0028",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 10,
+      "normalization": 107.08351387023933
+    },
+    {
+      "sample_index": 173,
+      "pair_id": "test_0028_snr+15",
+      "family_id": "test_0028",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 15,
+      "normalization": 106.52777183532719
+    },
+    {
+      "sample_index": 174,
+      "pair_id": "test_0029_snr-03",
+      "family_id": "test_0029",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": -3,
+      "normalization": 159.3719806671143
+    },
+    {
+      "sample_index": 175,
+      "pair_id": "test_0029_snr+00",
+      "family_id": "test_0029",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 0,
+      "normalization": 137.6570265197754
+    },
+    {
+      "sample_index": 176,
+      "pair_id": "test_0029_snr+03",
+      "family_id": "test_0029",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 3,
+      "normalization": 127.54823089599614
+    },
+    {
+      "sample_index": 177,
+      "pair_id": "test_0029_snr+06",
+      "family_id": "test_0029",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 6,
+      "normalization": 123.40890083312989
+    },
+    {
+      "sample_index": 178,
+      "pair_id": "test_0029_snr+10",
+      "family_id": "test_0029",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 10,
+      "normalization": 121.07038539886477
+    },
+    {
+      "sample_index": 179,
+      "pair_id": "test_0029_snr+15",
+      "family_id": "test_0029",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 15,
+      "normalization": 119.89859584808352
+    },
+    {
+      "sample_index": 180,
+      "pair_id": "test_0030_snr-03",
+      "family_id": "test_0030",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": -3,
+      "normalization": 158.88632995605474
+    },
+    {
+      "sample_index": 181,
+      "pair_id": "test_0030_snr+00",
+      "family_id": "test_0030",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 0,
+      "normalization": 133.4137889099122
+    },
+    {
+      "sample_index": 182,
+      "pair_id": "test_0030_snr+03",
+      "family_id": "test_0030",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 3,
+      "normalization": 120.49199466705322
+    },
+    {
+      "sample_index": 183,
+      "pair_id": "test_0030_snr+06",
+      "family_id": "test_0030",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 6,
+      "normalization": 114.95260650634768
+    },
+    {
+      "sample_index": 184,
+      "pair_id": "test_0030_snr+10",
+      "family_id": "test_0030",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 10,
+      "normalization": 112.25213153839115
+    },
+    {
+      "sample_index": 185,
+      "pair_id": "test_0030_snr+15",
+      "family_id": "test_0030",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 15,
+      "normalization": 111.0626131439209
+    },
+    {
+      "sample_index": 186,
+      "pair_id": "test_0031_snr-03",
+      "family_id": "test_0031",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": -3,
+      "normalization": 158.1229772949219
+    },
+    {
+      "sample_index": 187,
+      "pair_id": "test_0031_snr+00",
+      "family_id": "test_0031",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 0,
+      "normalization": 132.016203994751
+    },
+    {
+      "sample_index": 188,
+      "pair_id": "test_0031_snr+03",
+      "family_id": "test_0031",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 3,
+      "normalization": 118.53057998657226
+    },
+    {
+      "sample_index": 189,
+      "pair_id": "test_0031_snr+06",
+      "family_id": "test_0031",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 6,
+      "normalization": 112.78047466278078
+    },
+    {
+      "sample_index": 190,
+      "pair_id": "test_0031_snr+10",
+      "family_id": "test_0031",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 10,
+      "normalization": 109.72911460876473
+    },
+    {
+      "sample_index": 191,
+      "pair_id": "test_0031_snr+15",
+      "family_id": "test_0031",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 15,
+      "normalization": 108.68260051727297
+    },
+    {
+      "sample_index": 192,
+      "pair_id": "test_0032_snr-03",
+      "family_id": "test_0032",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": -3,
+      "normalization": 146.3520854187012
+    },
+    {
+      "sample_index": 193,
+      "pair_id": "test_0032_snr+00",
+      "family_id": "test_0032",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 0,
+      "normalization": 123.08625816345214
+    },
+    {
+      "sample_index": 194,
+      "pair_id": "test_0032_snr+03",
+      "family_id": "test_0032",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 3,
+      "normalization": 112.84290603637697
+    },
+    {
+      "sample_index": 195,
+      "pair_id": "test_0032_snr+06",
+      "family_id": "test_0032",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 6,
+      "normalization": 108.60835403442384
+    },
+    {
+      "sample_index": 196,
+      "pair_id": "test_0032_snr+10",
+      "family_id": "test_0032",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 10,
+      "normalization": 107.48387638092056
+    },
+    {
+      "sample_index": 197,
+      "pair_id": "test_0032_snr+15",
+      "family_id": "test_0032",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 15,
+      "normalization": 106.90551815032961
+    },
+    {
+      "sample_index": 198,
+      "pair_id": "test_0033_snr-03",
+      "family_id": "test_0033",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": -3,
+      "normalization": 142.41749938964844
+    },
+    {
+      "sample_index": 199,
+      "pair_id": "test_0033_snr+00",
+      "family_id": "test_0033",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 0,
+      "normalization": 118.97030269622803
+    },
+    {
+      "sample_index": 200,
+      "pair_id": "test_0033_snr+03",
+      "family_id": "test_0033",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 3,
+      "normalization": 107.85987388610842
+    },
+    {
+      "sample_index": 201,
+      "pair_id": "test_0033_snr+06",
+      "family_id": "test_0033",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 6,
+      "normalization": 103.41696960449224
+    },
+    {
+      "sample_index": 202,
+      "pair_id": "test_0033_snr+10",
+      "family_id": "test_0033",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 10,
+      "normalization": 101.48560592651367
+    },
+    {
+      "sample_index": 203,
+      "pair_id": "test_0033_snr+15",
+      "family_id": "test_0033",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 15,
+      "normalization": 100.52344764709476
+    },
+    {
+      "sample_index": 204,
+      "pair_id": "test_0034_snr-03",
+      "family_id": "test_0034",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": -3,
+      "normalization": 142.776618423462
+    },
+    {
+      "sample_index": 205,
+      "pair_id": "test_0034_snr+00",
+      "family_id": "test_0034",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 0,
+      "normalization": 119.3558317565918
+    },
+    {
+      "sample_index": 206,
+      "pair_id": "test_0034_snr+03",
+      "family_id": "test_0034",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 3,
+      "normalization": 107.89798908233647
+    },
+    {
+      "sample_index": 207,
+      "pair_id": "test_0034_snr+06",
+      "family_id": "test_0034",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 6,
+      "normalization": 103.05318874359135
+    },
+    {
+      "sample_index": 208,
+      "pair_id": "test_0034_snr+10",
+      "family_id": "test_0034",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 10,
+      "normalization": 100.45877712249757
+    },
+    {
+      "sample_index": 209,
+      "pair_id": "test_0034_snr+15",
+      "family_id": "test_0034",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 15,
+      "normalization": 99.50184417724613
+    },
+    {
+      "sample_index": 210,
+      "pair_id": "test_0035_snr-03",
+      "family_id": "test_0035",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": -3,
+      "normalization": 160.21480987548833
+    },
+    {
+      "sample_index": 211,
+      "pair_id": "test_0035_snr+00",
+      "family_id": "test_0035",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 0,
+      "normalization": 138.61139907836915
+    },
+    {
+      "sample_index": 212,
+      "pair_id": "test_0035_snr+03",
+      "family_id": "test_0035",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 3,
+      "normalization": 128.88337966918954
+    },
+    {
+      "sample_index": 213,
+      "pair_id": "test_0035_snr+06",
+      "family_id": "test_0035",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 6,
+      "normalization": 123.93933544158936
+    },
+    {
+      "sample_index": 214,
+      "pair_id": "test_0035_snr+10",
+      "family_id": "test_0035",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 10,
+      "normalization": 121.09567905426026
+    },
+    {
+      "sample_index": 215,
+      "pair_id": "test_0035_snr+15",
+      "family_id": "test_0035",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 15,
+      "normalization": 120.00156841278083
+    },
+    {
+      "sample_index": 216,
+      "pair_id": "test_0036_snr-03",
+      "family_id": "test_0036",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": -3,
+      "normalization": 147.60054206848147
+    },
+    {
+      "sample_index": 217,
+      "pair_id": "test_0036_snr+00",
+      "family_id": "test_0036",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 0,
+      "normalization": 124.52481899261475
+    },
+    {
+      "sample_index": 218,
+      "pair_id": "test_0036_snr+03",
+      "family_id": "test_0036",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 3,
+      "normalization": 113.79138317108159
+    },
+    {
+      "sample_index": 219,
+      "pair_id": "test_0036_snr+06",
+      "family_id": "test_0036",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 6,
+      "normalization": 109.39531673431398
+    },
+    {
+      "sample_index": 220,
+      "pair_id": "test_0036_snr+10",
+      "family_id": "test_0036",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 10,
+      "normalization": 107.53402645111085
+    },
+    {
+      "sample_index": 221,
+      "pair_id": "test_0036_snr+15",
+      "family_id": "test_0036",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 15,
+      "normalization": 106.66877792358399
+    },
+    {
+      "sample_index": 222,
+      "pair_id": "test_0037_snr-03",
+      "family_id": "test_0037",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": -3,
+      "normalization": 159.73946105957032
+    },
+    {
+      "sample_index": 223,
+      "pair_id": "test_0037_snr+00",
+      "family_id": "test_0037",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 0,
+      "normalization": 133.7879483032227
+    },
+    {
+      "sample_index": 224,
+      "pair_id": "test_0037_snr+03",
+      "family_id": "test_0037",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 3,
+      "normalization": 121.67787998199465
+    },
+    {
+      "sample_index": 225,
+      "pair_id": "test_0037_snr+06",
+      "family_id": "test_0037",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 6,
+      "normalization": 115.96069194793702
+    },
+    {
+      "sample_index": 226,
+      "pair_id": "test_0037_snr+10",
+      "family_id": "test_0037",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 10,
+      "normalization": 113.0353514862061
+    },
+    {
+      "sample_index": 227,
+      "pair_id": "test_0037_snr+15",
+      "family_id": "test_0037",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 15,
+      "normalization": 112.2731311798096
+    },
+    {
+      "sample_index": 228,
+      "pair_id": "test_0038_snr-03",
+      "family_id": "test_0038",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": -3,
+      "normalization": 144.34269798278814
+    },
+    {
+      "sample_index": 229,
+      "pair_id": "test_0038_snr+00",
+      "family_id": "test_0038",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 0,
+      "normalization": 121.53807151794436
+    },
+    {
+      "sample_index": 230,
+      "pair_id": "test_0038_snr+03",
+      "family_id": "test_0038",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 3,
+      "normalization": 110.72722930908203
+    },
+    {
+      "sample_index": 231,
+      "pair_id": "test_0038_snr+06",
+      "family_id": "test_0038",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 6,
+      "normalization": 106.30501434326175
+    },
+    {
+      "sample_index": 232,
+      "pair_id": "test_0038_snr+10",
+      "family_id": "test_0038",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 10,
+      "normalization": 104.13484600067143
+    },
+    {
+      "sample_index": 233,
+      "pair_id": "test_0038_snr+15",
+      "family_id": "test_0038",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 15,
+      "normalization": 103.30589168548585
+    },
+    {
+      "sample_index": 234,
+      "pair_id": "test_0039_snr-03",
+      "family_id": "test_0039",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": -3,
+      "normalization": 145.34365119934085
+    },
+    {
+      "sample_index": 235,
+      "pair_id": "test_0039_snr+00",
+      "family_id": "test_0039",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 0,
+      "normalization": 123.35565116882326
+    },
+    {
+      "sample_index": 236,
+      "pair_id": "test_0039_snr+03",
+      "family_id": "test_0039",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 3,
+      "normalization": 112.68481300354004
+    },
+    {
+      "sample_index": 237,
+      "pair_id": "test_0039_snr+06",
+      "family_id": "test_0039",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 6,
+      "normalization": 109.01818397521974
+    },
+    {
+      "sample_index": 238,
+      "pair_id": "test_0039_snr+10",
+      "family_id": "test_0039",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 10,
+      "normalization": 107.37832298278812
+    },
+    {
+      "sample_index": 239,
+      "pair_id": "test_0039_snr+15",
+      "family_id": "test_0039",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 15,
+      "normalization": 106.67942523956299
+    },
+    {
+      "sample_index": 240,
+      "pair_id": "test_0040_snr-03",
+      "family_id": "test_0040",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": -3,
+      "normalization": 153.52725730895997
+    },
+    {
+      "sample_index": 241,
+      "pair_id": "test_0040_snr+00",
+      "family_id": "test_0040",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 0,
+      "normalization": 129.64001068115238
+    },
+    {
+      "sample_index": 242,
+      "pair_id": "test_0040_snr+03",
+      "family_id": "test_0040",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 3,
+      "normalization": 118.19059204101565
+    },
+    {
+      "sample_index": 243,
+      "pair_id": "test_0040_snr+06",
+      "family_id": "test_0040",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 6,
+      "normalization": 113.5947679901123
+    },
+    {
+      "sample_index": 244,
+      "pair_id": "test_0040_snr+10",
+      "family_id": "test_0040",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 10,
+      "normalization": 111.09318790435792
+    },
+    {
+      "sample_index": 245,
+      "pair_id": "test_0040_snr+15",
+      "family_id": "test_0040",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 15,
+      "normalization": 110.21990768432619
+    },
+    {
+      "sample_index": 246,
+      "pair_id": "test_0041_snr-03",
+      "family_id": "test_0041",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": -3,
+      "normalization": 157.68964775085465
+    },
+    {
+      "sample_index": 247,
+      "pair_id": "test_0041_snr+00",
+      "family_id": "test_0041",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 0,
+      "normalization": 134.83437606811523
+    },
+    {
+      "sample_index": 248,
+      "pair_id": "test_0041_snr+03",
+      "family_id": "test_0041",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 3,
+      "normalization": 123.78663993835451
+    },
+    {
+      "sample_index": 249,
+      "pair_id": "test_0041_snr+06",
+      "family_id": "test_0041",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 6,
+      "normalization": 118.79043571472171
+    },
+    {
+      "sample_index": 250,
+      "pair_id": "test_0041_snr+10",
+      "family_id": "test_0041",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 10,
+      "normalization": 115.99714344024665
+    },
+    {
+      "sample_index": 251,
+      "pair_id": "test_0041_snr+15",
+      "family_id": "test_0041",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 15,
+      "normalization": 115.01620994567874
+    },
+    {
+      "sample_index": 252,
+      "pair_id": "test_0042_snr-03",
+      "family_id": "test_0042",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": -3,
+      "normalization": 157.36087303161628
+    },
+    {
+      "sample_index": 253,
+      "pair_id": "test_0042_snr+00",
+      "family_id": "test_0042",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 0,
+      "normalization": 135.02922859191895
+    },
+    {
+      "sample_index": 254,
+      "pair_id": "test_0042_snr+03",
+      "family_id": "test_0042",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 3,
+      "normalization": 123.9138140869141
+    },
+    {
+      "sample_index": 255,
+      "pair_id": "test_0042_snr+06",
+      "family_id": "test_0042",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 6,
+      "normalization": 118.78123592376708
+    },
+    {
+      "sample_index": 256,
+      "pair_id": "test_0042_snr+10",
+      "family_id": "test_0042",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 10,
+      "normalization": 116.00566566467288
+    },
+    {
+      "sample_index": 257,
+      "pair_id": "test_0042_snr+15",
+      "family_id": "test_0042",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 15,
+      "normalization": 114.76594635009769
+    },
+    {
+      "sample_index": 258,
+      "pair_id": "test_0043_snr-03",
+      "family_id": "test_0043",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": -3,
+      "normalization": 148.42479988098148
+    },
+    {
+      "sample_index": 259,
+      "pair_id": "test_0043_snr+00",
+      "family_id": "test_0043",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 0,
+      "normalization": 125.70737949371339
+    },
+    {
+      "sample_index": 260,
+      "pair_id": "test_0043_snr+03",
+      "family_id": "test_0043",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 3,
+      "normalization": 115.2205397796631
+    },
+    {
+      "sample_index": 261,
+      "pair_id": "test_0043_snr+06",
+      "family_id": "test_0043",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 6,
+      "normalization": 111.01198143005371
+    },
+    {
+      "sample_index": 262,
+      "pair_id": "test_0043_snr+10",
+      "family_id": "test_0043",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 10,
+      "normalization": 109.36815715789795
+    },
+    {
+      "sample_index": 263,
+      "pair_id": "test_0043_snr+15",
+      "family_id": "test_0043",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 15,
+      "normalization": 108.33267852783207
+    },
+    {
+      "sample_index": 264,
+      "pair_id": "test_0044_snr-03",
+      "family_id": "test_0044",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": -3,
+      "normalization": 160.78117324829103
+    },
+    {
+      "sample_index": 265,
+      "pair_id": "test_0044_snr+00",
+      "family_id": "test_0044",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 0,
+      "normalization": 137.92378036499034
+    },
+    {
+      "sample_index": 266,
+      "pair_id": "test_0044_snr+03",
+      "family_id": "test_0044",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 3,
+      "normalization": 126.42707557678223
+    },
+    {
+      "sample_index": 267,
+      "pair_id": "test_0044_snr+06",
+      "family_id": "test_0044",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 6,
+      "normalization": 121.77729484558107
+    },
+    {
+      "sample_index": 268,
+      "pair_id": "test_0044_snr+10",
+      "family_id": "test_0044",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 10,
+      "normalization": 119.36104869842531
+    },
+    {
+      "sample_index": 269,
+      "pair_id": "test_0044_snr+15",
+      "family_id": "test_0044",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 15,
+      "normalization": 118.46642784118659
+    },
+    {
+      "sample_index": 270,
+      "pair_id": "test_0045_snr-03",
+      "family_id": "test_0045",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": -3,
+      "normalization": 159.11659637451177
+    },
+    {
+      "sample_index": 271,
+      "pair_id": "test_0045_snr+00",
+      "family_id": "test_0045",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 0,
+      "normalization": 134.40477630615234
+    },
+    {
+      "sample_index": 272,
+      "pair_id": "test_0045_snr+03",
+      "family_id": "test_0045",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 3,
+      "normalization": 122.89343704223633
+    },
+    {
+      "sample_index": 273,
+      "pair_id": "test_0045_snr+06",
+      "family_id": "test_0045",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 6,
+      "normalization": 117.62881080627442
+    },
+    {
+      "sample_index": 274,
+      "pair_id": "test_0045_snr+10",
+      "family_id": "test_0045",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 10,
+      "normalization": 114.98448806762698
+    },
+    {
+      "sample_index": 275,
+      "pair_id": "test_0045_snr+15",
+      "family_id": "test_0045",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 15,
+      "normalization": 114.15237621307374
+    },
+    {
+      "sample_index": 276,
+      "pair_id": "test_0046_snr-03",
+      "family_id": "test_0046",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": -3,
+      "normalization": 145.41358528137206
+    },
+    {
+      "sample_index": 277,
+      "pair_id": "test_0046_snr+00",
+      "family_id": "test_0046",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 0,
+      "normalization": 123.38366653442384
+    },
+    {
+      "sample_index": 278,
+      "pair_id": "test_0046_snr+03",
+      "family_id": "test_0046",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 3,
+      "normalization": 112.25369167327882
+    },
+    {
+      "sample_index": 279,
+      "pair_id": "test_0046_snr+06",
+      "family_id": "test_0046",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 6,
+      "normalization": 107.73513111114504
+    },
+    {
+      "sample_index": 280,
+      "pair_id": "test_0046_snr+10",
+      "family_id": "test_0046",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 10,
+      "normalization": 106.182103805542
+    },
+    {
+      "sample_index": 281,
+      "pair_id": "test_0046_snr+15",
+      "family_id": "test_0046",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 15,
+      "normalization": 105.41622306823736
+    },
+    {
+      "sample_index": 282,
+      "pair_id": "test_0047_snr-03",
+      "family_id": "test_0047",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": -3,
+      "normalization": 153.50053115844733
+    },
+    {
+      "sample_index": 283,
+      "pair_id": "test_0047_snr+00",
+      "family_id": "test_0047",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 0,
+      "normalization": 129.12108139038085
+    },
+    {
+      "sample_index": 284,
+      "pair_id": "test_0047_snr+03",
+      "family_id": "test_0047",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 3,
+      "normalization": 117.59125095367436
+    },
+    {
+      "sample_index": 285,
+      "pair_id": "test_0047_snr+06",
+      "family_id": "test_0047",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 6,
+      "normalization": 112.31393539428714
+    },
+    {
+      "sample_index": 286,
+      "pair_id": "test_0047_snr+10",
+      "family_id": "test_0047",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 10,
+      "normalization": 109.51351875305177
+    },
+    {
+      "sample_index": 287,
+      "pair_id": "test_0047_snr+15",
+      "family_id": "test_0047",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 15,
+      "normalization": 108.45173389434817
+    },
+    {
+      "sample_index": 288,
+      "pair_id": "test_0048_snr-03",
+      "family_id": "test_0048",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": -3,
+      "normalization": 146.375705947876
+    },
+    {
+      "sample_index": 289,
+      "pair_id": "test_0048_snr+00",
+      "family_id": "test_0048",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 0,
+      "normalization": 123.49246658325197
+    },
+    {
+      "sample_index": 290,
+      "pair_id": "test_0048_snr+03",
+      "family_id": "test_0048",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 3,
+      "normalization": 111.8822843551636
+    },
+    {
+      "sample_index": 291,
+      "pair_id": "test_0048_snr+06",
+      "family_id": "test_0048",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 6,
+      "normalization": 106.39128227233887
+    },
+    {
+      "sample_index": 292,
+      "pair_id": "test_0048_snr+10",
+      "family_id": "test_0048",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 10,
+      "normalization": 103.82892276763917
+    },
+    {
+      "sample_index": 293,
+      "pair_id": "test_0048_snr+15",
+      "family_id": "test_0048",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 15,
+      "normalization": 102.98635627746583
+    },
+    {
+      "sample_index": 294,
+      "pair_id": "test_0049_snr-03",
+      "family_id": "test_0049",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": -3,
+      "normalization": 154.78845184326173
+    },
+    {
+      "sample_index": 295,
+      "pair_id": "test_0049_snr+00",
+      "family_id": "test_0049",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 0,
+      "normalization": 131.1361388397217
+    },
+    {
+      "sample_index": 296,
+      "pair_id": "test_0049_snr+03",
+      "family_id": "test_0049",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 3,
+      "normalization": 119.28444137573246
+    },
+    {
+      "sample_index": 297,
+      "pair_id": "test_0049_snr+06",
+      "family_id": "test_0049",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 6,
+      "normalization": 113.75187362670898
+    },
+    {
+      "sample_index": 298,
+      "pair_id": "test_0049_snr+10",
+      "family_id": "test_0049",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 10,
+      "normalization": 110.66546886444092
+    },
+    {
+      "sample_index": 299,
+      "pair_id": "test_0049_snr+15",
+      "family_id": "test_0049",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 15,
+      "normalization": 110.06544158935556
+    },
+    {
+      "sample_index": 300,
+      "pair_id": "test_0050_snr-03",
+      "family_id": "test_0050",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": -3,
+      "normalization": 145.504344329834
+    },
+    {
+      "sample_index": 301,
+      "pair_id": "test_0050_snr+00",
+      "family_id": "test_0050",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 0,
+      "normalization": 121.08586910247803
+    },
+    {
+      "sample_index": 302,
+      "pair_id": "test_0050_snr+03",
+      "family_id": "test_0050",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 3,
+      "normalization": 108.92868526458743
+    },
+    {
+      "sample_index": 303,
+      "pair_id": "test_0050_snr+06",
+      "family_id": "test_0050",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 6,
+      "normalization": 103.83535537719727
+    },
+    {
+      "sample_index": 304,
+      "pair_id": "test_0050_snr+10",
+      "family_id": "test_0050",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 10,
+      "normalization": 101.30800830841065
+    },
+    {
+      "sample_index": 305,
+      "pair_id": "test_0050_snr+15",
+      "family_id": "test_0050",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 15,
+      "normalization": 100.20273555755617
+    },
+    {
+      "sample_index": 306,
+      "pair_id": "test_0051_snr-03",
+      "family_id": "test_0051",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": -3,
+      "normalization": 156.13997390747073
+    },
+    {
+      "sample_index": 307,
+      "pair_id": "test_0051_snr+00",
+      "family_id": "test_0051",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 0,
+      "normalization": 131.73956069946288
+    },
+    {
+      "sample_index": 308,
+      "pair_id": "test_0051_snr+03",
+      "family_id": "test_0051",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 3,
+      "normalization": 119.87795555114747
+    },
+    {
+      "sample_index": 309,
+      "pair_id": "test_0051_snr+06",
+      "family_id": "test_0051",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 6,
+      "normalization": 114.4235569381714
+    },
+    {
+      "sample_index": 310,
+      "pair_id": "test_0051_snr+10",
+      "family_id": "test_0051",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 10,
+      "normalization": 110.8516989517212
+    },
+    {
+      "sample_index": 311,
+      "pair_id": "test_0051_snr+15",
+      "family_id": "test_0051",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 15,
+      "normalization": 109.30166255950935
+    },
+    {
+      "sample_index": 312,
+      "pair_id": "test_0052_snr-03",
+      "family_id": "test_0052",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": -3,
+      "normalization": 155.6692406463623
+    },
+    {
+      "sample_index": 313,
+      "pair_id": "test_0052_snr+00",
+      "family_id": "test_0052",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 0,
+      "normalization": 132.26852577209473
+    },
+    {
+      "sample_index": 314,
+      "pair_id": "test_0052_snr+03",
+      "family_id": "test_0052",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 3,
+      "normalization": 120.37210311889656
+    },
+    {
+      "sample_index": 315,
+      "pair_id": "test_0052_snr+06",
+      "family_id": "test_0052",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 6,
+      "normalization": 114.94535648345948
+    },
+    {
+      "sample_index": 316,
+      "pair_id": "test_0052_snr+10",
+      "family_id": "test_0052",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 10,
+      "normalization": 112.03297077178959
+    },
+    {
+      "sample_index": 317,
+      "pair_id": "test_0052_snr+15",
+      "family_id": "test_0052",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 15,
+      "normalization": 110.29638259887696
+    },
+    {
+      "sample_index": 318,
+      "pair_id": "test_0053_snr-03",
+      "family_id": "test_0053",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": -3,
+      "normalization": 158.26927780151368
+    },
+    {
+      "sample_index": 319,
+      "pair_id": "test_0053_snr+00",
+      "family_id": "test_0053",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 0,
+      "normalization": 135.4255725860597
+    },
+    {
+      "sample_index": 320,
+      "pair_id": "test_0053_snr+03",
+      "family_id": "test_0053",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 3,
+      "normalization": 124.80871845245362
+    },
+    {
+      "sample_index": 321,
+      "pair_id": "test_0053_snr+06",
+      "family_id": "test_0053",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 6,
+      "normalization": 120.71074268341067
+    },
+    {
+      "sample_index": 322,
+      "pair_id": "test_0053_snr+10",
+      "family_id": "test_0053",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 10,
+      "normalization": 118.07486930847173
+    },
+    {
+      "sample_index": 323,
+      "pair_id": "test_0053_snr+15",
+      "family_id": "test_0053",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 15,
+      "normalization": 117.08620994567872
+    },
+    {
+      "sample_index": 324,
+      "pair_id": "test_0054_snr-03",
+      "family_id": "test_0054",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": -3,
+      "normalization": 164.54290443420413
+    },
+    {
+      "sample_index": 325,
+      "pair_id": "test_0054_snr+00",
+      "family_id": "test_0054",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 0,
+      "normalization": 144.7254763031007
+    },
+    {
+      "sample_index": 326,
+      "pair_id": "test_0054_snr+03",
+      "family_id": "test_0054",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 3,
+      "normalization": 136.35392036438
+    },
+    {
+      "sample_index": 327,
+      "pair_id": "test_0054_snr+06",
+      "family_id": "test_0054",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 6,
+      "normalization": 132.1345113372803
+    },
+    {
+      "sample_index": 328,
+      "pair_id": "test_0054_snr+10",
+      "family_id": "test_0054",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 10,
+      "normalization": 129.69291885375978
+    },
+    {
+      "sample_index": 329,
+      "pair_id": "test_0054_snr+15",
+      "family_id": "test_0054",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 15,
+      "normalization": 128.74647964477543
+    },
+    {
+      "sample_index": 330,
+      "pair_id": "test_0055_snr-03",
+      "family_id": "test_0055",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": -3,
+      "normalization": 153.28480384826662
+    },
+    {
+      "sample_index": 331,
+      "pair_id": "test_0055_snr+00",
+      "family_id": "test_0055",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 0,
+      "normalization": 128.04901054382324
+    },
+    {
+      "sample_index": 332,
+      "pair_id": "test_0055_snr+03",
+      "family_id": "test_0055",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 3,
+      "normalization": 116.06941471099857
+    },
+    {
+      "sample_index": 333,
+      "pair_id": "test_0055_snr+06",
+      "family_id": "test_0055",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 6,
+      "normalization": 110.67822536468509
+    },
+    {
+      "sample_index": 334,
+      "pair_id": "test_0055_snr+10",
+      "family_id": "test_0055",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 10,
+      "normalization": 108.06929046630867
+    },
+    {
+      "sample_index": 335,
+      "pair_id": "test_0055_snr+15",
+      "family_id": "test_0055",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 15,
+      "normalization": 107.33232482910165
+    },
+    {
+      "sample_index": 336,
+      "pair_id": "test_0056_snr-03",
+      "family_id": "test_0056",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": -3,
+      "normalization": 150.8126351928711
+    },
+    {
+      "sample_index": 337,
+      "pair_id": "test_0056_snr+00",
+      "family_id": "test_0056",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 0,
+      "normalization": 130.20831184387208
+    },
+    {
+      "sample_index": 338,
+      "pair_id": "test_0056_snr+03",
+      "family_id": "test_0056",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 3,
+      "normalization": 119.7761918258667
+    },
+    {
+      "sample_index": 339,
+      "pair_id": "test_0056_snr+06",
+      "family_id": "test_0056",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 6,
+      "normalization": 115.99791946411133
+    },
+    {
+      "sample_index": 340,
+      "pair_id": "test_0056_snr+10",
+      "family_id": "test_0056",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 10,
+      "normalization": 114.1926552963257
+    },
+    {
+      "sample_index": 341,
+      "pair_id": "test_0056_snr+15",
+      "family_id": "test_0056",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 15,
+      "normalization": 113.39853981018068
+    },
+    {
+      "sample_index": 342,
+      "pair_id": "test_0057_snr-03",
+      "family_id": "test_0057",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": -3,
+      "normalization": 156.3830051422119
+    },
+    {
+      "sample_index": 343,
+      "pair_id": "test_0057_snr+00",
+      "family_id": "test_0057",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 0,
+      "normalization": 132.66821823120122
+    },
+    {
+      "sample_index": 344,
+      "pair_id": "test_0057_snr+03",
+      "family_id": "test_0057",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 3,
+      "normalization": 121.47940090179443
+    },
+    {
+      "sample_index": 345,
+      "pair_id": "test_0057_snr+06",
+      "family_id": "test_0057",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 6,
+      "normalization": 116.23520549774177
+    },
+    {
+      "sample_index": 346,
+      "pair_id": "test_0057_snr+10",
+      "family_id": "test_0057",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 10,
+      "normalization": 113.44767677307131
+    },
+    {
+      "sample_index": 347,
+      "pair_id": "test_0057_snr+15",
+      "family_id": "test_0057",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 15,
+      "normalization": 112.0021240234375
+    },
+    {
+      "sample_index": 348,
+      "pair_id": "test_0058_snr-03",
+      "family_id": "test_0058",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": -3,
+      "normalization": 154.384709854126
+    },
+    {
+      "sample_index": 349,
+      "pair_id": "test_0058_snr+00",
+      "family_id": "test_0058",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 0,
+      "normalization": 129.4503742980957
+    },
+    {
+      "sample_index": 350,
+      "pair_id": "test_0058_snr+03",
+      "family_id": "test_0058",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 3,
+      "normalization": 117.35993831634522
+    },
+    {
+      "sample_index": 351,
+      "pair_id": "test_0058_snr+06",
+      "family_id": "test_0058",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 6,
+      "normalization": 111.6275337982178
+    },
+    {
+      "sample_index": 352,
+      "pair_id": "test_0058_snr+10",
+      "family_id": "test_0058",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 10,
+      "normalization": 108.6618622207642
+    },
+    {
+      "sample_index": 353,
+      "pair_id": "test_0058_snr+15",
+      "family_id": "test_0058",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 15,
+      "normalization": 107.25226772308353
+    },
+    {
+      "sample_index": 354,
+      "pair_id": "test_0059_snr-03",
+      "family_id": "test_0059",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": -3,
+      "normalization": 145.81828582763677
+    },
+    {
+      "sample_index": 355,
+      "pair_id": "test_0059_snr+00",
+      "family_id": "test_0059",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 0,
+      "normalization": 122.00636890411377
+    },
+    {
+      "sample_index": 356,
+      "pair_id": "test_0059_snr+03",
+      "family_id": "test_0059",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 3,
+      "normalization": 109.97769721984865
+    },
+    {
+      "sample_index": 357,
+      "pair_id": "test_0059_snr+06",
+      "family_id": "test_0059",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 6,
+      "normalization": 105.11195281982423
+    },
+    {
+      "sample_index": 358,
+      "pair_id": "test_0059_snr+10",
+      "family_id": "test_0059",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 10,
+      "normalization": 102.92264419555664
+    },
+    {
+      "sample_index": 359,
+      "pair_id": "test_0059_snr+15",
+      "family_id": "test_0059",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 15,
+      "normalization": 102.14753810882569
+    },
+    {
+      "sample_index": 360,
+      "pair_id": "test_0060_snr-03",
+      "family_id": "test_0060",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": -3,
+      "normalization": 151.47081398010255
+    },
+    {
+      "sample_index": 361,
+      "pair_id": "test_0060_snr+00",
+      "family_id": "test_0060",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 0,
+      "normalization": 128.0613680267334
+    },
+    {
+      "sample_index": 362,
+      "pair_id": "test_0060_snr+03",
+      "family_id": "test_0060",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 3,
+      "normalization": 116.24913906097414
+    },
+    {
+      "sample_index": 363,
+      "pair_id": "test_0060_snr+06",
+      "family_id": "test_0060",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 6,
+      "normalization": 111.53433513641357
+    },
+    {
+      "sample_index": 364,
+      "pair_id": "test_0060_snr+10",
+      "family_id": "test_0060",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 10,
+      "normalization": 109.37947521209722
+    },
+    {
+      "sample_index": 365,
+      "pair_id": "test_0060_snr+15",
+      "family_id": "test_0060",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 15,
+      "normalization": 108.65900966644291
+    },
+    {
+      "sample_index": 366,
+      "pair_id": "test_0061_snr-03",
+      "family_id": "test_0061",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": -3,
+      "normalization": 151.0541818237305
+    },
+    {
+      "sample_index": 367,
+      "pair_id": "test_0061_snr+00",
+      "family_id": "test_0061",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 0,
+      "normalization": 126.39520889282228
+    },
+    {
+      "sample_index": 368,
+      "pair_id": "test_0061_snr+03",
+      "family_id": "test_0061",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 3,
+      "normalization": 114.31956230163576
+    },
+    {
+      "sample_index": 369,
+      "pair_id": "test_0061_snr+06",
+      "family_id": "test_0061",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 6,
+      "normalization": 109.37945484161378
+    },
+    {
+      "sample_index": 370,
+      "pair_id": "test_0061_snr+10",
+      "family_id": "test_0061",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 10,
+      "normalization": 106.87059101104737
+    },
+    {
+      "sample_index": 371,
+      "pair_id": "test_0061_snr+15",
+      "family_id": "test_0061",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 15,
+      "normalization": 106.07677387237553
+    },
+    {
+      "sample_index": 372,
+      "pair_id": "test_0062_snr-03",
+      "family_id": "test_0062",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": -3,
+      "normalization": 157.6774320983887
+    },
+    {
+      "sample_index": 373,
+      "pair_id": "test_0062_snr+00",
+      "family_id": "test_0062",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 0,
+      "normalization": 134.74216056823732
+    },
+    {
+      "sample_index": 374,
+      "pair_id": "test_0062_snr+03",
+      "family_id": "test_0062",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 3,
+      "normalization": 123.32556060791023
+    },
+    {
+      "sample_index": 375,
+      "pair_id": "test_0062_snr+06",
+      "family_id": "test_0062",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 6,
+      "normalization": 118.38987030029298
+    },
+    {
+      "sample_index": 376,
+      "pair_id": "test_0062_snr+10",
+      "family_id": "test_0062",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 10,
+      "normalization": 115.9938596725464
+    },
+    {
+      "sample_index": 377,
+      "pair_id": "test_0062_snr+15",
+      "family_id": "test_0062",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 15,
+      "normalization": 115.12232795715335
+    },
+    {
+      "sample_index": 378,
+      "pair_id": "test_0063_snr-03",
+      "family_id": "test_0063",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": -3,
+      "normalization": 147.862518157959
+    },
+    {
+      "sample_index": 379,
+      "pair_id": "test_0063_snr+00",
+      "family_id": "test_0063",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 0,
+      "normalization": 125.41823352813722
+    },
+    {
+      "sample_index": 380,
+      "pair_id": "test_0063_snr+03",
+      "family_id": "test_0063",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 3,
+      "normalization": 115.04349822998049
+    },
+    {
+      "sample_index": 381,
+      "pair_id": "test_0063_snr+06",
+      "family_id": "test_0063",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 6,
+      "normalization": 110.56575107574464
+    },
+    {
+      "sample_index": 382,
+      "pair_id": "test_0063_snr+10",
+      "family_id": "test_0063",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 10,
+      "normalization": 108.58234344482423
+    },
+    {
+      "sample_index": 383,
+      "pair_id": "test_0063_snr+15",
+      "family_id": "test_0063",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 15,
+      "normalization": 107.95539207458499
+    },
+    {
+      "sample_index": 384,
+      "pair_id": "test_0064_snr-03",
+      "family_id": "test_0064",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": -3,
+      "normalization": 157.96989532470704
+    },
+    {
+      "sample_index": 385,
+      "pair_id": "test_0064_snr+00",
+      "family_id": "test_0064",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 0,
+      "normalization": 135.86185920715334
+    },
+    {
+      "sample_index": 386,
+      "pair_id": "test_0064_snr+03",
+      "family_id": "test_0064",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 3,
+      "normalization": 125.25921604156495
+    },
+    {
+      "sample_index": 387,
+      "pair_id": "test_0064_snr+06",
+      "family_id": "test_0064",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 6,
+      "normalization": 121.2602283859253
+    },
+    {
+      "sample_index": 388,
+      "pair_id": "test_0064_snr+10",
+      "family_id": "test_0064",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 10,
+      "normalization": 119.03452648162843
+    },
+    {
+      "sample_index": 389,
+      "pair_id": "test_0064_snr+15",
+      "family_id": "test_0064",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 15,
+      "normalization": 118.01112159729004
+    },
+    {
+      "sample_index": 390,
+      "pair_id": "test_0065_snr-03",
+      "family_id": "test_0065",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": -3,
+      "normalization": 143.73501861572268
+    },
+    {
+      "sample_index": 391,
+      "pair_id": "test_0065_snr+00",
+      "family_id": "test_0065",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 0,
+      "normalization": 121.0410964202881
+    },
+    {
+      "sample_index": 392,
+      "pair_id": "test_0065_snr+03",
+      "family_id": "test_0065",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 3,
+      "normalization": 110.29564224243168
+    },
+    {
+      "sample_index": 393,
+      "pair_id": "test_0065_snr+06",
+      "family_id": "test_0065",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 6,
+      "normalization": 105.83470390319826
+    },
+    {
+      "sample_index": 394,
+      "pair_id": "test_0065_snr+10",
+      "family_id": "test_0065",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 10,
+      "normalization": 103.66034343719484
+    },
+    {
+      "sample_index": 395,
+      "pair_id": "test_0065_snr+15",
+      "family_id": "test_0065",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 15,
+      "normalization": 102.69903720855714
+    },
+    {
+      "sample_index": 396,
+      "pair_id": "test_0066_snr-03",
+      "family_id": "test_0066",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": -3,
+      "normalization": 152.20473625183106
+    },
+    {
+      "sample_index": 397,
+      "pair_id": "test_0066_snr+00",
+      "family_id": "test_0066",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 0,
+      "normalization": 132.91691558837897
+    },
+    {
+      "sample_index": 398,
+      "pair_id": "test_0066_snr+03",
+      "family_id": "test_0066",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 3,
+      "normalization": 123.68689037323
+    },
+    {
+      "sample_index": 399,
+      "pair_id": "test_0066_snr+06",
+      "family_id": "test_0066",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 6,
+      "normalization": 120.43534721374515
+    },
+    {
+      "sample_index": 400,
+      "pair_id": "test_0066_snr+10",
+      "family_id": "test_0066",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 10,
+      "normalization": 118.87127059936525
+    },
+    {
+      "sample_index": 401,
+      "pair_id": "test_0066_snr+15",
+      "family_id": "test_0066",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 15,
+      "normalization": 118.18004257202149
+    },
+    {
+      "sample_index": 402,
+      "pair_id": "test_0067_snr-03",
+      "family_id": "test_0067",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": -3,
+      "normalization": 143.04533973693847
+    },
+    {
+      "sample_index": 403,
+      "pair_id": "test_0067_snr+00",
+      "family_id": "test_0067",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 0,
+      "normalization": 119.50162830352785
+    },
+    {
+      "sample_index": 404,
+      "pair_id": "test_0067_snr+03",
+      "family_id": "test_0067",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 3,
+      "normalization": 108.06152282714844
+    },
+    {
+      "sample_index": 405,
+      "pair_id": "test_0067_snr+06",
+      "family_id": "test_0067",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 6,
+      "normalization": 103.26758998870852
+    },
+    {
+      "sample_index": 406,
+      "pair_id": "test_0067_snr+10",
+      "family_id": "test_0067",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 10,
+      "normalization": 101.14230049133303
+    },
+    {
+      "sample_index": 407,
+      "pair_id": "test_0067_snr+15",
+      "family_id": "test_0067",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 15,
+      "normalization": 100.08649814605714
+    },
+    {
+      "sample_index": 408,
+      "pair_id": "test_0068_snr-03",
+      "family_id": "test_0068",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": -3,
+      "normalization": 154.2667890930176
+    },
+    {
+      "sample_index": 409,
+      "pair_id": "test_0068_snr+00",
+      "family_id": "test_0068",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 0,
+      "normalization": 128.9208618927002
+    },
+    {
+      "sample_index": 410,
+      "pair_id": "test_0068_snr+03",
+      "family_id": "test_0068",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 3,
+      "normalization": 116.69527667999267
+    },
+    {
+      "sample_index": 411,
+      "pair_id": "test_0068_snr+06",
+      "family_id": "test_0068",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 6,
+      "normalization": 110.8358187866211
+    },
+    {
+      "sample_index": 412,
+      "pair_id": "test_0068_snr+10",
+      "family_id": "test_0068",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 10,
+      "normalization": 108.09679485321047
+    },
+    {
+      "sample_index": 413,
+      "pair_id": "test_0068_snr+15",
+      "family_id": "test_0068",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 15,
+      "normalization": 106.26718688964846
+    },
+    {
+      "sample_index": 414,
+      "pair_id": "test_0069_snr-03",
+      "family_id": "test_0069",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": -3,
+      "normalization": 148.33876441955567
+    },
+    {
+      "sample_index": 415,
+      "pair_id": "test_0069_snr+00",
+      "family_id": "test_0069",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 0,
+      "normalization": 126.80219882965089
+    },
+    {
+      "sample_index": 416,
+      "pair_id": "test_0069_snr+03",
+      "family_id": "test_0069",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 3,
+      "normalization": 117.11008419036865
+    },
+    {
+      "sample_index": 417,
+      "pair_id": "test_0069_snr+06",
+      "family_id": "test_0069",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 6,
+      "normalization": 113.62214889526369
+    },
+    {
+      "sample_index": 418,
+      "pair_id": "test_0069_snr+10",
+      "family_id": "test_0069",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 10,
+      "normalization": 112.0389067077637
+    },
+    {
+      "sample_index": 419,
+      "pair_id": "test_0069_snr+15",
+      "family_id": "test_0069",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 15,
+      "normalization": 111.40671836853029
+    },
+    {
+      "sample_index": 420,
+      "pair_id": "test_0070_snr-03",
+      "family_id": "test_0070",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": -3,
+      "normalization": 157.02970489501953
+    },
+    {
+      "sample_index": 421,
+      "pair_id": "test_0070_snr+00",
+      "family_id": "test_0070",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 0,
+      "normalization": 133.26593429565432
+    },
+    {
+      "sample_index": 422,
+      "pair_id": "test_0070_snr+03",
+      "family_id": "test_0070",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 3,
+      "normalization": 122.50168216705323
+    },
+    {
+      "sample_index": 423,
+      "pair_id": "test_0070_snr+06",
+      "family_id": "test_0070",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 6,
+      "normalization": 117.64316738128664
+    },
+    {
+      "sample_index": 424,
+      "pair_id": "test_0070_snr+10",
+      "family_id": "test_0070",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 10,
+      "normalization": 114.57448711395264
+    },
+    {
+      "sample_index": 425,
+      "pair_id": "test_0070_snr+15",
+      "family_id": "test_0070",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 15,
+      "normalization": 113.29149261474609
+    },
+    {
+      "sample_index": 426,
+      "pair_id": "test_0071_snr-03",
+      "family_id": "test_0071",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": -3,
+      "normalization": 157.05664810180664
+    },
+    {
+      "sample_index": 427,
+      "pair_id": "test_0071_snr+00",
+      "family_id": "test_0071",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 0,
+      "normalization": 134.37049308776855
+    },
+    {
+      "sample_index": 428,
+      "pair_id": "test_0071_snr+03",
+      "family_id": "test_0071",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 3,
+      "normalization": 123.72506233215333
+    },
+    {
+      "sample_index": 429,
+      "pair_id": "test_0071_snr+06",
+      "family_id": "test_0071",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 6,
+      "normalization": 119.30408966064454
+    },
+    {
+      "sample_index": 430,
+      "pair_id": "test_0071_snr+10",
+      "family_id": "test_0071",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 10,
+      "normalization": 116.56911735534672
+    },
+    {
+      "sample_index": 431,
+      "pair_id": "test_0071_snr+15",
+      "family_id": "test_0071",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 15,
+      "normalization": 115.42635242462163
+    },
+    {
+      "sample_index": 432,
+      "pair_id": "test_0072_snr-03",
+      "family_id": "test_0072",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": -3,
+      "normalization": 162.24182151794437
+    },
+    {
+      "sample_index": 433,
+      "pair_id": "test_0072_snr+00",
+      "family_id": "test_0072",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 0,
+      "normalization": 142.23282669067385
+    },
+    {
+      "sample_index": 434,
+      "pair_id": "test_0072_snr+03",
+      "family_id": "test_0072",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 3,
+      "normalization": 133.12199066162108
+    },
+    {
+      "sample_index": 435,
+      "pair_id": "test_0072_snr+06",
+      "family_id": "test_0072",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 6,
+      "normalization": 128.79766471862794
+    },
+    {
+      "sample_index": 436,
+      "pair_id": "test_0072_snr+10",
+      "family_id": "test_0072",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 10,
+      "normalization": 126.07616550445559
+    },
+    {
+      "sample_index": 437,
+      "pair_id": "test_0072_snr+15",
+      "family_id": "test_0072",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 15,
+      "normalization": 125.43510177612312
+    },
+    {
+      "sample_index": 438,
+      "pair_id": "test_0073_snr-03",
+      "family_id": "test_0073",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": -3,
+      "normalization": 154.6811006164551
+    },
+    {
+      "sample_index": 439,
+      "pair_id": "test_0073_snr+00",
+      "family_id": "test_0073",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 0,
+      "normalization": 130.00822052001953
+    },
+    {
+      "sample_index": 440,
+      "pair_id": "test_0073_snr+03",
+      "family_id": "test_0073",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 3,
+      "normalization": 117.52364894866943
+    },
+    {
+      "sample_index": 441,
+      "pair_id": "test_0073_snr+06",
+      "family_id": "test_0073",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 6,
+      "normalization": 111.93027782440187
+    },
+    {
+      "sample_index": 442,
+      "pair_id": "test_0073_snr+10",
+      "family_id": "test_0073",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 10,
+      "normalization": 108.07353477478028
+    },
+    {
+      "sample_index": 443,
+      "pair_id": "test_0073_snr+15",
+      "family_id": "test_0073",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 15,
+      "normalization": 106.49028678894044
+    },
+    {
+      "sample_index": 444,
+      "pair_id": "test_0074_snr-03",
+      "family_id": "test_0074",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": -3,
+      "normalization": 166.78334121704103
+    },
+    {
+      "sample_index": 445,
+      "pair_id": "test_0074_snr+00",
+      "family_id": "test_0074",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 0,
+      "normalization": 146.62710960388185
+    },
+    {
+      "sample_index": 446,
+      "pair_id": "test_0074_snr+03",
+      "family_id": "test_0074",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 3,
+      "normalization": 137.1882606506348
+    },
+    {
+      "sample_index": 447,
+      "pair_id": "test_0074_snr+06",
+      "family_id": "test_0074",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 6,
+      "normalization": 133.05134300231936
+    },
+    {
+      "sample_index": 448,
+      "pair_id": "test_0074_snr+10",
+      "family_id": "test_0074",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 10,
+      "normalization": 130.82445716857913
+    },
+    {
+      "sample_index": 449,
+      "pair_id": "test_0074_snr+15",
+      "family_id": "test_0074",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 15,
+      "normalization": 130.04802833557136
+    },
+    {
+      "sample_index": 450,
+      "pair_id": "test_0075_snr-03",
+      "family_id": "test_0075",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": -3,
+      "normalization": 157.49872924804689
+    },
+    {
+      "sample_index": 451,
+      "pair_id": "test_0075_snr+00",
+      "family_id": "test_0075",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 0,
+      "normalization": 135.5259521484375
+    },
+    {
+      "sample_index": 452,
+      "pair_id": "test_0075_snr+03",
+      "family_id": "test_0075",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 3,
+      "normalization": 125.75550624847413
+    },
+    {
+      "sample_index": 453,
+      "pair_id": "test_0075_snr+06",
+      "family_id": "test_0075",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 6,
+      "normalization": 121.73098518371583
+    },
+    {
+      "sample_index": 454,
+      "pair_id": "test_0075_snr+10",
+      "family_id": "test_0075",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 10,
+      "normalization": 120.02561786651616
+    },
+    {
+      "sample_index": 455,
+      "pair_id": "test_0075_snr+15",
+      "family_id": "test_0075",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 15,
+      "normalization": 119.58122722625734
+    },
+    {
+      "sample_index": 456,
+      "pair_id": "test_0076_snr-03",
+      "family_id": "test_0076",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": -3,
+      "normalization": 150.24991508483888
+    },
+    {
+      "sample_index": 457,
+      "pair_id": "test_0076_snr+00",
+      "family_id": "test_0076",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 0,
+      "normalization": 125.43439254760743
+    },
+    {
+      "sample_index": 458,
+      "pair_id": "test_0076_snr+03",
+      "family_id": "test_0076",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 3,
+      "normalization": 112.8076495742798
+    },
+    {
+      "sample_index": 459,
+      "pair_id": "test_0076_snr+06",
+      "family_id": "test_0076",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 6,
+      "normalization": 107.77243709564219
+    },
+    {
+      "sample_index": 460,
+      "pair_id": "test_0076_snr+10",
+      "family_id": "test_0076",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 10,
+      "normalization": 105.54400753021244
+    },
+    {
+      "sample_index": 461,
+      "pair_id": "test_0076_snr+15",
+      "family_id": "test_0076",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 15,
+      "normalization": 104.5465878295899
+    },
+    {
+      "sample_index": 462,
+      "pair_id": "test_0077_snr-03",
+      "family_id": "test_0077",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": -3,
+      "normalization": 158.21542770385744
+    },
+    {
+      "sample_index": 463,
+      "pair_id": "test_0077_snr+00",
+      "family_id": "test_0077",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 0,
+      "normalization": 137.74959053039558
+    },
+    {
+      "sample_index": 464,
+      "pair_id": "test_0077_snr+03",
+      "family_id": "test_0077",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 3,
+      "normalization": 128.37218002319344
+    },
+    {
+      "sample_index": 465,
+      "pair_id": "test_0077_snr+06",
+      "family_id": "test_0077",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 6,
+      "normalization": 125.50957279205328
+    },
+    {
+      "sample_index": 466,
+      "pair_id": "test_0077_snr+10",
+      "family_id": "test_0077",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 10,
+      "normalization": 124.15222187042238
+    },
+    {
+      "sample_index": 467,
+      "pair_id": "test_0077_snr+15",
+      "family_id": "test_0077",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 15,
+      "normalization": 123.7163307189942
+    },
+    {
+      "sample_index": 468,
+      "pair_id": "test_0078_snr-03",
+      "family_id": "test_0078",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": -3,
+      "normalization": 153.53245254516602
+    },
+    {
+      "sample_index": 469,
+      "pair_id": "test_0078_snr+00",
+      "family_id": "test_0078",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 0,
+      "normalization": 129.12894462585453
+    },
+    {
+      "sample_index": 470,
+      "pair_id": "test_0078_snr+03",
+      "family_id": "test_0078",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 3,
+      "normalization": 117.23517074584962
+    },
+    {
+      "sample_index": 471,
+      "pair_id": "test_0078_snr+06",
+      "family_id": "test_0078",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 6,
+      "normalization": 111.67623867034915
+    },
+    {
+      "sample_index": 472,
+      "pair_id": "test_0078_snr+10",
+      "family_id": "test_0078",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 10,
+      "normalization": 108.8630019760132
+    },
+    {
+      "sample_index": 473,
+      "pair_id": "test_0078_snr+15",
+      "family_id": "test_0078",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 15,
+      "normalization": 107.87886119842537
+    },
+    {
+      "sample_index": 474,
+      "pair_id": "test_0079_snr-03",
+      "family_id": "test_0079",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": -3,
+      "normalization": 144.367787475586
+    },
+    {
+      "sample_index": 475,
+      "pair_id": "test_0079_snr+00",
+      "family_id": "test_0079",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 0,
+      "normalization": 121.94692283630373
+    },
+    {
+      "sample_index": 476,
+      "pair_id": "test_0079_snr+03",
+      "family_id": "test_0079",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 3,
+      "normalization": 110.27536724090577
+    },
+    {
+      "sample_index": 477,
+      "pair_id": "test_0079_snr+06",
+      "family_id": "test_0079",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 6,
+      "normalization": 105.62818912506104
+    },
+    {
+      "sample_index": 478,
+      "pair_id": "test_0079_snr+10",
+      "family_id": "test_0079",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 10,
+      "normalization": 103.56623390197757
+    },
+    {
+      "sample_index": 479,
+      "pair_id": "test_0079_snr+15",
+      "family_id": "test_0079",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 15,
+      "normalization": 102.59569118499758
+    },
+    {
+      "sample_index": 480,
+      "pair_id": "test_0080_snr-03",
+      "family_id": "test_0080",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": -3,
+      "normalization": 155.6594636535645
+    },
+    {
+      "sample_index": 481,
+      "pair_id": "test_0080_snr+00",
+      "family_id": "test_0080",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 0,
+      "normalization": 131.09957084655764
+    },
+    {
+      "sample_index": 482,
+      "pair_id": "test_0080_snr+03",
+      "family_id": "test_0080",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 3,
+      "normalization": 119.08159984588633
+    },
+    {
+      "sample_index": 483,
+      "pair_id": "test_0080_snr+06",
+      "family_id": "test_0080",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 6,
+      "normalization": 113.25048957824707
+    },
+    {
+      "sample_index": 484,
+      "pair_id": "test_0080_snr+10",
+      "family_id": "test_0080",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 10,
+      "normalization": 110.54942375183106
+    },
+    {
+      "sample_index": 485,
+      "pair_id": "test_0080_snr+15",
+      "family_id": "test_0080",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 15,
+      "normalization": 109.29321002960212
+    },
+    {
+      "sample_index": 486,
+      "pair_id": "test_0081_snr-03",
+      "family_id": "test_0081",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": -3,
+      "normalization": 153.90701469421393
+    },
+    {
+      "sample_index": 487,
+      "pair_id": "test_0081_snr+00",
+      "family_id": "test_0081",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 0,
+      "normalization": 133.65268241882325
+    },
+    {
+      "sample_index": 488,
+      "pair_id": "test_0081_snr+03",
+      "family_id": "test_0081",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 3,
+      "normalization": 124.70190238952638
+    },
+    {
+      "sample_index": 489,
+      "pair_id": "test_0081_snr+06",
+      "family_id": "test_0081",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 6,
+      "normalization": 121.39475563049317
+    },
+    {
+      "sample_index": 490,
+      "pair_id": "test_0081_snr+10",
+      "family_id": "test_0081",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 10,
+      "normalization": 120.17646053314213
+    },
+    {
+      "sample_index": 491,
+      "pair_id": "test_0081_snr+15",
+      "family_id": "test_0081",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 15,
+      "normalization": 119.7451346206665
+    },
+    {
+      "sample_index": 492,
+      "pair_id": "test_0082_snr-03",
+      "family_id": "test_0082",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": -3,
+      "normalization": 158.17056953430176
+    },
+    {
+      "sample_index": 493,
+      "pair_id": "test_0082_snr+00",
+      "family_id": "test_0082",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 0,
+      "normalization": 135.34615676879886
+    },
+    {
+      "sample_index": 494,
+      "pair_id": "test_0082_snr+03",
+      "family_id": "test_0082",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 3,
+      "normalization": 124.73492229461674
+    },
+    {
+      "sample_index": 495,
+      "pair_id": "test_0082_snr+06",
+      "family_id": "test_0082",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 6,
+      "normalization": 120.6458390045167
+    },
+    {
+      "sample_index": 496,
+      "pair_id": "test_0082_snr+10",
+      "family_id": "test_0082",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 10,
+      "normalization": 118.73723796844483
+    },
+    {
+      "sample_index": 497,
+      "pair_id": "test_0082_snr+15",
+      "family_id": "test_0082",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 15,
+      "normalization": 118.35873512268071
+    },
+    {
+      "sample_index": 498,
+      "pair_id": "test_0083_snr-03",
+      "family_id": "test_0083",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": -3,
+      "normalization": 150.51454345703127
+    },
+    {
+      "sample_index": 499,
+      "pair_id": "test_0083_snr+00",
+      "family_id": "test_0083",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 0,
+      "normalization": 125.49348377227786
+    },
+    {
+      "sample_index": 500,
+      "pair_id": "test_0083_snr+03",
+      "family_id": "test_0083",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 3,
+      "normalization": 112.74385375976566
+    },
+    {
+      "sample_index": 501,
+      "pair_id": "test_0083_snr+06",
+      "family_id": "test_0083",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 6,
+      "normalization": 108.13045234680185
+    },
+    {
+      "sample_index": 502,
+      "pair_id": "test_0083_snr+10",
+      "family_id": "test_0083",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 10,
+      "normalization": 106.10911392211916
+    },
+    {
+      "sample_index": 503,
+      "pair_id": "test_0083_snr+15",
+      "family_id": "test_0083",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 15,
+      "normalization": 105.81559928894043
+    },
+    {
+      "sample_index": 504,
+      "pair_id": "test_0084_snr-03",
+      "family_id": "test_0084",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": -3,
+      "normalization": 158.1777761077881
+    },
+    {
+      "sample_index": 505,
+      "pair_id": "test_0084_snr+00",
+      "family_id": "test_0084",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 0,
+      "normalization": 135.07096374511718
+    },
+    {
+      "sample_index": 506,
+      "pair_id": "test_0084_snr+03",
+      "family_id": "test_0084",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 3,
+      "normalization": 123.77562152862549
+    },
+    {
+      "sample_index": 507,
+      "pair_id": "test_0084_snr+06",
+      "family_id": "test_0084",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 6,
+      "normalization": 118.84182128906251
+    },
+    {
+      "sample_index": 508,
+      "pair_id": "test_0084_snr+10",
+      "family_id": "test_0084",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 10,
+      "normalization": 116.53427856445319
+    },
+    {
+      "sample_index": 509,
+      "pair_id": "test_0084_snr+15",
+      "family_id": "test_0084",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 15,
+      "normalization": 115.53827796936037
+    },
+    {
+      "sample_index": 510,
+      "pair_id": "test_0085_snr-03",
+      "family_id": "test_0085",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": -3,
+      "normalization": 152.70250221252442
+    },
+    {
+      "sample_index": 511,
+      "pair_id": "test_0085_snr+00",
+      "family_id": "test_0085",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 0,
+      "normalization": 128.58863540649418
+    },
+    {
+      "sample_index": 512,
+      "pair_id": "test_0085_snr+03",
+      "family_id": "test_0085",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 3,
+      "normalization": 116.9842641448975
+    },
+    {
+      "sample_index": 513,
+      "pair_id": "test_0085_snr+06",
+      "family_id": "test_0085",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 6,
+      "normalization": 111.59003295898438
+    },
+    {
+      "sample_index": 514,
+      "pair_id": "test_0085_snr+10",
+      "family_id": "test_0085",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 10,
+      "normalization": 109.00983325958255
+    },
+    {
+      "sample_index": 515,
+      "pair_id": "test_0085_snr+15",
+      "family_id": "test_0085",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 15,
+      "normalization": 108.20385574340838
+    },
+    {
+      "sample_index": 516,
+      "pair_id": "test_0086_snr-03",
+      "family_id": "test_0086",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": -3,
+      "normalization": 152.4326383972168
+    },
+    {
+      "sample_index": 517,
+      "pair_id": "test_0086_snr+00",
+      "family_id": "test_0086",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 0,
+      "normalization": 131.49986595153808
+    },
+    {
+      "sample_index": 518,
+      "pair_id": "test_0086_snr+03",
+      "family_id": "test_0086",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 3,
+      "normalization": 121.5890545654297
+    },
+    {
+      "sample_index": 519,
+      "pair_id": "test_0086_snr+06",
+      "family_id": "test_0086",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 6,
+      "normalization": 117.76269447326663
+    },
+    {
+      "sample_index": 520,
+      "pair_id": "test_0086_snr+10",
+      "family_id": "test_0086",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 10,
+      "normalization": 116.6581437301636
+    },
+    {
+      "sample_index": 521,
+      "pair_id": "test_0086_snr+15",
+      "family_id": "test_0086",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 15,
+      "normalization": 116.59338066101077
+    },
+    {
+      "sample_index": 522,
+      "pair_id": "test_0087_snr-03",
+      "family_id": "test_0087",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": -3,
+      "normalization": 153.1201305389405
+    },
+    {
+      "sample_index": 523,
+      "pair_id": "test_0087_snr+00",
+      "family_id": "test_0087",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 0,
+      "normalization": 128.6690103149414
+    },
+    {
+      "sample_index": 524,
+      "pair_id": "test_0087_snr+03",
+      "family_id": "test_0087",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 3,
+      "normalization": 116.3119808959961
+    },
+    {
+      "sample_index": 525,
+      "pair_id": "test_0087_snr+06",
+      "family_id": "test_0087",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 6,
+      "normalization": 110.29922302246095
+    },
+    {
+      "sample_index": 526,
+      "pair_id": "test_0087_snr+10",
+      "family_id": "test_0087",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 10,
+      "normalization": 106.60330146789552
+    },
+    {
+      "sample_index": 527,
+      "pair_id": "test_0087_snr+15",
+      "family_id": "test_0087",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 15,
+      "normalization": 105.5481209564209
+    },
+    {
+      "sample_index": 528,
+      "pair_id": "test_0088_snr-03",
+      "family_id": "test_0088",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": -3,
+      "normalization": 150.75070060729988
+    },
+    {
+      "sample_index": 529,
+      "pair_id": "test_0088_snr+00",
+      "family_id": "test_0088",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 0,
+      "normalization": 128.9165245819092
+    },
+    {
+      "sample_index": 530,
+      "pair_id": "test_0088_snr+03",
+      "family_id": "test_0088",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 3,
+      "normalization": 118.86107891082769
+    },
+    {
+      "sample_index": 531,
+      "pair_id": "test_0088_snr+06",
+      "family_id": "test_0088",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 6,
+      "normalization": 115.06009952545168
+    },
+    {
+      "sample_index": 532,
+      "pair_id": "test_0088_snr+10",
+      "family_id": "test_0088",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 10,
+      "normalization": 113.38009330749512
+    },
+    {
+      "sample_index": 533,
+      "pair_id": "test_0088_snr+15",
+      "family_id": "test_0088",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 15,
+      "normalization": 112.734281539917
+    },
+    {
+      "sample_index": 534,
+      "pair_id": "test_0089_snr-03",
+      "family_id": "test_0089",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": -3,
+      "normalization": 154.27538360595713
+    },
+    {
+      "sample_index": 535,
+      "pair_id": "test_0089_snr+00",
+      "family_id": "test_0089",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 0,
+      "normalization": 132.29630493164063
+    },
+    {
+      "sample_index": 536,
+      "pair_id": "test_0089_snr+03",
+      "family_id": "test_0089",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 3,
+      "normalization": 122.54075172424318
+    },
+    {
+      "sample_index": 537,
+      "pair_id": "test_0089_snr+06",
+      "family_id": "test_0089",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 6,
+      "normalization": 118.76625225067143
+    },
+    {
+      "sample_index": 538,
+      "pair_id": "test_0089_snr+10",
+      "family_id": "test_0089",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 10,
+      "normalization": 117.10823810577398
+    },
+    {
+      "sample_index": 539,
+      "pair_id": "test_0089_snr+15",
+      "family_id": "test_0089",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 15,
+      "normalization": 116.5390054702759
+    },
+    {
+      "sample_index": 540,
+      "pair_id": "test_0090_snr-03",
+      "family_id": "test_0090",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": -3,
+      "normalization": 165.7492349243164
+    },
+    {
+      "sample_index": 541,
+      "pair_id": "test_0090_snr+00",
+      "family_id": "test_0090",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 0,
+      "normalization": 145.28971595764162
+    },
+    {
+      "sample_index": 542,
+      "pair_id": "test_0090_snr+03",
+      "family_id": "test_0090",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 3,
+      "normalization": 135.2147466278076
+    },
+    {
+      "sample_index": 543,
+      "pair_id": "test_0090_snr+06",
+      "family_id": "test_0090",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 6,
+      "normalization": 130.70170684814457
+    },
+    {
+      "sample_index": 544,
+      "pair_id": "test_0090_snr+10",
+      "family_id": "test_0090",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 10,
+      "normalization": 127.74711719512943
+    },
+    {
+      "sample_index": 545,
+      "pair_id": "test_0090_snr+15",
+      "family_id": "test_0090",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 15,
+      "normalization": 126.69886829376225
+    },
+    {
+      "sample_index": 546,
+      "pair_id": "test_0091_snr-03",
+      "family_id": "test_0091",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": -3,
+      "normalization": 149.60908638000495
+    },
+    {
+      "sample_index": 547,
+      "pair_id": "test_0091_snr+00",
+      "family_id": "test_0091",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 0,
+      "normalization": 129.7600993347168
+    },
+    {
+      "sample_index": 548,
+      "pair_id": "test_0091_snr+03",
+      "family_id": "test_0091",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 3,
+      "normalization": 120.14070838928224
+    },
+    {
+      "sample_index": 549,
+      "pair_id": "test_0091_snr+06",
+      "family_id": "test_0091",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 6,
+      "normalization": 117.02781536102299
+    },
+    {
+      "sample_index": 550,
+      "pair_id": "test_0091_snr+10",
+      "family_id": "test_0091",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 10,
+      "normalization": 115.47969612121585
+    },
+    {
+      "sample_index": 551,
+      "pair_id": "test_0091_snr+15",
+      "family_id": "test_0091",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 15,
+      "normalization": 114.92174171447759
+    },
+    {
+      "sample_index": 552,
+      "pair_id": "test_0092_snr-03",
+      "family_id": "test_0092",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": -3,
+      "normalization": 155.91515472412112
+    },
+    {
+      "sample_index": 553,
+      "pair_id": "test_0092_snr+00",
+      "family_id": "test_0092",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 0,
+      "normalization": 132.93497657775882
+    },
+    {
+      "sample_index": 554,
+      "pair_id": "test_0092_snr+03",
+      "family_id": "test_0092",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 3,
+      "normalization": 122.2602112197876
+    },
+    {
+      "sample_index": 555,
+      "pair_id": "test_0092_snr+06",
+      "family_id": "test_0092",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 6,
+      "normalization": 117.8116424560547
+    },
+    {
+      "sample_index": 556,
+      "pair_id": "test_0092_snr+10",
+      "family_id": "test_0092",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 10,
+      "normalization": 115.52289810180665
+    },
+    {
+      "sample_index": 557,
+      "pair_id": "test_0092_snr+15",
+      "family_id": "test_0092",
+      "noise_bundle_id": "test_noise_01",
+      "target_snr_db": 15,
+      "normalization": 114.59098072052002
+    },
+    {
+      "sample_index": 558,
+      "pair_id": "test_0093_snr-03",
+      "family_id": "test_0093",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": -3,
+      "normalization": 169.02131446838385
+    },
+    {
+      "sample_index": 559,
+      "pair_id": "test_0093_snr+00",
+      "family_id": "test_0093",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 0,
+      "normalization": 149.90008506774902
+    },
+    {
+      "sample_index": 560,
+      "pair_id": "test_0093_snr+03",
+      "family_id": "test_0093",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 3,
+      "normalization": 141.571817855835
+    },
+    {
+      "sample_index": 561,
+      "pair_id": "test_0093_snr+06",
+      "family_id": "test_0093",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 6,
+      "normalization": 138.0772705078125
+    },
+    {
+      "sample_index": 562,
+      "pair_id": "test_0093_snr+10",
+      "family_id": "test_0093",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 10,
+      "normalization": 136.11701728820802
+    },
+    {
+      "sample_index": 563,
+      "pair_id": "test_0093_snr+15",
+      "family_id": "test_0093",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 15,
+      "normalization": 135.33737998962403
+    },
+    {
+      "sample_index": 564,
+      "pair_id": "test_0094_snr-03",
+      "family_id": "test_0094",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": -3,
+      "normalization": 156.46227287292484
+    },
+    {
+      "sample_index": 565,
+      "pair_id": "test_0094_snr+00",
+      "family_id": "test_0094",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 0,
+      "normalization": 132.35055267333985
+    },
+    {
+      "sample_index": 566,
+      "pair_id": "test_0094_snr+03",
+      "family_id": "test_0094",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 3,
+      "normalization": 120.62850944519046
+    },
+    {
+      "sample_index": 567,
+      "pair_id": "test_0094_snr+06",
+      "family_id": "test_0094",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 6,
+      "normalization": 115.27066963195801
+    },
+    {
+      "sample_index": 568,
+      "pair_id": "test_0094_snr+10",
+      "family_id": "test_0094",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 10,
+      "normalization": 112.12668315887453
+    },
+    {
+      "sample_index": 569,
+      "pair_id": "test_0094_snr+15",
+      "family_id": "test_0094",
+      "noise_bundle_id": "test_noise_00",
+      "target_snr_db": 15,
+      "normalization": 111.12040710449224
+    },
+    {
+      "sample_index": 570,
+      "pair_id": "test_0095_snr-03",
+      "family_id": "test_0095",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": -3,
+      "normalization": 146.33877311706544
+    },
+    {
+      "sample_index": 571,
+      "pair_id": "test_0095_snr+00",
+      "family_id": "test_0095",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 0,
+      "normalization": 123.90909141540529
+    },
+    {
+      "sample_index": 572,
+      "pair_id": "test_0095_snr+03",
+      "family_id": "test_0095",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 3,
+      "normalization": 112.6383249664307
+    },
+    {
+      "sample_index": 573,
+      "pair_id": "test_0095_snr+06",
+      "family_id": "test_0095",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 6,
+      "normalization": 108.44136970520024
+    },
+    {
+      "sample_index": 574,
+      "pair_id": "test_0095_snr+10",
+      "family_id": "test_0095",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 10,
+      "normalization": 106.52885684967042
+    },
+    {
+      "sample_index": 575,
+      "pair_id": "test_0095_snr+15",
+      "family_id": "test_0095",
+      "noise_bundle_id": "test_noise_02",
+      "target_snr_db": 15,
+      "normalization": 105.8873176574707
+    }
+  ]
+}

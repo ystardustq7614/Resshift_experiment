@@ -1,0 +1,114 @@
+{
+  "status": "completed",
+  "checkpoint": "/data2/user/zyq/projects/Resshift-E005/outputs/experiments/E005/run_a_full/checkpoints/best.pt",
+  "checkpoint_sha256": "73a9af783d15cf9e9791d6205271c8404649198d7613254bc7bd856451952f32",
+  "config": "checkpoint.config",
+  "checkpoint_progress": {
+    "epoch": 159,
+    "global_step": 4800
+  },
+  "model_config": {
+    "image_size": 128,
+    "input_size": [
+      128,
+      4096
+    ],
+    "lq_size": 128,
+    "in_channels": 1,
+    "out_channels": 1,
+    "cond_lq": true,
+    "cond_mask": false,
+    "model_channels": 160,
+    "channel_mult": [
+      1,
+      2,
+      2,
+      4
+    ],
+    "num_res_blocks": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "attention_resolutions": [
+      128,
+      64,
+      32,
+      16
+    ],
+    "swin_embed_dim": 192,
+    "num_heads": -1,
+    "num_head_channels": 32,
+    "swin_depth": 2,
+    "window_size": 8,
+    "mlp_ratio": 4,
+    "dropout": 0,
+    "conv_resample": true,
+    "dims": 2,
+    "use_scale_shift_norm": true,
+    "resblock_updown": false,
+    "use_fp16": false,
+    "use_res_checkpoint": true,
+    "use_swin_checkpoint": true
+  },
+  "diffusion_config": {
+    "normalize_input": true,
+    "sf": 1,
+    "latent_flag": false,
+    "schedule_name": "exponential",
+    "min_noise_level": 0.04,
+    "steps": 15,
+    "kappa": 2.0,
+    "etas_end": 0.99,
+    "schedule_kwargs": {
+      "power": 0.3
+    },
+    "predict_type": "xstart",
+    "weighted_mse": false,
+    "timestep_respacing": null
+  },
+  "device": "cuda",
+  "precision": "fp32",
+  "torch_version": "2.4.1+cu124",
+  "numpy_version": "1.26.4",
+  "elapsed_seconds": 139.69957989268005,
+  "prediction_method": "diffusion.p_sample_loop",
+  "diffusion_steps": 15,
+  "clip_denoised": false,
+  "seed": 20261027,
+  "seed_scheme": "reset seed before each input array; single sequential RNG stream in array index order; one sample per batch",
+  "scale_note": "Predictions keep input normalization scale; no per-sample rescaling or clipping unless --clip-denoised.",
+  "records": [
+    {
+      "input_name": "event_inputs.npy",
+      "input_path": "/data2/user/zyq/projects/Resshift-E005/outputs/experiments/E005/eval_best_20261217/real_prepared/event_inputs.npy",
+      "input_sha256": "181c75960e28d85b9622d6e9d079933183c459e03f02b053fd516ff948763370",
+      "input_dtype": "float32",
+      "prediction_path": "event_predictions.npy",
+      "prediction_sha256": "473ecde29866232c1e6cee7896e454116e114d9c04feb98da88f24188e210bed",
+      "shape": [
+        8,
+        128,
+        4096
+      ],
+      "num_samples": 8,
+      "prediction_dtype": "float32"
+    },
+    {
+      "input_name": "background_inputs.npy",
+      "input_path": "/data2/user/zyq/projects/Resshift-E005/outputs/experiments/E005/eval_best_20261217/real_prepared/background_inputs.npy",
+      "input_sha256": "7e95e0ef7017e7d17dfcd7002eee6004cbf77e1bc487fd70bcf6077b2dde642b",
+      "input_dtype": "float32",
+      "prediction_path": "background_predictions.npy",
+      "prediction_sha256": "4d64a662db7e82e1cdb16ee2c8d04b29650fb1f78726a49dc3a5d75c59771113",
+      "shape": [
+        8,
+        128,
+        4096
+      ],
+      "num_samples": 8,
+      "prediction_dtype": "float32"
+    }
+  ]
+}

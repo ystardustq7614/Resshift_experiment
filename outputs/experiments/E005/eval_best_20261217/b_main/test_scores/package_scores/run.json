@@ -1,0 +1,11 @@
+{
+  "split": "test",
+  "scale": "conditional",
+  "control": "mixture",
+  "scientific_acceptance": "NOT_ASSESSED",
+  "definition": "relativeL2 ||p-y||/||y||; signed projection gain <p,y>/<y,y>; correlation global centered over selected region; spectral ratios per-channel continuous windows then median. Null only for undefined energy/variance/count.",
+  "weak_component_scope": "Subtract known other clean components before comparing to weak target; diagnostic conditional on oracle other components, not proof of output decomposition.",
+  "prediction_identity": "Array order must follow manifest; caller must preserve model/config and prediction provenance.",
+  "packet_region_truth_available": true,
+  "statistical_unit": "noise_bundle_id / clean family; not SNR variants or channels"
+}

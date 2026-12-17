@@ -1,0 +1,136 @@
+{
+  "cli": {
+    "config": "configs/das_swin_e005_a_full.json",
+    "data_dir": "/data2/user/zyq/datasets/das_semisynthetic_v2a/data",
+    "output_dir": "outputs/experiments/E005/run_a_full",
+    "device": "cuda",
+    "smoke_test": 9000,
+    "resume": null,
+    "region_label_dir": null
+  },
+  "initialization": "random",
+  "world_size": 2,
+  "device": "cuda:0",
+  "total_steps": 9000,
+  "warmup_steps": 300,
+  "updates_per_epoch": 30,
+  "data_identity": {
+    "data_dir_realpath": "/data2/user/zyq/datasets/das_semisynthetic_v2a/data",
+    "num_samples": 240,
+    "sample_shape": [
+      1,
+      128,
+      4096
+    ],
+    "sample_dtype": "torch.float32",
+    "source_x_dtype": "float32",
+    "source_y_dtype": "float32",
+    "x_npy_sha256": "3b44342061d685a45671d83e7e0c4726a21b2ea8d756a5f5905fb3e04d2a2bf4",
+    "y_npy_sha256": "dec112226319c9449bace914a1c57fd5eb30ede96dc96573d9f71ddc99be9b23",
+    "config_json_sha256": "1d37eb1c6e8de3267b3926ca309b315519103e3cf75b4e36f3a39d33f35cda48",
+    "manifest_csv_sha256": "db9cbf607724a0e646db78a7df1bff86a3faa76f33dcc0bf9065480161ab03b6"
+  },
+  "validation_data_identity": {
+    "data_dir_realpath": "/data2/user/zyq/datasets/das_semisynthetic_v2a/data",
+    "num_samples": 288,
+    "shape": [
+      288,
+      128,
+      4096
+    ],
+    "validator_sha256": "2888f39e6a974487511f3954352e1956d802ab33c5c1e48c13a8b46b2bb28a23",
+    "package_dir": "/data2/user/zyq/datasets/das_semisynthetic_v2a",
+    "inputs_sha256": "228b15984e776e71babe4806338243ee01600fb187919c6c80fe8c3475167e4e",
+    "targets_sha256": "6052b372bb0c7db0f075873f002d51ee13fe30f52c1d9e33db58fa46640fee2c",
+    "manifest_sha256": "db9cbf607724a0e646db78a7df1bff86a3faa76f33dcc0bf9065480161ab03b6",
+    "sha256sums_sha256": "d991e1663a1701055b37904124ea6c3c0f768a3b8f8249ec3393607a28db7561",
+    "manifest_verified": true,
+    "sha256sums_verified": true
+  },
+  "region_label_identity": null,
+  "config": {
+    "model": {
+      "image_size": 128,
+      "input_size": [
+        128,
+        4096
+      ],
+      "lq_size": 128,
+      "in_channels": 1,
+      "out_channels": 1,
+      "cond_lq": true,
+      "cond_mask": false,
+      "model_channels": 160,
+      "channel_mult": [
+        1,
+        2,
+        2,
+        4
+      ],
+      "num_res_blocks": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "attention_resolutions": [
+        128,
+        64,
+        32,
+        16
+      ],
+      "swin_embed_dim": 192,
+      "num_heads": -1,
+      "num_head_channels": 32,
+      "swin_depth": 2,
+      "window_size": 8,
+      "mlp_ratio": 4,
+      "dropout": 0,
+      "conv_resample": true,
+      "dims": 2,
+      "use_scale_shift_norm": true,
+      "resblock_updown": false,
+      "use_fp16": false,
+      "use_res_checkpoint": true,
+      "use_swin_checkpoint": true
+    },
+    "diffusion": {
+      "normalize_input": true,
+      "sf": 1,
+      "latent_flag": false,
+      "schedule_name": "exponential",
+      "min_noise_level": 0.04,
+      "steps": 15,
+      "kappa": 2.0,
+      "etas_end": 0.99,
+      "schedule_kwargs": {
+        "power": 0.3
+      },
+      "predict_type": "xstart",
+      "weighted_mse": false,
+      "timestep_respacing": null
+    },
+    "validation": {
+      "interval_epochs": 20
+    },
+    "training": {
+      "seed": 20261027,
+      "micro_batch_size": 1,
+      "accumulation_steps": 4,
+      "num_workers": 0,
+      "epochs": 300,
+      "warmup_epochs": 10,
+      "warmup_start_lr": 5e-06,
+      "peak_lr": 5e-05,
+      "min_lr": 5e-06,
+      "optimizer": "AdamW",
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.0001,
+      "max_grad_norm": 1.0
+    }
+  }
+}

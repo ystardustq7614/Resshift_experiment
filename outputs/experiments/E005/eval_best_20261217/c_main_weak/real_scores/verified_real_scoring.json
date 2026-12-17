@@ -1,0 +1,21 @@
+{
+  "status": "completed",
+  "checkpoint": "/data2/user/zyq/projects/Resshift-E005/outputs/experiments/E005/run_c_main_weak/checkpoints/best.pt",
+  "checkpoint_sha256": "4cc71b766d89ca8e4f7d1f79a8cdbdd24b886b6c1757e55f20a4d381f63bfa6a",
+  "inference_metadata": "/data2/user/zyq/projects/Resshift-E005/outputs/experiments/E005/eval_best_20261217/c_main_weak/real_pred/inference_metadata.json",
+  "inference_metadata_sha256": "1fccac00f50ba29ec7356f70059b7ba717392d6ee6401fbd702dad54ed7f9df7",
+  "input_index": "/data2/user/zyq/projects/Resshift-E005/outputs/experiments/E005/eval_best_20261217/real_prepared/input_index.json",
+  "input_index_sha256": "76a12bfec0ad435d053e15e44bd12a8084df7f6e2bc1484268e47d50e55101ec",
+  "event_inputs_sha256": "181c75960e28d85b9622d6e9d079933183c459e03f02b053fd516ff948763370",
+  "background_inputs_sha256": "7e95e0ef7017e7d17dfcd7002eee6004cbf77e1bc487fd70bcf6077b2dde642b",
+  "event_predictions_sha256": "c248570c95197665bd2feccbd114248cb35fc8fc084655a0face313715a2480c",
+  "background_predictions_sha256": "fdb025c310078096ed6b4eede8b353917e99c0e361cb3140dee014004e51b71f",
+  "sha256sums_sha256": "492db043347498f0fc0a3233f96a162e846e3e40b5be95d07bc71b70d3a20deb",
+  "scorer_sha256": "bf38e6c5a7fab7869c43668d8473585fd26a974242aa088bc1c9d14dceb59602",
+  "metrics_py_sha256": "ebc5777798bad9ed8aac09f50e7c83384036f602cb8f5c003a9360ad533e6deb",
+  "attention_marks_sha256": "fefe16ad7e4f2944b9662ae83a01e946f137476c1533a247ebd2dc87014260bf",
+  "context_rows_verified": true,
+  "sha256sums_verified": true,
+  "package_scores_dir": "package_scores",
+  "package_scoring_metadata_sha256": "db1cd2b696bb7c933103b289526db8ec15c2751ab92e2872059498c47adb60b4"
+}
