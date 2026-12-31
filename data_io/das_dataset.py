@@ -6,6 +6,7 @@ import torch
 from torch.utils.data import Dataset
 
 VALID_SPLITS = ("train", "val", "test")
+VALID_DTYPES = (np.float16, np.float32)
 
 
 class PairDataset(Dataset):
@@ -41,14 +42,14 @@ class PairDataset(Dataset):
         self.x_mmap = np.load(x_path, mmap_mode="r", allow_pickle=False)
         self.y_mmap = np.load(y_path, mmap_mode="r", allow_pickle=False)
 
-        # 检查 dtype 必须为 float16
-        if self.x_mmap.dtype != np.float16:
+        # 检查 dtype 必须为 float16 或 float32
+        if self.x_mmap.dtype not in VALID_DTYPES:
             raise ValueError(
-                f"Expected float16 dtype for {x_path}, got {self.x_mmap.dtype}"
+                f"Expected float16 or float32 dtype for {x_path}, got {self.x_mmap.dtype}"
             )
-        if self.y_mmap.dtype != np.float16:
+        if self.y_mmap.dtype not in VALID_DTYPES:
             raise ValueError(
-                f"Expected float16 dtype for {y_path}, got {self.y_mmap.dtype}"
+                f"Expected float16 or float32 dtype for {y_path}, got {self.y_mmap.dtype}"
             )
 
         # 检查维度与形状

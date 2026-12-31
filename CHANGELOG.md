@@ -1,5 +1,24 @@
 # 改动记录
 
+## 2026-12-14 · E006 · 方案 C 动态数据集、训练接入、预检与本机验收
+
+改动及影响：
+- 新增 [dynamic_das_dataset.py](data_io/dynamic_das_dataset.py)（SHA-256 `cb2a562f...`）：实现 v2a train 240 家族只读核验、C 组 300 轮确定性排表（60 原单 / 60 原双 / 120 重组双包、180 常规 / 36 高 SNR / 24 Clean、14 束 6×16+8×15 束内无放回、9 轮拉丁方频带覆盖与 20 轮双交叉表审计、非循环平移与保护窗/能量/支持点拒绝及同频带交换）、float64 重组配噪与 float32 回算校验及幂等 `DynamicTrainDataset`。
+- 更新 [train_das.py](scripts/training/train_das.py)（SHA-256 `429441ba...`）：新增可选顶级 `dynamic` 配置严格校验（要求 `num_workers=0`）、动态数据身份与断点恢复全字段/代码摘要核对、轮次 `plan_hash` 与双卡分片一致性同步、累积窗口数据异常跨卡同步退出，以及恢复时 `training_log.jsonl` 尾部修复与未提交步数记录；完全保留静态 `PairDataset` 路径与旧恢复兼容。
+- 新增 [das_swin_dynamic_C.json](configs/das_swin_dynamic_C.json)、[das_swin_dynamic_C_smoke.json](configs/das_swin_dynamic_C_smoke.json)、CPU 预检 CLI [preflight_e006_dynamic.py](scripts/preparation/preflight_e006_dynamic.py) 及回归测试 [test_e006_dynamic_training.py](tests/test_e006_dynamic_training.py)。
+- 口径备案：真实 v2a 的 6 个 `f < 8.57 Hz` 低频单包在原位即存在 `3/f > 0.35 s` 极左缘未覆盖，移位检查要求覆盖全部 128 道参考到时且 100% 保留原始 `snr_support ∩ est_mask`（零裁剪丢失），不改原始 `snr_support`。
+
+验证状态与证据链接：
+- 新增测试 `test_e006_dynamic_training.py` 9/9 通过；全量 `tests/` 90 项中 84 通过、1 因 Windows Gloo 跳过、5 项既有 E004 图表 QA 因本机未装 PyMuPDF 报错（E006 与全部训练/评估/指标回归零失败）。
+- 真实 v2a 完整 300 轮 + SHA-256 CPU 预检 8/8 通过（耗时 149.41 s，960+24 条独立复算最大 SNR 误差 `5.91e-8 dB`、`|q99.5-1|=4.47e-8`、张量最大绝对差 `0.0`，总拒绝率 0.404%，20 轮交叉表零空格），唯一证据见 [preflight_C_20261214](outputs/experiments/E006/preflight_C_20261214/preflight_summary.md)。
+- 独立只读代码审计 0 项阻断缺陷；`git diff --check` 通过。尚未在 Linux/NCCL 双卡执行试跑或正式训练；提交：未提交。
+
+## 2026-12-14 · E006 分支与实验方案
+
+从 `b746bcb` 建立 `codex/exp/e006/code`，迁入 E004 的 v2a 训练、验证、推理、评分和对照实现及对应测试。E006 方案和任务入口沿用 E004 的历史证据，后续结果写入 `outputs/experiments/E006/`。[当前任务](TASK.md) · [实验方案](docs/E006_DYNAMIC_TRAINING_PLAN_ZH.md)
+
+以 SHA-256 核对迁移代码、配置及 E004 基线权重，在新工作区核验 48 个验证家族的 288 条观测和方案链接。相关回归 44 项通过，1 项因本机 Gloo 后端无法创建设备而跳过。本阶段的迁移存放在 E006 本地工作区。
+
 ## 2026-11-17 · WF-20261117 · 保护与协作入口
 
 已保存拟迁移的 11 份源码及原有材料字节，记录历史元数据保护清单；建立 TASK、WORKFLOW 和文档导航，根 AGENTS 增加核心协作入口。

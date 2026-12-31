@@ -1,29 +1,27 @@
-# ResShift：真实信号恢复边界
+# ResShift E006 · 动态配噪与波包重组
 
-**唯一研究主线：模型在什么噪声程度上恢复不了真实信号？**
+本目录是 `codex/exp/e006/code` 的独立实验工作区，负责动态配噪、高 SNR 与 Clean 恒等训练、单包重组及频谱消融。[当前任务](TASK.md) · [实验方案](docs/E006_DYNAMIC_TRAINING_PLAN_ZH.md)
 
-本目录为主集成工作区，集成分支为`codex/recovery-boundary-integration`；当前工作分支与阶段见 [TASK](TASK.md)。已整合dataset工作区的生成/审计/绘图材料，以及weak_signal工作区的模型代码、对照扫描、checkpoint和保存的预测；原weak_signal目录保留。
-
-先读[协作说明](AGENTS.md)和[研究定义与证据边界](docs/RESEARCH_MAINLINE.md)。当前按全零输出判定恢复失败，报告每个窗口的噪声条件和失败比例。ΔSNR用于描述相对含噪输入的误差变化。
+E004 提供已冻结的基线与参考对照，原始数据与历史产物按方案引用。[协作说明](AGENTS.md) · [E001 历史记录](docs/RESEARCH_MAINLINE.md)
 
 当前工作见 [TASK](TASK.md)，协作步骤见 [WORKFLOW](docs/EXPERIMENT_WORKFLOW.md)，实际改动见 [CHANGELOG](CHANGELOG.md)，相关问题复盘见 [LESSONS](docs/WORKFLOW_LESSONS.md)。文档状态及目录覆盖统一在 [docs 导航](docs/README.md)维护。
 
 命令脚本已按职责归入 [scripts](scripts/README.md)：[训练](scripts/training/README.md)、[输入准备](scripts/preparation/README.md)、[推理调度](scripts/inference/README.md)、[结果分析](scripts/analysis/README.md)；复用数据读取在 [data_io](data_io/README.md)。从仓库根使用模块命令，不再保留根目录同名入口。模型调用根 [models](models/README.md)，保留实现单独见 [261023_Leizheng_resshift](261023_Leizheng_resshift/README.md)，不强制同步两套实现。
 
-- [当前汇报文案](docs/report_materials_20261114/汇报文案.md)：最多3页正文，集中回答观测到的恢复退化及边界缺口。
+- [既有恢复边界汇报文案](docs/report_materials_20261114/汇报文案.md)：最多3页正文，集中回答观测到的恢复退化及边界缺口。
 - [整合记录与覆盖清单](docs/integration_20261115/README.md)：备份、冲突、分支/目录及路径验证。
-- 正式数据：`DAS_Semisynthetic_Test/DAS_Semisynthetic_Test/dataset/`；checkpoint：`runs/das_4gpu/checkpoints/last.pt`。
+- E001 历史数据位于 `DAS_Semisynthetic_Test/DAS_Semisynthetic_Test/dataset/`，历史 checkpoint 位于 `runs/das_4gpu/checkpoints/last.pt`。
 - 全36样本扫描：`outputs/noise_amplitude_sweep_all36_20261113/`。历史JSON保持原样，读取旧worktree路径时由`visualization/scripts/result_paths.py`映射到本目录。
-- 模型与大数组保留在本地，受现有忽略规则保护；Git提交不替代完整文件备份。本任务不启动新训练或推理。
+- 模型与大数组保留在本地，受现有忽略规则保护。E006 的新训练和推理按 TASK 记录来源及输出位置。
 
-以下保留训练、评估和历史图表的原有用法。
+E006 动态训练命令见实验方案。以下是既有静态训练、评估和历史图表的用法。
 
 # ResShift DAS 训练代码
 
 已有绘图脚本与图像集中在 [visualization/](visualization/README.md)，可直接打开
 [服务器模型去噪结果图库](visualization/index.html) 查看原有全时长及1.0–2.2秒局部四联图。
 
-将 Swin U-Net / ResShift 用于配对 DAS 波场去噪：输入 noisy，监督目标 clean，使用普通 MSE。支持单卡 BF16、梯度累积、两类梯度检查点，以及完整 epoch 保存/下一 epoch 恢复。支持独立测试集完整15步采样评估与可视化；训练中尚未自动验证或按best选模。
+将 Swin U-Net / ResShift 用于配对 DAS 波场去噪：输入 noisy，监督目标 clean，使用普通 MSE。支持单卡 BF16、梯度累积、两类梯度检查点，以及完整 epoch 保存/下一 epoch 恢复。当前默认每 20 epoch 及末轮自动验证，按验证集平均相对 L₂ 保存 `best.pt`；`last.pt` 用于恢复。新训练与服务器验收见 [E004 训练中验证与选模](docs/E004_TRAINING_VALIDATION_ZH.md)。
 
 代码来自已验收的 R008：`bbb4c89`。该历史快照保留服务器训练与评估代码及回传日志；本次仅在主集成分支整合，其他历史分支保留原代码职责。评估回归测试位于 `tests/test_evaluate_das.py`。
 
@@ -88,7 +86,7 @@ python -m scripts.training.train_das --config configs/das_swin.json --data-dir /
   --resume runs/das_single/checkpoints/last.pt
 ```
 
-输出包括：`resolved_config.json`（配置/预算）、`training_log.jsonl`（loss/LR/梯度范数）、`checkpoints/last.pt`（模型/AdamW/进度/RNG）、`smoke_result.json`（本次执行结果）。恢复在原日志追加resume分段，进度以last为准。只加载自己生成且可信的last；当前不自动验证、早停或选best。
+输出包括：`resolved_config.json`（配置/预算）、`training_log.jsonl`（loss/LR/梯度范数）、`checkpoints/last.pt`（模型/AdamW/进度/RNG/选模状态）、`smoke_result.json`（本次执行结果）。启用验证后另存 `validation_log.jsonl`、逐观测报告和最佳轮 `checkpoints/best.pt`。恢复在原日志追加resume分段，进度以last为准。只加载自己生成且可信的 checkpoint；本轮不启用早停。
 
 主要文件：`scripts/training/train_das.py` 为训练/恢复入口，`data_io/das_dataset.py` 为只读配对NPY读取，`configs/das_swin.json` 为默认配置，`models/` 为模型与扩散实现。详细参数和文件职责由各功能 README 维护；本页保留主要用法及既有实验背景。
 

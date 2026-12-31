@@ -1,43 +1,19 @@
-# 当前任务
+# 当前任务 · E006
 
-任务编号 E001，当前阶段为 analysis。[恢复边界初步报告](docs/experiments/E001/preliminary_report_20261118.md)已交付。正式运行 `20261118_run01` 于 2026-11-18 12:41 启动，14:52 完成全部 8 档推理及自动分析（退出码 0），结果已独立核验。
+E006 专用于动态配噪、Clean 恒等训练、单包重组和频谱消融。目标是改善 DAS 弱波包、高频及后续段恢复，减少高 SNR 后到弱包退化，并在真实 698、422 上观察保形和背景压制。
 
-工作区：`E:/VS project/261023_Yuqing_Resshift_expertiment`；分支：`codex/exp/e001/analysis`；共同冻结基线与 HEAD：`2a2e6bdeaeded645295bbe182c3e4cfec19fe71d`（未提交、未推送）。
+- 工作分支为 `codex/exp/e006/code`，从 E004 的 Git 基线 `b746bcb` 建立。现阶段为建分支和迁移已存在的训练、评测代码与方案。
+- 只有一次训练预算时优先 C。完整消融为 A、B、B75、C、Dᵧ、Dₙ。采样、预算、试跑、指标和验收以方案为准。[E006 实验方案](docs/E006_DYNAMIC_TRAINING_PLAN_ZH.md)
+- 训练使用 v2a train 的 240 份原尺度家族数据及 14 个噪声束。固定 val/test 只用于验证与评测。真实记录只在模型冻结后评测。[数据说明](docs/E004_DATASETS_ZH.md)
+- E004 原工作区提供只读基线和冻结对照。主比较使用训练 9000 步的 `run_01/last.pt`。E006 首轮从头训练，独立记录验证选出的 `best.pt)。[E004 历史分析](<E:/VS project/261023_Yuqing_Resshift_e004/outputs/experiments/E004/analysis_run01_20261204/report.md>)
+- E006 实验新产物写入 `outputs/experiments/E006/<run_id>/`。迁入的历史对照入口仍校验 E004 基线权重身份，复核旧对照时使用显式外部输入、权重和全新输出目录。
 
-## 范围与负责人
+## 实施顺序
 
-唯一写入负责人：主 agent（运行期间另派只读监控 subagent 全程巡检并已正常下线）。
+1. **已完成（本机回归与 CPU 预检验收通过）**：实现训练专用动态数据集 [dynamic_das_dataset.py](data_io/dynamic_das_dataset.py)、配置 [das_swin_dynamic_C.json](configs/das_swin_dynamic_C.json) / [das_swin_dynamic_C_smoke.json](configs/das_swin_dynamic_C_smoke.json)、训练接入 [train_das.py](scripts/training/train_das.py)、CPU 预检 CLI [preflight_e006_dynamic.py](scripts/preparation/preflight_e006_dynamic.py) 与回归测试 [test_e006_dynamic_training.py](tests/test_e006_dynamic_training.py)。
+   - 真实 v2a 完整 300 轮 + SHA-256 CPU 预检证据见 [preflight_summary.md](outputs/experiments/E006/preflight_C_20261214/preflight_summary.md)（`overall_passed=true`，`schedule_sha256=c039e4a678afdcb8...`）。
+   - 口径备案：v2a 120 个单包中有 6 个低频单包（`f < 8.57 Hz`，`3/f > 0.35 s`：`train_0052/0062/0074/0096/0100/0104`）在原位即存在极左缘 2–30 点（`< 4×10⁻⁷` 能量）落在原 `snr_support` 左界之外；移位支持区检查采用“非空 + 覆盖全部 128 道参考到时 + 100% 保留原始 `snr_support ∩ est_mask`（零裁剪丢失）”，不修改原始 `snr_support` 且已全部纳入边界独立复算。
+2. **待执行（服务器阶段）**：在 Linux/NCCL 双卡跑完整一轮（30 步）及断点恢复（60 步）试跑（使用 `configs/das_swin_dynamic_C_smoke.json`）。
+3. **待执行**：试跑通过后按方案运行正式 9000 步训练（`configs/das_swin_dynamic_C.json`），冻结权重、输入清单和推理设置，完成半合成与真实评测，再记录通过项和剩余限制。
 
-- 正式输出：`outputs/experiments/E001/20261118_run01/`（含 `run.json`、8 档预测与 `metrics.csv`、以及自动生成的 `analysis/`）
-- 唯一运行核验证据：[run_evidence_20261118_run01/](docs/experiments/E001/run_evidence_20261118_run01/)
-- 运行交接报告：[run_handoff_20261118_run01.md](docs/experiments/E001/run_handoff_20261118_run01.md)
-
-本次未修改任何生产源码、配置、测试、原始数组、checkpoint 或历史产物，未提交或推送。
-
-## 本轮结果
-
-- 全部 8 档新增 α（执行顺序 `2.0 → 0.625 → 4.0 → 0.375 → 3.0 → 1.5 → 8.0 → 6.0`）均退出码 0，`run.json` 为 `status: "completed"`、`stop_reason: "max_total_alphas_reached"`、`unexecuted_alphas: []`，总耗时 `7867.33 s`（131.1 分钟，早于 195 分钟推理硬截止）。
-- 8 档 × 7 文件共 56 份输出文件重算 SHA-256 与 `run.json` 零失配；`analysis/analysis.json` 为 `status: "completed"`、`conclusions_valid: true`，与 `run.json` 回写 SHA-256 一致；`per_sample.csv` 精确 1512 行且主键唯一完备；`crossing_intervals.csv` 完整覆盖 108 个样本窗口。
-- 9 份受测代码/配置/测试文件零漂移；原始数组、权重与历史结果字节不变；GPU 已完全释放。
-
-以上为run阶段历史交接。用户随后指派合并旧新α对比，已进入analysis，见下方当前追加任务；不提交或启动其他实验。
-
-## 用户追加的结果独立复核
-
-2026-11-18 按用户“推理跑完了，检查核实推理结果”完成全量复核：56份输出hash匹配，八档保存数组的全量公式/目标/误差对应关系通过；独立公式复算864条新增窗口指标与288条evaluator逐样本RMSE/L2一致；1512行合并表、42行summary及108个样本窗口跨越记录一致。当前无需因核验重跑。新证据与限制见 [结果独立复核](docs/experiments/E001/result_verification_20261118_run01/README.md)，保留旧运行核验证据，不改正式产物。当前仍停留run分支，未自行进入analysis或重跑推理。
-
-## 14 档 α 直观对比
-
-2026-11-18 用户授权把新增八档与旧六档放在一起对比。阶段：analysis；已从 run 无损创建 `codex/exp/e001/analysis`，基线不变。主 agent 为唯一写入负责人。
-
-复用已核验的1512行逐样本指标和42行汇总，新增 `visualization/e001_alpha_comparison_20261118/` 的绘图脚本、来源数据、PNG/PDF、QA和说明，维护TASK、CHANGELOG、实验/可视化/文档导航。主要图回答全场、后段、末段如何随噪声幅值退化；区分旧六档和新八档，保留中位数、四分位范围、36样本分母和干净基线，不把数学参照称为应用失败阈值。
-
-不修改推理/分析生产实现或正式产物，不重跑模型，不提交或推送。新图通过来源、聚合自检、渲染对齐和PDF/视觉检查后交付。
-
-### 14档对比交付
-
-两张对比图（四指标中位数/IQR总览、每档数学参照计数）及PNG/PDF/SVG、42组来源数据和QA已交付，见 [对比图交接](visualization/e001_alpha_comparison_20261118/README.md)。1512行全样本保留；聚合自检、四面板对齐、PDF文字与碰撞检查通过。明确旧/新档、36样本分母、无限SNR与末段2个基线失真。未修改生产源码、正式数组/结果或旧报告，未重跑推理、提交或推送；当前范围交付即停。
-
-## 恢复边界初步报告
-
-按用户确定的全零基线更新研究定义及报告。真值能量为正的样本窗口在相对 L₂≥1 时记为恢复失败。已复核 14 档共 1,512 行结果，报告分窗口列出失败数、最早观测到的新增失败区间和同窗输入 SNR。[报告正文](docs/experiments/E001/preliminary_report_20261118.md)
+当前已完成本机实施、回归测试、真实 v2a 300 轮 CPU 预检与独立代码审计，尚未上服务器训练或提交推送。

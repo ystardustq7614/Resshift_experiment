@@ -18,6 +18,12 @@ from torch.utils.data.distributed import DistributedSampler
 from data_io.das_dataset import PairDataset
 from models.script_util import create_gaussian_diffusion
 from models.unet import UNetModelSwin
+from scripts.training.validation import (
+    prepare_validation,
+    publish_selection,
+    run_validation,
+    update_selection,
+)
 
 
 def compute_buffer_digest(buf: torch.Tensor) -> str:
@@ -27,8 +33,55 @@ def compute_buffer_digest(buf: torch.Tensor) -> str:
     ).hexdigest()
 
 
+def _get_trainer_sha256() -> str:
+    """计算当前训练入口脚本 train_das.py 的 SHA-256 摘要"""
+    try:
+        with open(__file__, "rb") as f:
+            return hashlib.sha256(f.read()).hexdigest()
+    except Exception:
+        return "unknown"
+
+
+def _reconcile_training_log_on_resume(log_file: str, committed_global_step: int) -> int:
+    """修复中断导致的 training_log.jsonl 尾部半行，并统计未提交步数的保留记录数"""
+    uncommitted_step_records = 0
+    with open(log_file, "r+b") as handle:
+        while True:
+            line_start = handle.tell()
+            line = handle.readline()
+            if not line:
+                break
+            if not line.strip():
+                continue
+            try:
+                row = json.loads(line.decode("utf-8"))
+            except (ValueError, UnicodeDecodeError):
+                if handle.read():
+                    raise ValueError("training_log.jsonl 中部损坏，拒绝恢复。")
+                handle.seek(line_start)
+                handle.truncate()
+                break
+            if not isinstance(row, dict):
+                raise ValueError("training_log.jsonl 存在非 JSON 对象行，拒绝恢复。")
+            if not line.endswith(b"\n"):
+                handle.seek(0, os.SEEK_END)
+                handle.write(b"\n")
+            if "global_step" in row and "event" not in row:
+                step_val = row["global_step"]
+                if (
+                    isinstance(step_val, int)
+                    and not isinstance(step_val, bool)
+                    and step_val >= committed_global_step
+                ):
+                    uncommitted_step_records += 1
+    return uncommitted_step_records
+
+
 def compute_data_identity(data_dir: str, dataset: Any) -> Dict[str, Any]:
     """计算数据集的轻量身份标识，用于跨 run/resume 严格核验 (R008)"""
+    if hasattr(dataset, "get_data_identity"):
+        return dataset.get_data_identity()
+
     norm_data_dir = os.path.realpath(data_dir)
     num_samples = len(dataset)
     sample_shape: List[int] = []
@@ -43,19 +96,43 @@ def compute_data_identity(data_dir: str, dataset: Any) -> Dict[str, Any]:
         if os.path.isfile(p):
             h = hashlib.sha256()
             with open(p, "rb") as f:
-                while chunk := f.read(65536):
+                while chunk := f.read(1048576):
                     h.update(chunk)
             return h.hexdigest()
         return None
 
+    split = getattr(dataset, "split", "train")
+    x_npy_path = os.path.join(data_dir, f"{split}_x.npy")
+    y_npy_path = os.path.join(data_dir, f"{split}_y.npy")
+
     config_json_path = os.path.join(data_dir, "config.json")
     manifest_csv_path = os.path.join(data_dir, "manifest.csv")
+    if (
+        not os.path.isfile(config_json_path)
+        and not os.path.isfile(manifest_csv_path)
+        and os.path.basename(norm_data_dir) == "data"
+    ):
+        # v2a 等数据包将 config.json 与 manifest.csv 置于 data/ 的上一级目录。
+        parent_dir = os.path.dirname(norm_data_dir)
+        parent_cfg = os.path.join(parent_dir, "config.json")
+        parent_manifest = os.path.join(parent_dir, "manifest.csv")
+        if os.path.isfile(parent_cfg):
+            config_json_path = parent_cfg
+        if os.path.isfile(parent_manifest):
+            manifest_csv_path = parent_manifest
+
+    source_x_dtype = str(dataset.x_mmap.dtype) if hasattr(dataset, "x_mmap") else None
+    source_y_dtype = str(dataset.y_mmap.dtype) if hasattr(dataset, "y_mmap") else None
 
     return {
         "data_dir_realpath": norm_data_dir,
         "num_samples": num_samples,
         "sample_shape": sample_shape,
         "sample_dtype": sample_dtype,
+        "source_x_dtype": source_x_dtype,
+        "source_y_dtype": source_y_dtype,
+        "x_npy_sha256": _file_hash(x_npy_path),
+        "y_npy_sha256": _file_hash(y_npy_path),
         "config_json_sha256": _file_hash(config_json_path),
         "manifest_csv_sha256": _file_hash(manifest_csv_path),
     }
@@ -79,6 +156,7 @@ def save_checkpoint(
     use_cuda_bf16: bool,
     data_identity: Optional[Dict[str, Any]],
     rng_states: Any,
+    validation_state: Optional[Dict[str, Any]] = None,
 ) -> None:
     """原子保存完整 epoch checkpoint 到临时文件后原子替换 (checkpoints/last.pt, R008)"""
     ckpt_dir = os.path.dirname(os.path.abspath(ckpt_path))
@@ -86,13 +164,6 @@ def save_checkpoint(
     tmp_path = os.path.join(ckpt_dir, f".tmp_{os.getpid()}_{epoch}_{global_step}.pt")
 
     model_state = {k: v.cpu().clone() for k, v in raw_model.state_dict().items()}
-
-    def _get_trainer_sha256() -> str:
-        try:
-            with open(__file__, "rb") as f:
-                return hashlib.sha256(f.read()).hexdigest()
-        except Exception:
-            return "unknown"
 
     trainer_sha256 = _get_trainer_sha256()
 
@@ -115,6 +186,7 @@ def save_checkpoint(
         "data_identity": data_identity,
         "train_das_sha256": trainer_sha256,
         "rng_states": rng_states,
+        "validation_state": validation_state,
         "version_info": {
             "python": sys.version,
             "torch": torch.__version__,
@@ -192,10 +264,48 @@ def validate_resume_checkpoint(
         raise ValueError("训练配置 (training) 与 checkpoint 不一致！")
     if ckpt_training_cfg is not None and ckpt_training_cfg != cfg.get("training"):
         raise ValueError("训练配置 (training_cfg) 与 checkpoint 不一致！")
+    if ckpt_cfg.get("validation") != cfg.get("validation"):
+        raise ValueError("验证配置与 checkpoint 不一致；旧运行须沿用不含 validation 的原配置。")
+    if ckpt_cfg.get("dynamic") != cfg.get("dynamic"):
+        raise ValueError("动态训练配置 (dynamic) 与 checkpoint 不一致；禁止静态/动态混用或切换动态规则/种子！")
 
     # 完整轻量数据标识核对（包含目录真实路径与小文件哈希缺省/存在状态）
     ckpt_data_id = checkpoint.get("data_identity")
-    if ckpt_data_id is not None:
+    if "dynamic" in cfg:
+        if not isinstance(ckpt_data_id, dict):
+            raise ValueError("动态训练恢复要求 checkpoint 包含完整的 data_identity，当前缺失或格式无效！")
+        ckpt_keys = set(ckpt_data_id.keys())
+        curr_keys = set(data_identity.keys())
+        if ckpt_keys != curr_keys:
+            raise ValueError(
+                f"动态训练数据身份字段集合与 checkpoint 不匹配。"
+                f"checkpoint 缺失: {sorted(curr_keys - ckpt_keys)}, 多出: {sorted(ckpt_keys - curr_keys)}！"
+            )
+        mismatched_fields: List[str] = []
+        path_keys = {"data_dir_realpath", "package_dir_realpath"}
+        for key in sorted(curr_keys):
+            v_ckpt = ckpt_data_id[key]
+            v_curr = data_identity[key]
+            if key in path_keys and isinstance(v_ckpt, str) and isinstance(v_curr, str):
+                same = os.path.normcase(os.path.realpath(v_ckpt)) == os.path.normcase(os.path.realpath(v_curr))
+            else:
+                same = (v_ckpt == v_curr) and ((type(v_ckpt) is bool) == (type(v_curr) is bool))
+            if not same:
+                mismatched_fields.append(f"{key} (checkpoint={v_ckpt!r} vs current={v_curr!r})")
+        if mismatched_fields:
+            raise ValueError(
+                "动态训练数据身份与 checkpoint 不匹配，差异字段: " + "; ".join(mismatched_fields)
+            )
+        curr_trainer_sha = _get_trainer_sha256()
+        ckpt_trainer_sha = checkpoint.get("train_das_sha256")
+        if ckpt_trainer_sha != curr_trainer_sha:
+            raise ValueError(
+                f"训练入口代码摘要 (train_das_sha256) 与 checkpoint 不一致: "
+                f"checkpoint 为 {ckpt_trainer_sha!r}, 当前为 {curr_trainer_sha!r}！"
+            )
+    elif ckpt_data_id is not None:
+        if isinstance(ckpt_data_id, dict) and ckpt_data_id.get("dataset_kind") == "dynamic_v2a":
+            raise ValueError("checkpoint 来自动态训练数据 (dynamic_v2a)，拒绝以静态模式恢复！")
         ckpt_dir = ckpt_data_id.get("data_dir_realpath")
         curr_dir = data_identity.get("data_dir_realpath")
         if ckpt_dir is not None and curr_dir is not None:
@@ -221,12 +331,28 @@ def validate_resume_checkpoint(
                 f"数据集 manifest.csv 哈希/存在状态与 checkpoint 不匹配: "
                 f"checkpoint 为 {ckpt_data_id.get('manifest_csv_sha256')}, 当前为 {data_identity.get('manifest_csv_sha256')}！"
             )
+        for dtype_key in ("source_x_dtype", "source_y_dtype"):
+            # 旧版 checkpoint 仅支持 float16；缺省该字段时按可确定的 float16 约束校验。
+            expected_dtype = ckpt_data_id.get(dtype_key) or "float16"
+            if expected_dtype != data_identity.get(dtype_key):
+                raise ValueError(
+                    f"源数组 {dtype_key} 与 checkpoint 不匹配: "
+                    f"checkpoint 为 {expected_dtype}, 当前为 {data_identity.get(dtype_key)}！"
+                )
+        for npy_hash_key in ("x_npy_sha256", "y_npy_sha256"):
+            if npy_hash_key in ckpt_data_id and ckpt_data_id.get(npy_hash_key) != data_identity.get(npy_hash_key):
+                raise ValueError(
+                    f"训练数组内容哈希 {npy_hash_key} 与 checkpoint 不匹配: "
+                    f"checkpoint 为 {ckpt_data_id.get(npy_hash_key)}, 当前为 {data_identity.get(npy_hash_key)}！"
+                )
 
     saved_global_step = checkpoint.get("global_step", 0)
     total_steps = checkpoint.get("total_steps", 0)
-    if not (saved_global_step < smoke_test_limit <= total_steps):
+    repair_only = "validation" in cfg and saved_global_step == smoke_test_limit
+    if not ((saved_global_step < smoke_test_limit or repair_only) and smoke_test_limit <= total_steps):
         raise ValueError(
-            f"恢复目标 --smoke-test ({smoke_test_limit}) 必须大于已保存 global_step ({saved_global_step}) "
+            f"恢复目标 --smoke-test ({smoke_test_limit}) 必须大于已保存 global_step ({saved_global_step})"
+            f"（启用验证时允许相等以修复发布产物） "
             f"且不超过总可用步数 ({total_steps})！"
         )
 
@@ -287,9 +413,10 @@ def validate_paths(output_dir: str, data_dir: str, is_resume: bool = False) -> N
 def validate_and_resolve_config(cfg: Dict[str, Any]) -> Dict[str, Any]:
     """严格校验配置字段的必需性、类型、数值范围及合法性，杜绝未知字段与随意配置 (F4)"""
     expected_top_keys = {"model", "diffusion", "training"}
+    optional_top_keys = {"validation", "dynamic"}
     actual_top_keys = set(cfg.keys())
-    if actual_top_keys != expected_top_keys:
-        unexpected = actual_top_keys - expected_top_keys
+    if not expected_top_keys <= actual_top_keys or actual_top_keys - expected_top_keys - optional_top_keys:
+        unexpected = actual_top_keys - expected_top_keys - optional_top_keys
         missing = expected_top_keys - actual_top_keys
         raise ValueError(
             f"配置顶级键不匹配。缺失: {missing}, 未知: {unexpected}"
@@ -491,6 +618,27 @@ def validate_and_resolve_config(cfg: Dict[str, Any]) -> Dict[str, Any]:
         if not is_strictly_pos and val < 0:
             raise ValueError(f"{flt_param} 必须为非负数，当前为: {val!r}")
 
+    if "validation" in cfg:
+        val_cfg = cfg["validation"]
+        if not isinstance(val_cfg, dict) or set(val_cfg) != {"interval_epochs"}:
+            raise ValueError("validation 必须仅包含 interval_epochs。")
+        interval = val_cfg["interval_epochs"]
+        if type(interval) is not int or interval <= 0:
+            raise ValueError("validation.interval_epochs 必须为正整数。")
+        if not 0 <= t_cfg["seed"] < 2 ** 63:
+            raise ValueError("启用验证时 training.seed 必须在 [0, 2**63) 内。")
+        if d_cfg["steps"] != 15 or d_cfg["sf"] != 1 or d_cfg["latent_flag"]:
+            raise ValueError("训练中验证要求完整15步、sf=1、latent_flag=False。")
+
+    if "dynamic" in cfg:
+        from data_io.dynamic_das_dataset import validate_dynamic_config
+
+        cfg["dynamic"] = validate_dynamic_config(cfg["dynamic"])
+        if t_cfg["num_workers"] != 0:
+            raise ValueError(
+                f"动态训练模式强制要求 training.num_workers == 0，当前为: {t_cfg['num_workers']!r}"
+            )
+
     return cfg
 
 
@@ -565,6 +713,8 @@ def run_training_loop(
     data_identity: Optional[Dict[str, Any]] = None,
     cfg: Optional[Dict[str, Any]] = None,
     updates_per_epoch: Optional[int] = None,
+    validation_data: Optional[Tuple[Any, Any, Any]] = None,
+    validation_state: Optional[Dict[str, Any]] = None,
 ) -> Tuple[int, int, bool]:
     """
     流式有限步训练循环核心函数（可被 CLI 与单元测试直接复用，彻底解决 F2/F5/F7/R008）。
@@ -580,7 +730,7 @@ def run_training_loop(
 
     global_step = initial_global_step
     total_samples_processed = initial_samples_processed
-    reached_smoke_target = False
+    reached_smoke_target = global_step >= smoke_test_limit
 
     ddp_model.train()
     num_batches_per_epoch = len(dataloader)
@@ -592,11 +742,64 @@ def run_training_loop(
             int(training_cfg.get("seed", 20261027)) + 1000 + rank
         )
 
+    dataset_obj = dataloader.dataset
+    is_dynamic_dataset = hasattr(dataset_obj, "set_epoch")
+
     for epoch in range(start_epoch, total_epochs):
         if reached_smoke_target:
             break
+
+        if is_dynamic_dataset:
+            epoch_err = None
+            plan_hash = None
+            try:
+                plan_hash = dataset_obj.set_epoch(epoch)
+            except Exception as exc:
+                if not is_distributed:
+                    raise
+                epoch_err = f"rank {rank}: {type(exc).__name__}: {exc}"
+            if is_distributed:
+                plan_reports = [None] * world_size
+                dist.all_gather_object(
+                    plan_reports,
+                    {"rank": rank, "epoch": epoch, "plan_hash": plan_hash, "error": epoch_err},
+                )
+                errors = [r["error"] for r in plan_reports if r["error"] is not None]
+                if errors:
+                    raise RuntimeError(f"Epoch {epoch} 动态数据集轮次同步失败: " + "; ".join(errors))
+                ref_epoch = plan_reports[0]["epoch"]
+                ref_hash = plan_reports[0]["plan_hash"]
+                for r in plan_reports[1:]:
+                    if r["epoch"] != ref_epoch or r["plan_hash"] != ref_hash:
+                        raise RuntimeError(
+                            f"Epoch {epoch} 跨卡动态计划哈希不一致: "
+                            f"rank 0=({ref_epoch}, {ref_hash}) vs rank {r['rank']}=({r['epoch']}, {r['plan_hash']})"
+                        )
+
         if sampler is not None:
             sampler.set_epoch(epoch)
+
+        if is_distributed and is_dynamic_dataset and sampler is not None:
+            local_indices = list(sampler)
+            all_rank_indices = [None] * world_size
+            dist.all_gather_object(all_rank_indices, local_indices)
+            seen_indices = set()
+            expected_len = len(dataset_obj)
+            for r_idx, idx_list in enumerate(all_rank_indices):
+                idx_set = set(idx_list)
+                if len(idx_set) != len(idx_list):
+                    raise RuntimeError(f"Epoch {epoch} Rank {r_idx} 分片槽位存在重复索引！")
+                overlap = seen_indices & idx_set
+                if overlap:
+                    raise RuntimeError(
+                        f"Epoch {epoch} 跨卡分片槽位存在重叠索引（如 {sorted(overlap)[:5]}）！"
+                    )
+                seen_indices.update(idx_set)
+            if len(seen_indices) != expected_len or seen_indices != set(range(expected_len)):
+                raise RuntimeError(
+                    f"Epoch {epoch} 跨卡分片槽位并集不等于 0..{expected_len - 1} "
+                    f"(实际覆盖 {len(seen_indices)} 个)！"
+                )
 
         # 流式微批次遍历：按累积窗口按需迭代，严禁全轮预载为 list (F5)
         batch_iter = iter(dataloader)
@@ -608,8 +811,24 @@ def run_training_loop(
 
             # 计算当前累积窗口大小（处理尾部不足 accumulation_steps 的情况）
             window_batches = min(accumulation_steps, num_batches_per_epoch - batch_idx)
-            # 预先获取本窗口的微批次（流式仅缓冲当前窗口的若干批次）
-            curr_window_data = [next(batch_iter) for _ in range(window_batches)]
+            # 预先获取本窗口的微批次（流式仅缓冲当前窗口的若干批次），数据异常在反传前跨卡同步退出
+            fetch_err = None
+            curr_window_data = None
+            try:
+                curr_window_data = [next(batch_iter) for _ in range(window_batches)]
+            except Exception as exc:
+                if not is_distributed:
+                    raise
+                fetch_err = f"rank {rank}: {type(exc).__name__}: {exc}"
+            if is_distributed:
+                fetch_errors = [None] * world_size
+                dist.all_gather_object(fetch_errors, fetch_err)
+                failed = [e for e in fetch_errors if e is not None]
+                if failed:
+                    raise RuntimeError(
+                        f"Epoch {epoch}, batch_idx {batch_idx} 数据取样异常（已跨卡同步退出）: "
+                        + "; ".join(failed)
+                    )
             curr_group_local_samples = sum(b["noisy"].shape[0] for b in curr_window_data)
 
             optimizer.zero_grad(set_to_none=True)
@@ -752,6 +971,18 @@ def run_training_loop(
         # 完整 epoch 结束且梯度清理后保存 checkpoint (R008)
         if batch_idx == num_batches_per_epoch:
             if output_dir is not None:
+                if validation_data is not None and (
+                    (epoch + 1) % cfg["validation"]["interval_epochs"] == 0
+                    or epoch + 1 == total_epochs
+                ):
+                    val_dataset, _, val_entries = validation_data
+                    if rank == 0:
+                        print(f"Validation epoch {epoch + 1}: {len(val_dataset)} observations, FP32, full 15-step sampling", flush=True)
+                    result = run_validation(
+                        raw_model, diffusion, val_dataset, val_entries, device,
+                        int(training_cfg["seed"]), rank, world_size,
+                    )
+                    update_selection(validation_state, result, epoch, global_step)
                 local_rng = {
                     "python": random.getstate(),
                     "numpy": np.random.get_state(),
@@ -784,6 +1015,7 @@ def run_training_loop(
                                 use_cuda_bf16=use_cuda_bf16,
                                 data_identity=data_identity,
                                 rng_states=all_rngs,
+                                validation_state=validation_state,
                             )
                         except Exception as e:
                             save_err = str(e)
@@ -811,7 +1043,25 @@ def run_training_loop(
                             use_cuda_bf16=use_cuda_bf16,
                             data_identity=data_identity,
                             rng_states={0: local_rng},
+                            validation_state=validation_state,
                         )
+
+                if validation_state is not None and validation_state["last_result"] is not None:
+                    result = validation_state["last_result"]
+                    if result["global_step"] == global_step:
+                        publication = [None, validation_state.get("best_checkpoint_sha256")]
+                        if rank == 0:
+                            try:
+                                publish_selection(output_dir, validation_state, global_step)
+                                publication[1] = validation_state["best_checkpoint_sha256"]
+                                print(f"Validation epoch {epoch + 1}: {result['metrics']} | best={validation_state['best']}", flush=True)
+                            except Exception as exc:
+                                publication[0] = str(exc)
+                        if is_distributed:
+                            dist.broadcast_object_list(publication, src=0)
+                        if publication[0] is not None:
+                            raise RuntimeError(f"发布验证与最佳模型失败: {publication[0]}")
+                        validation_state["best_checkpoint_sha256"] = publication[1]
 
     return global_step, total_samples_processed, reached_smoke_target
 
@@ -885,7 +1135,8 @@ def main() -> None:
             backend = "gloo"
 
         # 设置显式超时，避免死锁无限挂起 (F6)
-        dist.init_process_group(backend=backend, timeout=timedelta(seconds=60))
+        timeout_seconds = 7200 if "validation" in cfg else 60
+        dist.init_process_group(backend=backend, timeout=timedelta(seconds=timeout_seconds))
     else:
         if device_str == "cuda":
             device = torch.device("cuda:0")
@@ -927,29 +1178,116 @@ def main() -> None:
         # 5. 构建数据集与数据规格校验 (在 DDP 构造前完成，修复 F6/P1 dataset.H/W 缺陷)
         model_cfg = cfg["model"]
         expected_hw = tuple(model_cfg["input_size"]) if model_cfg.get("input_size") is not None else None
-        dataset = PairDataset(data_dir=data_dir, split="train", expected_hw=expected_hw)
-        dataset_len = len(dataset)
-        data_id = compute_data_identity(data_dir, dataset)
+        is_dynamic = "dynamic" in cfg
+        if is_dynamic:
+            ds_err = None
+            dataset = None
+            data_id = None
+            try:
+                from data_io.dynamic_das_dataset import DynamicTrainDataset
+
+                dataset = DynamicTrainDataset(
+                    data_dir=data_dir,
+                    dynamic_cfg=cfg["dynamic"],
+                    total_epochs=int(training_cfg["epochs"]),
+                    expected_hw=expected_hw,
+                )
+                data_id = compute_data_identity(data_dir, dataset)
+            except Exception as exc:
+                if not is_distributed:
+                    raise
+                ds_err = f"rank {rank}: {type(exc).__name__}: {exc}"
+            if is_distributed:
+                ds_errors = [None] * world_size
+                dist.all_gather_object(ds_errors, ds_err)
+                failed = [e for e in ds_errors if e is not None]
+                if failed:
+                    raise RuntimeError("动态数据集初始化失败: " + "; ".join(failed))
+            dataset_len = len(dataset)
+        else:
+            dataset = PairDataset(data_dir=data_dir, split="train", expected_hw=expected_hw)
+            dataset_len = len(dataset)
+            data_id = compute_data_identity(data_dir, dataset)
 
         if is_resume:
             assert checkpoint is not None
             use_cuda_bf16 = (device.type == "cuda" and torch.cuda.is_bf16_supported())
-            validate_resume_checkpoint(
-                checkpoint=checkpoint,
-                cfg=cfg,
-                data_identity=data_id,
-                world_size=world_size,
-                device_str=device_str,
-                smoke_test_limit=args.smoke_test,
-                use_cuda_bf16=use_cuda_bf16,
-            )
+            resume_err = None
+            try:
+                validate_resume_checkpoint(
+                    checkpoint=checkpoint,
+                    cfg=cfg,
+                    data_identity=data_id,
+                    world_size=world_size,
+                    device_str=device_str,
+                    smoke_test_limit=args.smoke_test,
+                    use_cuda_bf16=use_cuda_bf16,
+                )
+            except Exception as exc:
+                if not is_distributed:
+                    raise
+                resume_err = f"rank {rank}: {type(exc).__name__}: {exc}"
+            if is_distributed:
+                resume_errors = [None] * world_size
+                dist.all_gather_object(resume_errors, resume_err)
+                failed = [e for e in resume_errors if e is not None]
+                if failed:
+                    raise ValueError("恢复前校验失败: " + "; ".join(failed))
+
+        validation_data = None
+        validation_state = None
+        val_error = None
+        if "validation" in cfg:
+            try:
+                validation_data = prepare_validation(data_dir, expected_hw)
+                val_identity = validation_data[1]
+                if is_resume:
+                    validation_state = checkpoint.get("validation_state")
+                    if validation_state is None or validation_state.get("data_identity") != val_identity:
+                        raise ValueError("验证集身份与 checkpoint 不一致或缺少选模状态。")
+                    if rank == 0:
+                        publish_selection(output_dir, validation_state, checkpoint["global_step"])
+                else:
+                    validation_state = {
+                        "data_identity": val_identity, "best": None,
+                        "best_checkpoint_sha256": None, "last_result": None,
+                    }
+            except Exception as exc:
+                val_error = f"rank {rank}: {type(exc).__name__}: {exc}"
+            errors = [val_error]
+            if is_distributed:
+                errors = [None] * world_size
+                dist.all_gather_object(errors, val_error)
+            if any(error is not None for error in errors):
+                raise ValueError(f"验证初始化/恢复失败: {errors}")
+            if is_distributed:
+                states = [validation_state if rank == 0 else None]
+                dist.broadcast_object_list(states, src=0)
+                validation_state = states[0]
 
         if dataset_len % world_size != 0:
             raise ValueError(
                 f"数据集样本数 ({dataset_len}) 无法被 world_size ({world_size}) 整除，"
                 f"为保证严格无重叠无遗漏的等长窗口，请核实数据或卡数。"
             )
-        sample_0 = dataset[0]
+        if is_dynamic:
+            probe_err = None
+            sample_0 = None
+            try:
+                dataset.set_epoch(0)
+                sample_0 = dataset[0]
+            except Exception as exc:
+                if not is_distributed:
+                    raise
+                probe_err = f"rank {rank}: {type(exc).__name__}: {exc}"
+            if is_distributed:
+                probe_errors = [None] * world_size
+                dist.all_gather_object(probe_errors, probe_err)
+                failed = [e for e in probe_errors if e is not None]
+                if failed:
+                    raise RuntimeError("动态样本探测失败: " + "; ".join(failed))
+        else:
+            sample_0 = dataset[0]
         data_hw = (sample_0["noisy"].shape[-2], sample_0["noisy"].shape[-1])
 
         # 6. 构建模型、核验 Buffer 并初始化扩散器
@@ -983,8 +1321,11 @@ def main() -> None:
                 "model_cfg": model_cfg,
                 "diffusion_cfg": diff_cfg,
                 "training_cfg": training_cfg,
+                "dynamic_cfg": cfg.get("dynamic"),
+                "data_identity": data_id if is_dynamic else None,
                 "dataset_len": dataset_len,
                 "data_hw": data_hw,
+                "validation_identity": validation_data[1] if validation_data is not None else None,
                 "buffer_info": {
                     b_name: {
                         "dtype": str(buf.dtype),
@@ -1003,8 +1344,14 @@ def main() -> None:
                     raise ValueError(f"Rank {r_idx} 与 Rank {rank} 的 diffusion 配置不匹配！")
                 if r_info["training_cfg"] != local_rank_info["training_cfg"]:
                     raise ValueError(f"Rank {r_idx} 与 Rank {rank} 的 training 配置不匹配！")
+                if r_info["dynamic_cfg"] != local_rank_info["dynamic_cfg"]:
+                    raise ValueError(f"Rank {r_idx} 与 Rank {rank} 的 dynamic 配置不匹配！")
+                if is_dynamic and r_info["data_identity"] != local_rank_info["data_identity"]:
+                    raise ValueError(f"Rank {r_idx} 与 Rank {rank} 的动态数据身份不一致！")
                 if r_info["dataset_len"] != local_rank_info["dataset_len"]:
                     raise ValueError(f"Rank {r_idx} 与 Rank {rank} 的样本总数不匹配: {r_info['dataset_len']} vs {local_rank_info['dataset_len']}！")
+                if r_info["validation_identity"] != local_rank_info["validation_identity"]:
+                    raise ValueError(f"Rank {r_idx} 的验证集身份与当前 rank 不一致！")
                 if r_info["data_hw"] != local_rank_info["data_hw"]:
                     raise ValueError(f"Rank {r_idx} 与 Rank {rank} 的数据规格不一致: {r_info['data_hw']} vs {local_rank_info['data_hw']}！")
                 if r_info["buffer_info"] != local_rank_info["buffer_info"]:
@@ -1101,36 +1448,70 @@ def main() -> None:
             initial_global_step = 0
             initial_samples_processed = 0
 
-        if rank == 0 and not is_resume:
-            resolved_cfg_path = os.path.join(output_dir, "resolved_config.json")
-            tmp_cfg_path = resolved_cfg_path + ".tmp"
-            with open(tmp_cfg_path, "w", encoding="utf-8") as f:
-                json.dump(
-                    {
+        if not is_resume:
+            setup_err = None
+            if rank == 0:
+                try:
+                    resolved_payload = {
                         "cli": vars(args),
+                        "initialization": "random",
                         "world_size": world_size,
                         "device": str(device),
                         "total_steps": total_steps,
                         "warmup_steps": warmup_steps,
                         "updates_per_epoch": updates_per_epoch,
+                        "data_identity": data_id,
+                        "validation_data_identity": validation_data[1] if validation_data is not None else None,
                         "config": cfg,
-                    },
-                    f,
-                    indent=2,
-                )
-            os.replace(tmp_cfg_path, resolved_cfg_path)
+                    }
+                    if is_dynamic:
+                        audit_files = dataset.export_schedule_audit(output_dir)
+                        resolved_payload["dynamic_audit_files"] = audit_files
+                    resolved_cfg_path = os.path.join(output_dir, "resolved_config.json")
+                    tmp_cfg_path = resolved_cfg_path + ".tmp"
+                    with open(tmp_cfg_path, "w", encoding="utf-8") as f:
+                        json.dump(resolved_payload, f, indent=2)
+                    os.replace(tmp_cfg_path, resolved_cfg_path)
+                except Exception as exc:
+                    if not is_distributed:
+                        raise
+                    setup_err = f"{type(exc).__name__}: {exc}"
+            if is_distributed:
+                err_list = [setup_err]
+                dist.broadcast_object_list(err_list, src=0)
+                if err_list[0] is not None:
+                    raise RuntimeError(f"主进程写入解析配置或导出动态排表审计失败: {err_list[0]}")
 
         log_file = os.path.join(output_dir, "training_log.jsonl") if rank == 0 else None
-        if rank == 0 and is_resume and log_file is not None:
-            resume_header = {
-                "event": "resume",
-                "parent_checkpoint": args.resume,
-                "start_epoch": start_epoch,
-                "start_global_step": initial_global_step,
-                "target_smoke_steps": args.smoke_test,
-            }
-            with open(log_file, "a", encoding="utf-8") as lf:
-                lf.write(json.dumps(resume_header) + "\n")
+        if is_resume:
+            log_err = None
+            if rank == 0 and log_file is not None:
+                try:
+                    uncommitted_step_records = 0
+                    if os.path.exists(log_file):
+                        uncommitted_step_records = _reconcile_training_log_on_resume(
+                            log_file, initial_global_step
+                        )
+                    resume_header = {
+                        "event": "resume",
+                        "parent_checkpoint": args.resume,
+                        "start_epoch": start_epoch,
+                        "start_global_step": initial_global_step,
+                        "committed_global_step": initial_global_step,
+                        "uncommitted_step_records_retained": uncommitted_step_records,
+                        "target_smoke_steps": args.smoke_test,
+                    }
+                    with open(log_file, "a", encoding="utf-8") as lf:
+                        lf.write(json.dumps(resume_header) + "\n")
+                except Exception as exc:
+                    if not is_distributed:
+                        raise
+                    log_err = f"{type(exc).__name__}: {exc}"
+            if is_distributed:
+                err_list = [log_err]
+                dist.broadcast_object_list(err_list, src=0)
+                if err_list[0] is not None:
+                    raise RuntimeError(f"主进程校验或写入训练恢复日志失败: {err_list[0]}")
 
         # 8. 执行流式训练循环
         global_step, total_samples, reached_target = run_training_loop(
@@ -1159,6 +1540,8 @@ def main() -> None:
             data_identity=data_id,
             cfg=cfg,
             updates_per_epoch=updates_per_epoch,
+            validation_data=validation_data,
+            validation_state=validation_state,
         )
 
         # 训练后 Buffer 不变性核验 (F6/P1)
@@ -1198,8 +1581,11 @@ def main() -> None:
                 "world_size": world_size,
                 "device": str(device),
                 "use_cuda_bf16": (device.type == "cuda" and torch.cuda.is_bf16_supported()),
+                "initialization": "resume" if is_resume else "random",
                 "is_resume": is_resume,
                 "parent_checkpoint": args.resume if is_resume else None,
+                "data_identity": data_id,
+                "validation_state": validation_state,
             }
             tmp_smoke = smoke_result_path + ".tmp"
             with open(tmp_smoke, "w", encoding="utf-8") as f:

@@ -1,6 +1,6 @@
 # 实验与工作区协作流程
 
-约束见[根 AGENTS](../AGENTS.md)，当前范围只由[当前任务](../TASK.md)及最新用户指令决定；研究定义见[RESEARCH_MAINLINE](RESEARCH_MAINLINE.md)。本文维护步骤和模板，避免在多个入口复制同一规则。
+约束见[根 AGENTS](../AGENTS.md)，当前范围只由[当前任务](../TASK.md)及最新用户指令决定；E006 实验条件见[实验方案](E006_DYNAMIC_TRAINING_PLAN_ZH.md)。本文维护步骤和模板，避免在多个入口复制同一规则。
 
 ## 接手与派单
 

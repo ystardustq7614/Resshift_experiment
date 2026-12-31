@@ -42,6 +42,9 @@
     "weighted_mse": false,
     "timestep_respacing": null
   },
+  "validation": {
+    "interval_epochs": 20
+  },
   "training": {
     "seed": 20261027,
     "micro_batch_size": 1,

@@ -1,11 +1,14 @@
 # 文档导航
 
-当前任务见[根 TASK](../TASK.md)，核心约束见[根 AGENTS](../AGENTS.md)，研究事实以[RESEARCH_MAINLINE](RESEARCH_MAINLINE.md)为准。
+E006 当前任务见[根 TASK](../TASK.md)，协作约束见[根 AGENTS](../AGENTS.md)。E001 见[历史记录](RESEARCH_MAINLINE.md)。
 
 | 材料 | 状态与用途 |
 |---|---|
+| [E006 动态配噪与波包重组](E006_DYNAMIC_TRAINING_PLAN_ZH.md) | 审阅稿。包含优先方案 C、消融、预算和验收 |
+| [v2a 与真实数据说明](E004_DATASETS_ZH.md) | 数据来源、划分、字段和局限 |
+| [E004 训练验证与选模](E004_TRAINING_VALIDATION_ZH.md) | 迁入的静态训练、验证和恢复协议 |
 | [EXPERIMENT_WORKFLOW](EXPERIMENT_WORKFLOW.md) | 当前协作步骤、派单/返回模板、失败处理及未来实验阶段 |
-| [E001 实验定义](experiments/E001/README.md)、[结果复核](experiments/E001/result_verification_20261118_run01/README.md)、[14档直观对比](../visualization/e001_alpha_comparison_20261118/README.md) | 八档推理及结果核验通过；当前analysis阶段已合并旧六档、新八档制作对比图 |
+| [E001 实验定义](experiments/E001/README.md)、[结果复核](experiments/E001/result_verification_20261118_run01/README.md)、[14档直观对比](../visualization/e001_alpha_comparison_20261118/README.md) | E001 历史实验与验收 |
 | [WORKFLOW_LESSONS](WORKFLOW_LESSONS.md)、[CHANGELOG](../CHANGELOG.md) | 有证据的问题与改进；实际改动及验证状态，分别维护 |
 | [改造计划](workspace_workflow_refactor_plan_20261117.md)、[准备报告](workspace_workflow_execution_preparation_20261117.md) | 保留讨论/准备阶段快照；当前实施授权与进度由 TASK 维护 |
 | [执行证据](workspace_workflow_refactor_evidence_20261117_execution/) | 本次唯一保护、迁移、测试与交接证据目录 |

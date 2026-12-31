@@ -11,6 +11,7 @@
 | `das_swin: model` | 128×4096 单通道条件 UNet/Swin、通道/残差/注意力、窗口与 checkpointing 等结构参数 |
 | `das_swin: diffusion` | 15步、sf=1、非latent、日程与预测形式；评估要求完整15步并与 checkpoint 一致 |
 | `das_swin: training` | seed、micro batch/累积、优化器、学习率、epochs 和梯度裁剪等；有限执行步数由训练 CLI 的必需 `--smoke-test` 指定 |
+| `das_swin: validation` | 每 20 epoch 及末轮 FP32 完整15步验证；平均相对 L₂ 选 best；区块可省略以保持旧训练模式，协议及服务器命令见 [E004 运行说明](../docs/E004_TRAINING_VALIDATION_ZH.md) |
 | `e001: dataset & inference` | 36 样本源数据路径、last.pt 路径、BF16/15步/seed=20261027/clip_denoised=False 固定推理参数 |
 | `e001: windows & queue` | full/tail/last 三窗口定义、必跑 4 档与追加 4 档规则、240 分钟时间预算与收尾预留 |
 
